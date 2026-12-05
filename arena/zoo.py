@@ -1,6 +1,8 @@
 """Opponent registry: builds agents from short spec strings.
 
-Specs: simple, vsa, mcts, dqn, statue, random, group187, snap:<tag>.
+Specs: simple, vsa, mcts, dqn, statue, random, group187, snap:<tag>. Our
+agents accept parameter overrides as JSON after `@`, e.g.
+`group187@{"beta": 0.3}` or `snap:s2@{"lam": 1.0}`.
 `time_scale` emulates a slower CPU: time budgets are divided by it, so
 3.4 on the M4 Pro approximates the tournament's i5-6400. Our agents run
 strict: an exception reaches the match harness (recorded, move becomes
@@ -8,6 +10,7 @@ Stop) instead of the agent's own guard (move becomes Stop).
 """
 
 import importlib
+import json
 import sys
 import time
 from pathlib import Path
@@ -73,7 +76,13 @@ class TemplateDQN(agents.BaseAgent):
             return int(self.model(self._featurize(obs)).max(1)[1].item())
 
 
-def _load_snapshot(tag: str, time_scale: float) -> agents.BaseAgent:
+def _ours(package: str, overrides: dict[str, Any], time_scale: float) -> agents.BaseAgent:
+    module = importlib.import_module(f"{package}.group187_agent")
+    params = importlib.import_module(f"{package}.params").Params(strict=True, **overrides)
+    return module.Group187Agent(time_scale=time_scale, params=params)
+
+
+def _snapshot_package(tag: str) -> str:
     root = SNAPSHOT_DIR / tag
     if not root.is_dir():
         raise ValueError(
@@ -81,15 +90,17 @@ def _load_snapshot(tag: str, time_scale: float) -> agents.BaseAgent:
         )
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    module = importlib.import_module(f"g187_{tag}.group187_agent")
-    params = importlib.import_module(f"g187_{tag}.params").Params(strict=True)
-    return module.Group187Agent(time_scale=time_scale, params=params)
+    return f"g187_{tag}"
 
 
 def make_agent(spec: str, time_scale: float = 1.0) -> agents.BaseAgent:
-    if spec.startswith("snap:"):
-        return _load_snapshot(spec.removeprefix("snap:"), time_scale)
-    match spec:
+    name, _, overrides = spec.partition("@")
+    params = json.loads(overrides) if overrides else {}
+    if name.startswith("snap:"):
+        return _ours(_snapshot_package(name.removeprefix("snap:")), params, time_scale)
+    if name == "group187":
+        return _ours("group187", params, time_scale)
+    match name:
         case "simple":
             return agents.SimpleAgent()
         case "vsa":
@@ -104,9 +115,4 @@ def make_agent(spec: str, time_scale: float = 1.0) -> agents.BaseAgent:
             return Statue()
         case "random":
             return agents.RandomAgent()
-        case "group187":
-            from group187.group187_agent import Group187Agent
-            from group187.params import Params
-
-            return Group187Agent(time_scale=time_scale, params=Params(strict=True))
     raise ValueError(f"unknown agent spec {spec!r}")

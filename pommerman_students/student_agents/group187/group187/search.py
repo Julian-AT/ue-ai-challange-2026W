@@ -65,6 +65,47 @@ class Matrix:
     mine: list[int]
     theirs: list[int]
     cells: dict[tuple[int, int], Cell] = field(default_factory=dict)
+    children: dict[tuple[int, int], sim.SimState] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class Deep:
+    """Depth-2 result for one own action: worst-case survivability after
+    their reply, our best follow-up and their second reply; and whether that
+    line forces the opponent's death while we keep room."""
+
+    s_me: int
+    kill: bool
+
+
+WIN_ROOM = 10**6
+
+
+class _DeadlineError(Exception):
+    """The soft deadline passed during Layer B."""
+
+
+def _forces(leaf: tuple[int, Timeline | None, int], theta: int) -> bool:
+    """We keep full room and the opponent is dead or cannot outlive the bombs."""
+    s, tl, opp_bit = leaf
+    if s < theta:
+        return False
+    return tl is None or survivability(tl, opp_bit, 0, 0) == 0
+
+
+def _kill_order(mine: list[int], pos: tuple[int, int], bomb_cells: set) -> list[int]:
+    """All follow-ups, bombs and kicks first: they are the usual way to doom
+    the opponent, though blocking its escape with our body also works."""
+
+    def likely(a: int) -> bool:
+        if a == BOMB:
+            return True
+        if a not in _DELTA:
+            return False
+        dr, dc = _DELTA[a]
+        return (pos[0] + dr, pos[1] + dc) in bomb_cells
+
+    return sorted(mine, key=lambda a: not likely(a))
 
 
 def _terminal(me_alive: bool, opp_alive: bool, opp_existed: bool, p: Params) -> float | None:
@@ -96,8 +137,19 @@ class Searcher:
             self.wood_ever,
             p,
         )
+        self._approach = self._approach_targets(view.opp_pos)
+        _merge(self.targets, self._approach)
         self._after_bomb: dict[int, float] | None = None
         self._pull: dict[tuple, float] = {}
+
+    def _approach_targets(self, opp_pos: tuple[int, int] | None) -> dict[int, float]:
+        """Cells within two steps of the opponent, a weak goal for idle phases."""
+        if opp_pos is None or self.p.approach_value <= 0:
+            return {}
+        near = bits.nb(bits.bit(opp_pos))
+        near |= bits.nb(near)
+        near &= ~self.root_tl.blocked[0] & ~bits.bit(opp_pos)
+        return {bits.BIT[r][c]: self.p.approach_value for r, c in bits.cells(near)}
 
     def _targets_after_own_bomb(self, child: sim.SimState, tl: Timeline) -> dict[int, float]:
         if self._after_bomb is None:
@@ -112,6 +164,7 @@ class Searcher:
                 self.wood_ever,
                 self.p,
             )
+            _merge(self._after_bomb, self._approach)
         return self._after_bomb
 
     def _goal_value(self, a: int, child: sim.SimState, tl: Timeline, me_bit: int) -> float:
@@ -133,29 +186,39 @@ class Searcher:
         self._pull[k] = value
         return value
 
-    def evaluate(self, a: int, b: int) -> Cell:
-        p = self.p
+    def _joint(self, mine: int, theirs: int) -> list[int]:
         actions = [0, 0]
-        actions[self.me], actions[self.opp] = a, b
-        child = sim.step(self.root, actions)
+        actions[self.me], actions[self.opp] = mine, theirs
+        return actions
+
+    def evaluate(self, a: int, b: int, children: dict | None = None) -> Cell:
+        p = self.p
+        child = sim.step(self.root, self._joint(a, b))
         me_agent, opp_agent = child.agents[self.me], child.agents[self.opp]
         opp_existed = self.view.opp_pos is not None
         terminal = _terminal(me_agent.is_alive, opp_agent.is_alive, opp_existed, p)
         if terminal is not None:
-            return Cell(terminal, 0 if not me_agent.is_alive else 10**6, me_agent.is_alive)
+            return Cell(terminal, 0 if not me_agent.is_alive else WIN_ROOM, me_agent.is_alive)
+        if children is not None:
+            children[(a, b)] = child
         tl = self.cache.get(child)
         me_bit = bits.bit(me_agent.position)
         opp_bit = bits.bit(opp_agent.position) if opp_agent.is_alive else 0
         s_me = survivability(tl, me_bit, opp_bit, p.k_defend)
         q = p.goal_scale * self._goal_value(a, child, tl, me_bit)
         q += p.room_weight * min(s_me, p.room_cap) / p.room_cap
-        if opp_bit and (p.trap_weight or p.kill_value):
-            s_opp = survivability(tl, opp_bit, me_bit, p.k_attack)
-            if s_opp == 0:
-                q += p.kill_value
-            else:
-                q -= p.trap_weight * min(s_opp, p.room_cap) / p.room_cap
+        if opp_bit:
+            q += self._pressure(tl, opp_bit, me_bit)
         return Cell(q, s_me, True)
+
+    def _pressure(self, tl: Timeline, opp_bit: int, me_bit: int) -> float:
+        """Kill if the opponent cannot outlive the known bombs even without
+        us in the way; otherwise reward shrinking its room with our body."""
+        p = self.p
+        if survivability(tl, opp_bit, 0, 0) == 0:
+            return p.kill_value
+        s_opp = survivability(tl, opp_bit, me_bit, p.k_attack)
+        return p.trap_weight * (1 - min(s_opp, p.room_cap) / p.room_cap)
 
     def matrix(self) -> Matrix:
         v = self.view
@@ -172,8 +235,105 @@ class Searcher:
             if m.cells and self.deadline.soft():
                 break
             for b in theirs:
-                m.cells[(a, b)] = self.evaluate(a, b)
+                m.cells[(a, b)] = self.evaluate(a, b, m.children)
         return m
+
+    def viable(self, m: Matrix) -> list[int]:
+        """Own actions that survive every single opponent reply."""
+        return [
+            a
+            for a in m.mine
+            if all((a, b) in m.cells and m.cells[(a, b)].s_me > 0 for b in m.theirs)
+        ]
+
+    def in_contact(self) -> bool:
+        opp = self.view.opp_pos
+        if opp is None:
+            return False
+        r, c = self.view.pos
+        return abs(r - opp[0]) + abs(c - opp[1]) <= self.p.contact_dist
+
+    def deepen(self, m: Matrix, order: list[int]) -> dict[int, Deep] | None:
+        """Layer B for every action in `order`; None if the deadline hits first.
+
+        Survivability is capped at theta: tiers only need to know whether a
+        line keeps full room, some room, or none, which allows cut-offs.
+        """
+        theta = self.p.theta
+        out: dict[int, Deep] = {}
+        try:
+            for a in order:
+                worst = theta
+                kill = True
+                for b in m.theirs:
+                    child = m.children.get((a, b))
+                    if child is None:
+                        cell = m.cells[(a, b)]
+                        result = Deep(min(cell.s_me, theta), cell.alive)
+                    else:
+                        result = self._reply(child)
+                    worst = min(worst, result.s_me)
+                    kill = kill and result.kill
+                    if worst == 0 and not kill:
+                        break
+                out[a] = Deep(worst, kill)
+        except _DeadlineError:
+            return None
+        return out
+
+    def _reply(self, child: sim.SimState) -> Deep:
+        """Our best follow-up in `child` against the opponent's worst reply."""
+        p = self.p
+        me_agent, opp_agent = child.agents[self.me], child.agents[self.opp]
+        rows = child.board.tolist()
+        bomb_cells = {b.position for b in child.bombs}
+        mine = candidate_actions(
+            rows, me_agent.position, me_agent.ammo, me_agent.can_kick, bomb_cells
+        )
+        theirs = candidate_actions(
+            rows, opp_agent.position, opp_agent.ammo, opp_agent.can_kick, bomb_cells
+        )
+        leaves: dict[tuple[int, int], tuple[int, Timeline | None, int]] = {}
+
+        def leaf(a: int, b: int) -> tuple[int, Timeline | None, int]:
+            """(capped own survivability, timeline or None if opponent died, opp bit)."""
+            found = leaves.get((a, b))
+            if found is not None:
+                return found
+            if self.deadline.soft():
+                raise _DeadlineError
+            state = sim.step(child, self._joint(a, b))
+            me_leaf, opp_leaf = state.agents[self.me], state.agents[self.opp]
+            if not me_leaf.is_alive:
+                found = (0, None, 0)
+            elif not opp_leaf.is_alive:
+                found = (p.theta, None, 0)
+            else:
+                tl = self.cache.get(state)
+                mine_bit, opp_bit = bits.bit(me_leaf.position), bits.bit(opp_leaf.position)
+                s = survivability(tl, mine_bit, opp_bit, p.k_defend)
+                found = (min(s, p.theta), tl, opp_bit)
+            leaves[(a, b)] = found
+            return found
+
+        best = -1
+        for a in mine:
+            worst = p.theta
+            for b in theirs:
+                worst = min(worst, leaf(a, b)[0])
+                if worst <= best:
+                    break
+            best = max(best, worst)
+            if best >= p.theta:
+                break
+
+        kill = False
+        if p.forced_kill_value > 0:
+            for a in _kill_order(mine, me_agent.position, bomb_cells):
+                if all(_forces(leaf(a, b), p.theta) for b in theirs):
+                    kill = True
+                    break
+        return Deep(max(best, 0), kill)
 
     def relaxed_survivability(self, a: int, b: int) -> int:
         """Survivability ignoring the opponent's body, for the fallback ladder."""
@@ -186,25 +346,47 @@ class Searcher:
         return survivability(self.cache.get(child), bits.bit(agent.position), 0, 0)
 
 
-def choose(m: Matrix, p: Params, searcher: Searcher | None = None) -> int:
+def _merge(into: dict[int, float], extra: dict[int, float]) -> None:
+    for b, v in extra.items():
+        into[b] = max(into.get(b, 0.0), v)
+
+
+def _tier(s: int, p: Params) -> int:
+    if s >= p.theta:
+        return 2
+    return 1 if s > 0 else 0
+
+
+def choose(
+    m: Matrix,
+    p: Params,
+    searcher: Searcher | None = None,
+    deep: dict[int, Deep] | None = None,
+) -> int:
+    """Best safety tier first (depth 2 when available, then depth 1), then
+    the root rule plus the forced-kill bonus."""
     evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
     if not evaluated:
         return STOP
     worst = {a: min(m.cells[(a, b)].s_me for b in m.theirs) for a in evaluated}
 
-    def tier(a: int) -> int:
-        if worst[a] >= p.theta:
-            return 2
-        return 1 if worst[a] > 0 else 0
+    def tier(a: int) -> tuple[int, int]:
+        d1 = _tier(worst[a], p)
+        if deep is None:
+            return (d1, d1)
+        return (_tier(deep[a].s_me, p) if a in deep else 0, d1)
 
     best = max(tier(a) for a in evaluated)
     pool = [a for a in evaluated if tier(a) == best]
-    if best == 0 and searcher is not None:
+    if best[0] == 0 and searcher is not None:
         pool = _fallback(evaluated, m, searcher)
 
     def score(a: int) -> float:
         qs = [m.cells[(a, b)].q for b in m.theirs]
-        return (1 - p.beta) * min(qs) + p.beta * sum(qs) / len(qs)
+        value = (1 - p.beta) * min(qs) + p.beta * sum(qs) / len(qs)
+        if deep is not None and a in deep and deep[a].kill:
+            value += p.forced_kill_value
+        return value
 
     pool.sort(key=ORDER.index)
     return max(pool, key=score)

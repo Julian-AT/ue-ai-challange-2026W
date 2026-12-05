@@ -31,9 +31,12 @@ class Params:
     room_weight: float = 0.02
     room_cap: int = 60
 
-    trap_weight: float = 0.0
-    kill_value: float = 0.0
-    approach_value: float = 0.0
+    contact_dist: int = 5
+    forced_kill_value: float = 0.8
+
+    trap_weight: float = 0.1
+    kill_value: float = 0.5
+    approach_value: float = 0.15
 
 
 def with_overrides(p: Params, overrides: dict[str, float]) -> Params:

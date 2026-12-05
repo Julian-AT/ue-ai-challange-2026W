@@ -41,4 +41,6 @@ class Group187Agent(agents.BaseAgent):
         view = parse(own_obs(obs, self.agent_id), self.agent_id)
         self.tracker.update(view)
         searcher = Searcher(view, self.tracker, self.params, Deadline(start, self.params))
-        return choose(searcher.matrix(), self.params, searcher)
+        m = searcher.matrix()
+        deep = searcher.deepen(m, searcher.viable(m)) if searcher.in_contact() else None
+        return choose(m, self.params, searcher, deep)
