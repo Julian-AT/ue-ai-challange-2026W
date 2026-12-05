@@ -104,12 +104,28 @@ All at time_scale 3.4 (i5 emulation), seat-swapped paired seeds.
 
 ## Next
 
-- S6 suite (`arena/results/s6_suite.jsonl`); commit if no regression.
-- Round 1 submission (deadline 07.12.26 per slides): `make submission`,
-  `check_submission`, upload is the user's call.
-- CMA-ES overnight on the final structure (`python -m arena.tune --base
-  snap:s6`, field `simple=2,vsa=1,snap:s3=2,snap:s5=2,snap:s1=1`).
-- Then a final suite of tuned vs untuned before adopting tuned defaults.
+Round 1 package built from S6 (`7a3e319`): `make submission` passes
+`check_submission`, zip 18 KB, a clean install from the zip into a cloned
+env wins 6/6 vs SimpleAgent. Upload is the user's call.
+
+Overnight (started 2026-12-05 23:01): CMA-ES run `t2`
+(`python -m arena.tune --base snap:s6 --run t2 --generations 25 --popsize
+10 --pairs 8 --field simple=2,vsa=1,snap:s3=2,snap:s5=2,snap:s1=1`),
+about 36 min per generation, checkpoint `arena/results/tune/t2/es.pkl`,
+resumable by rerunning the same command. The S5/S6 suite spikes (221 ms)
+were machine-wide load bursts: they cluster in two seed windows where the
+opponent snapshots spiked too; 190k instrumented loaded moves had none
+over 80 ms.
+
+Morning, after about 13 generations:
+1. Stop the tuner; read `es.result.xfavorite` from the checkpoint
+   (`overrides(list(x))`) plus the best logged candidates of the last
+   generations.
+2. Confirmation suite on held-out seeds for each candidate:
+   `python -m arena.suite 'snap:s6@{...}' --vs snap:s6=150,snap:s5=150,
+   snap:s3=150,simple=100,vsa=50,mcts=25`.
+3. Adopt as new `Params` defaults only if it beats S6 head to head and
+   loses nothing against the zoo; then rebuild the zip and rerun checks.
 
 ### Reference recipes (scratchpad copies are volatile)
 
