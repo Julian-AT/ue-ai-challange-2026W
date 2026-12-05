@@ -1,0 +1,66 @@
+Group 187 - Pommerman agent
+
+Approach: deterministic search, no learning, no external packages beyond
+numpy and the pommerman framework (which is only imported for BaseAgent).
+
+1. State tracking (tracker.py, obs.py)
+   - Own stats come from the observation. The opponent's ammo, blast range
+     and kick are hidden, so they are inferred from board changes: items it
+     walks onto, the strength of bombs that appear under it, bombs it
+     pushes, and how many of its bombs are alive at once. Items it may have
+     picked up unseen (wood burning next to it) raise an expected value and
+     an upper bound.
+   - Bomb owners are followed from step to step, including moving bombs.
+   - Hidden items: about 20 of the 36 wood cells hold one. The tracker keeps
+     the probability that a remaining wood cell holds an item.
+
+2. Exact simulator (fastsim.py, sim.py)
+   - A port of the framework's ForwardModel.step on plain Python objects,
+     about 4x faster than the original. It reproduces the engine exactly,
+     including the order-dependent collision, bounce and kick rules; a test
+     compares both on more than 100,000 random transitions.
+
+3. Bomb timeline and survivability (timeline.py, safety.py, bits.py)
+   - From any state we step the simulator with both agents removed for 12
+     steps. That gives, per future step, which cells are on fire, blocked or
+     wood, including chain explosions and rolling bombs.
+   - Survivability: a breadth-first search over (cell, time) on 13x13
+     bitboards, waiting allowed, where the opponent's body may block cells it
+     can reach within 3 steps. Cells from which no path survives the horizon
+     are pruned; the remaining (cell, time) count is the score. 0 means we
+     cannot escape.
+
+4. Decision (search.py)
+   - Every step: all our actions against all opponent actions (up to 6x6
+     joint moves), each simulated exactly and scored.
+   - Safety first: actions are grouped into tiers by their worst case over
+     the opponent's replies (no escape / some room / plenty of room).
+   - When the opponent is within 5 cells, a paranoid joint search looks 2, 3
+     and 4 moves deep (alpha-beta with values capped at "plenty of room"),
+     iterative deepening under the time limit. Deeper results are compared
+     first, so traps that close several moves later are avoided, and if
+     every move loses, the one that loses latest is chosen. The depth-2
+     search also proves forced kills.
+   - Within the safest tier: (1 - beta) * worst case + beta * average of a
+     value made of goal pull (items, wood worth bombing, cells where an item
+     may appear; discounted by arrival time on the bomb timeline), room to
+     move, and pressure on the opponent (how much its survivability shrinks).
+   - Farming first; once nothing is left to farm or late in the game the
+     agent hunts: trap pressure goes up and cells near the opponent become
+     goals. Two agents bouncing into each other forever is detected and
+     broken.
+
+5. Time and memory
+   - The search stops after 250 ms (half the 500 ms limit) and a deeper
+     iteration only starts if the previous one suggests it fits. Measured
+     with the i5-6400 emulated at 3.4x slower than the development machine:
+     no move over the limit in local stress tests, about 110 MB memory.
+
+6. How it was built and tuned
+   - Local arena: seeded, seat-swapped games against SimpleAgent, the course
+     MCTS and very simple agents, and our own earlier versions; Wilson
+     confidence intervals; CMA-ES for the weights.
+   - Results of the version submitted (i5 timing): 100% wins in 400 games
+     against SimpleAgent, 100% in 100 games against the course MCTS agent,
+     99% in 100 games against the very simple agent; no own deaths against
+     SimpleAgent and MCTS.

@@ -32,6 +32,7 @@ class Params:
 
     contact_dist: int = 5
     max_depth: int = 4
+    depth_growth: float = 6.0
     forced_kill_value: float = 0.8
 
     trap_weight: float = 0.1

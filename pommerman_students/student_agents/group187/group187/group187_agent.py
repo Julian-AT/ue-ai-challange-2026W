@@ -52,11 +52,16 @@ class Group187Agent(agents.BaseAgent):
             viable = searcher.viable(m)
             deep = searcher.deepen(m, viable)
             depth = 3
+            last = time.perf_counter() - start
             while deep is not None and depth <= self.params.max_depth:
+                if last * self.params.depth_growth > searcher.deadline.remaining():
+                    break
+                began = time.perf_counter()
                 values = searcher.deepen_to(m, viable, depth)
                 if values is None:
                     break
                 deeper.append(values)
+                last = time.perf_counter() - began
                 depth += 1
         avoid = self._last_action if self._bounces >= self.params.bounce_limit else None
         action = choose(m, self.params, searcher, deep, avoid, deeper)

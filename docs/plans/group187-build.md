@@ -76,13 +76,40 @@ Timing: idle M4 max move 28 ms (about 97 ms on the i5 estimate), RSS 106 MB.
 Profile: `ForwardModel.step` is about half the time (30 us/call, enum
 overhead); a lean exact simulator is the main speed lever (S6).
 
+## S4 to S6 (done)
+
+All at time_scale 3.4 (i5 emulation), seat-swapped paired seeds.
+
+| Version | vs simple | vs mcts | vs vsa | vs S3: win / loss / both dead |
+|---|---|---|---|---|
+| S4 (anti-draw, n=400/200/100/400) | 99.0% | 99.0% | 97% | 10.5% / 6.5% / 2.8% |
+| S5 (lean sim + depth 4, n=400/100/100/400) | 100% | 100% | 99% | 9.5% / 2.0% / 0.3% |
+
+- Lean simulator `fastsim.py`: exact port of `ForwardModel.step`, 4.8 us
+  vs 21.4 us per step; differential test 0 mismatches over more than 10^5
+  fuzzed transitions (kicks, rolling bombs, chains). Decisions identical to
+  S4 on 3490 replayed positions.
+- Loss analysis S4 vs S3 (seeds 22, 59, 135, 170, 43): we stepped into a
+  pocket or bombed next to the opponent; depth 2 rated it fully safe; the
+  opponent closed it 3 to 4 plies later (seed 22: bomb, step away, kick it
+  into our exit). Fix: iterative deepening to depth 4 in contact, capped
+  paranoid alpha-beta, tiers compared from the deepest level down.
+- Head to head S5 vs S4: 13.0% win, 5.8% loss, 2.5% both dead.
+- S6: depth d+1 only starts if 6x the previous iteration still fits before
+  the soft deadline (one 221 ms move under 10-way parallel load in S5).
+  Idle stress: max 73.7 ms of 147 ms scaled, 0 overruns, 133 MB.
+- Items vs S3 are behind (6.6 vs 8.9 per game); the course tiebreak is
+  total items over all games, so the tuner's item weight went 0.05 -> 0.15
+  and `bomb_spot_discount` and `gamma` joined the search space.
+
 ## Next
 
-- S4 suite results (`arena/results/s4_suite.jsonl`).
-- CMA-ES tuning (`python -m arena.tune`) on a snapshot, field of templates
-  plus careful snapshots.
-- Optional S6: lean simulator with differential tests, deeper kill search.
-- Submission: `docs/submission/description.txt`, `make submission`.
+- S6 suite (`arena/results/s6_suite.jsonl`); commit if no regression.
+- Round 1 submission (deadline 07.12.26 per slides): `make submission`,
+  `check_submission`, upload is the user's call.
+- CMA-ES overnight on the final structure (`python -m arena.tune --base
+  snap:s6`, field `simple=2,vsa=1,snap:s3=2,snap:s5=2,snap:s1=1`).
+- Then a final suite of tuned vs untuned before adopting tuned defaults.
 
 ### Reference recipes (scratchpad copies are volatile)
 

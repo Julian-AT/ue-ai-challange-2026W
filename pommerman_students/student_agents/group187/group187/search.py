@@ -29,6 +29,9 @@ class Deadline:
     def soft(self) -> bool:
         return time.perf_counter() > self._soft
 
+    def remaining(self) -> float:
+        return self._soft - time.perf_counter()
+
 
 def candidate_actions(
     board: list[int], pos: tuple[int, int], ammo: int, can_kick: bool, bomb_cells: set
