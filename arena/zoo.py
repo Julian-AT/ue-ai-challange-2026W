@@ -2,7 +2,9 @@
 
 Specs: simple, vsa, mcts, dqn, statue, random, group187, snap:<tag>.
 `time_scale` emulates a slower CPU: time budgets are divided by it, so
-3.4 on the M4 Pro approximates the tournament's i5-6400.
+3.4 on the M4 Pro approximates the tournament's i5-6400. Our agents run
+strict: an exception reaches the match harness (recorded, move becomes
+Stop) instead of the agent's own guard (move becomes Stop).
 """
 
 import importlib
@@ -80,7 +82,8 @@ def _load_snapshot(tag: str, time_scale: float) -> agents.BaseAgent:
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     module = importlib.import_module(f"g187_{tag}.group187_agent")
-    return module.Group187Agent(time_scale=time_scale)
+    params = importlib.import_module(f"g187_{tag}.params").Params(strict=True)
+    return module.Group187Agent(time_scale=time_scale, params=params)
 
 
 def make_agent(spec: str, time_scale: float = 1.0) -> agents.BaseAgent:
@@ -103,6 +106,7 @@ def make_agent(spec: str, time_scale: float = 1.0) -> agents.BaseAgent:
             return agents.RandomAgent()
         case "group187":
             from group187.group187_agent import Group187Agent
+            from group187.params import Params
 
-            return Group187Agent(time_scale=time_scale)
+            return Group187Agent(time_scale=time_scale, params=Params(strict=True))
     raise ValueError(f"unknown agent spec {spec!r}")
