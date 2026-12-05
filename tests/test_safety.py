@@ -10,15 +10,17 @@ from group187 import bits, sim
 from group187.obs import parse
 from group187.safety import spread, survivability
 from group187.timeline import build_timeline
+from tests import engine
 from tests.corpus import play
+from tests.engine import EngineState
 from tests.test_sim import truth_tracker
 
 HORIZON = 12
 
 
-def alone(state: sim.SimState, me: int) -> sim.SimState:
+def alone(state: EngineState, me: int) -> EngineState:
     """The same world with the opponent removed and no kicking for us."""
-    s = sim.clone(state)
+    s = engine.clone(state)
     other = s.agents[1 - me]
     if other.is_alive:
         s.board[other.position] = 0
@@ -27,7 +29,7 @@ def alone(state: sim.SimState, me: int) -> sim.SimState:
     return s
 
 
-def oracle_survives(state: sim.SimState, me: int, horizon: int) -> bool:
+def oracle_survives(state: EngineState, me: int, horizon: int) -> bool:
     """Some sequence of Stop/Up/Down/Left/Right keeps us alive for `horizon` steps.
 
     Without moving bombs the world does not depend on our path, so the set of
@@ -35,13 +37,13 @@ def oracle_survives(state: sim.SimState, me: int, horizon: int) -> bool:
     """
     worlds = [state]
     for _ in range(horizon):
-        worlds.append(sim.step(worlds[-1], [0, 0]))
+        worlds.append(engine.step(worlds[-1], [0, 0]))
     frontier = {state.agents[me].position}
     for t in range(horizon):
         nxt = set()
         for pos in frontier:
             for action in range(5):
-                w = sim.clone(worlds[t])
+                w = engine.clone(worlds[t])
                 agent = w.agents[me]
                 agent.position = pos
                 agent.is_alive = True
@@ -72,9 +74,9 @@ def dangerous_states(seeds: range, per_game: int):
         yield from rng.sample(candidates, min(per_game, len(candidates)))
 
 
-def add_danger(state: sim.SimState, me: int, rng: random.Random) -> sim.SimState:
+def add_danger(state: EngineState, me: int, rng: random.Random) -> EngineState:
     """Extra bombs and flames on free cells near us, so some states are lost."""
-    s = sim.clone(state)
+    s = engine.clone(state)
     r0, c0 = s.agents[me].position
     owner = s.agents[1 - me]
     taken = {b.position for b in s.bombs} | {f.position for f in s.flames}
@@ -96,9 +98,9 @@ def check_against_oracle(seeds: range, per_game: int) -> tuple[int, int]:
     rng = random.Random(1)
     checked = escapes = 0
     for step, me in dangerous_states(seeds, per_game):
-        state = alone(sim.build(parse(step.obs[me], me), truth_tracker(step, me)), me)
-        state = add_danger(state, me, rng)
-        tl = build_timeline(state, HORIZON)
+        built = sim.build(parse(step.obs[me], me), truth_tracker(step, me))
+        state = add_danger(alone(engine.to_engine(built), me), me, rng)
+        tl = build_timeline(engine.to_lean(state), HORIZON)
         ours = survivability(tl, bits.bit(state.agents[me].position), 0, 0) > 0
         assert ours == oracle_survives(state, me, HORIZON), (step.obs[me]["position"], me)
         checked += 1
@@ -122,9 +124,9 @@ def test_spread_blocks_and_more_pessimism_never_helps():
     for step, me in dangerous_states(range(2), 20):
         state = sim.build(parse(step.obs[me], me), truth_tracker(step, me))
         tl = build_timeline(state, HORIZON)
-        mine = bits.bit(state.agents[me].position)
+        mine = bits.bit(state.agents[me].pos)
         other = state.agents[1 - me]
-        theirs = bits.bit(other.position) if other.is_alive else 0
+        theirs = bits.bit(other.pos) if other.alive else 0
         scores = [survivability(tl, mine, theirs, k) for k in range(5)]
         assert scores == sorted(scores, reverse=True)
         if theirs:

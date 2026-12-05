@@ -1,13 +1,14 @@
-"""Goals (items, wood to bomb, reveals) and their time-aware pull."""
+"""Goals (items, wood to bomb, reveals) and their time-aware pull.
 
-import numpy as np
+Boards are flat 121-cell lists, index r * 11 + c.
+"""
 
 from . import bits
 from .bits import nb
 from .params import Params
 from .timeline import Timeline
 
-RIGID, WOOD, FLAMES = 1, 2, 4
+RIGID, WOOD = 1, 2
 EXTRA_BOMB, INCR_RANGE, KICK = 6, 7, 8
 FLOOD_STEPS = 30
 _DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
@@ -25,25 +26,23 @@ def item_value(kind: int, ammo: int, strength: int, can_kick: bool, p: Params) -
     return p.item_value + bonus
 
 
-def blast_cells(
-    rows: list[list[int]], pos: tuple[int, int], strength: int
-) -> list[tuple[int, int]]:
+def blast_cells(board: list[int], pos: tuple[int, int], strength: int) -> list[tuple[int, int]]:
     """Cells a bomb at pos would cover; stops at rigid, includes and stops at wood."""
     out = [pos]
     for dr, dc in _DIRS:
         r, c = pos
         for _ in range(strength - 1):
             r, c = r + dr, c + dc
-            if not (0 <= r < 11 and 0 <= c < 11) or rows[r][c] == RIGID:
+            if not (0 <= r < 11 and 0 <= c < 11) or board[r * 11 + c] == RIGID:
                 break
             out.append((r, c))
-            if rows[r][c] == WOOD:
+            if board[r * 11 + c] == WOOD:
                 break
     return out
 
 
 def bomb_spot_value(
-    rows: list[list[int]],
+    board: list[int],
     pos: tuple[int, int],
     strength: int,
     doomed_wood: int,
@@ -52,8 +51,8 @@ def bomb_spot_value(
 ) -> float:
     """Expected item value freed by a bomb here, minus visible items it burns."""
     value = 0.0
-    for r, c in blast_cells(rows, pos, strength):
-        cell = rows[r][c]
+    for r, c in blast_cells(board, pos, strength):
+        cell = board[r * 11 + c]
         if cell == WOOD and not doomed_wood & bits.BIT[r][c]:
             value += p_item * p.item_value
         elif EXTRA_BOMB <= cell <= KICK:
@@ -62,33 +61,30 @@ def bomb_spot_value(
 
 
 def goals(
-    board: np.ndarray,
+    board: list[int],
     tl: Timeline,
     ammo: int,
     strength: int,
     can_kick: bool,
     p_item: float,
-    wood_ever: np.ndarray,
+    wood_ever: int,
     p: Params,
 ) -> dict[int, float]:
-    """Goal bit -> value, from the root state."""
+    """Goal bit -> value. `wood_ever` marks cells that were wood at some point."""
     out: dict[int, float] = {}
-    for r, c in np.argwhere((board >= EXTRA_BOMB) & (board <= KICK)):
-        out[bits.BIT[r][c]] = item_value(int(board[r, c]), ammo, strength, can_kick, p)
+    for r, c in bits.cells(tl.powerups[0]):
+        out[bits.BIT[r][c]] = item_value(board[r * 11 + c], ammo, strength, can_kick, p)
     reveal = p_item * p.item_value
     doomed = tl.wood[0] & ~tl.wood[-1]
-    for r, c in bits.cells(doomed):
-        out[bits.BIT[r][c]] = max(out.get(bits.BIT[r][c], 0.0), reveal)
-    for r, c in np.argwhere((board == FLAMES) & wood_ever):
+    for r, c in bits.cells(doomed | (tl.lethal[0] & wood_ever)):
         b = bits.BIT[r][c]
         out[b] = max(out.get(b, 0.0), reveal)
     if ammo == 0 and not out:
         return out
     discount = p.bomb_spot_discount * (1.0 if ammo > 0 else 0.5)
-    rows = board.tolist()
     open_cells = ~tl.blocked[0] & bits.INSIDE
     for r, c in bits.cells(open_cells & ~tl.lethal[0]):
-        v = bomb_spot_value(rows, (r, c), strength, doomed, p_item, p) * discount
+        v = bomb_spot_value(board, (r, c), strength, doomed, p_item, p) * discount
         if v > 0:
             b = bits.BIT[r][c]
             out[b] = max(out.get(b, 0.0), v)

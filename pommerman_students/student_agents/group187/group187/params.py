@@ -7,7 +7,6 @@ from dataclasses import dataclass, replace
 class Params:
     time_scale: float = 1.0
     soft_ms: float = 250.0
-    hard_ms: float = 300.0
     strict: bool = False
 
     horizon: int = 12

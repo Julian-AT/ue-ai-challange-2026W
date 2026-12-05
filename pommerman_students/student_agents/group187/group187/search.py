@@ -25,17 +25,13 @@ RIGID, WOOD, BOMB_CELL = 1, 2, 3
 class Deadline:
     def __init__(self, start: float, p: Params) -> None:
         self._soft = start + p.soft_ms / 1000 / p.time_scale
-        self._hard = start + p.hard_ms / 1000 / p.time_scale
 
     def soft(self) -> bool:
         return time.perf_counter() > self._soft
 
-    def hard(self) -> bool:
-        return time.perf_counter() > self._hard
-
 
 def candidate_actions(
-    board, pos: tuple[int, int], ammo: int, can_kick: bool, bomb_cells: set
+    board: list[int], pos: tuple[int, int], ammo: int, can_kick: bool, bomb_cells: set
 ) -> list[int]:
     """Actions that differ from Stop for an agent acting alone."""
     out = [STOP]
@@ -44,7 +40,7 @@ def candidate_actions(
         r, c = pos[0] + dr, pos[1] + dc
         if not (0 <= r < 11 and 0 <= c < 11):
             continue
-        cell = board[r][c]
+        cell = board[r * 11 + c]
         if cell in (RIGID, WOOD) or ((r, c) in bomb_cells and not can_kick):
             continue
         out.append(a)
@@ -65,7 +61,7 @@ class Matrix:
     mine: list[int]
     theirs: list[int]
     cells: dict[tuple[int, int], Cell] = field(default_factory=dict)
-    children: dict[tuple[int, int], sim.SimState] = field(default_factory=dict)
+    children: dict[tuple[int, int], sim.State] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -126,9 +122,9 @@ class Searcher:
         self.cache = TimelineCache(p.horizon)
         self.root_tl = self.cache.get(self.root)
         self.p_item = tracker.p_item(view.board)
-        self.wood_ever = tracker.wood_ever
+        self.wood_ever = tracker.wood_ever_bits()
         self.targets = planner.goals(
-            view.board,
+            self.root.board,
             self.root_tl,
             view.ammo,
             view.strength,
@@ -154,7 +150,7 @@ class Searcher:
         near &= ~self.root_tl.blocked[0] & ~bits.bit(opp_pos)
         return {bits.BIT[r][c]: self.p.approach_value for r, c in bits.cells(near)}
 
-    def _targets_after_own_bomb(self, child: sim.SimState, tl: Timeline) -> dict[int, float]:
+    def _targets_after_own_bomb(self, child: sim.State, tl: Timeline) -> dict[int, float]:
         if self._after_bomb is None:
             v = self.view
             self._after_bomb = planner.goals(
@@ -170,17 +166,16 @@ class Searcher:
             _merge(self._after_bomb, self._approach)
         return self._after_bomb
 
-    def _goal_value(self, a: int, child: sim.SimState, tl: Timeline, me_bit: int) -> float:
+    def _goal_value(self, a: int, child: sim.State, tl: Timeline, me_bit: int) -> float:
         bombed = a == BOMB
         k = (id(tl), me_bit, bombed)
         cached = self._pull.get(k)
         if cached is not None:
             return cached
         if bombed:
-            rows = self.view.board.tolist()
             doomed = self.root_tl.wood[0] & ~self.root_tl.wood[-1]
             realized = planner.bomb_spot_value(
-                rows, self.view.pos, self.view.strength, doomed, self.p_item, self.p
+                self.root.board, self.view.pos, self.view.strength, doomed, self.p_item, self.p
             )
             targets = self._targets_after_own_bomb(child, tl)
             value = realized + planner.pull(tl, me_bit, targets, self.p.gamma)
@@ -199,14 +194,14 @@ class Searcher:
         child = sim.step(self.root, self._joint(a, b))
         me_agent, opp_agent = child.agents[self.me], child.agents[self.opp]
         opp_existed = self.view.opp_pos is not None
-        terminal = _terminal(me_agent.is_alive, opp_agent.is_alive, opp_existed, p)
+        terminal = _terminal(me_agent.alive, opp_agent.alive, opp_existed, p)
         if terminal is not None:
-            return Cell(terminal, 0 if not me_agent.is_alive else WIN_ROOM, me_agent.is_alive)
+            return Cell(terminal, 0 if not me_agent.alive else WIN_ROOM, me_agent.alive)
         if children is not None:
             children[(a, b)] = child
         tl = self.cache.get(child)
-        me_bit = bits.bit(me_agent.position)
-        opp_bit = bits.bit(opp_agent.position) if opp_agent.is_alive else 0
+        me_bit = bits.bit(me_agent.pos)
+        opp_bit = bits.bit(opp_agent.pos) if opp_agent.alive else 0
         s_me = survivability(tl, me_bit, opp_bit, p.k_defend)
         q = p.goal_scale * self._goal_value(a, child, tl, me_bit)
         q += p.room_weight * min(s_me, p.room_cap) / p.room_cap
@@ -225,14 +220,14 @@ class Searcher:
 
     def matrix(self) -> Matrix:
         v = self.view
-        rows = v.board.tolist()
+        board = self.root.board
         bomb_cells = {b.pos for b in v.bombs}
-        mine = candidate_actions(rows, v.pos, v.ammo, v.can_kick, bomb_cells)
+        mine = candidate_actions(board, v.pos, v.ammo, v.can_kick, bomb_cells)
         if v.opp_pos is None:
             theirs = [STOP]
         else:
             opp = self.root.agents[self.opp]
-            theirs = candidate_actions(rows, v.opp_pos, opp.ammo, opp.can_kick, bomb_cells)
+            theirs = candidate_actions(board, v.opp_pos, opp.ammo, opp.kick, bomb_cells)
         m = Matrix(mine, theirs)
         for a in mine:
             if m.cells and self.deadline.soft():
@@ -284,18 +279,14 @@ class Searcher:
             return None
         return out
 
-    def _reply(self, child: sim.SimState) -> Deep:
+    def _reply(self, child: sim.State) -> Deep:
         """Our best follow-up in `child` against the opponent's worst reply."""
         p = self.p
         me_agent, opp_agent = child.agents[self.me], child.agents[self.opp]
-        rows = child.board.tolist()
-        bomb_cells = {b.position for b in child.bombs}
-        mine = candidate_actions(
-            rows, me_agent.position, me_agent.ammo, me_agent.can_kick, bomb_cells
-        )
-        theirs = candidate_actions(
-            rows, opp_agent.position, opp_agent.ammo, opp_agent.can_kick, bomb_cells
-        )
+        board = child.board
+        bomb_cells = {b.pos for b in child.bombs}
+        mine = candidate_actions(board, me_agent.pos, me_agent.ammo, me_agent.kick, bomb_cells)
+        theirs = candidate_actions(board, opp_agent.pos, opp_agent.ammo, opp_agent.kick, bomb_cells)
         leaves: dict[tuple[int, int], tuple[int, Timeline | None, int]] = {}
 
         def leaf(a: int, b: int) -> tuple[int, Timeline | None, int]:
@@ -307,13 +298,13 @@ class Searcher:
                 raise _DeadlineError
             state = sim.step(child, self._joint(a, b))
             me_leaf, opp_leaf = state.agents[self.me], state.agents[self.opp]
-            if not me_leaf.is_alive:
+            if not me_leaf.alive:
                 found = (0, None, 0)
-            elif not opp_leaf.is_alive:
+            elif not opp_leaf.alive:
                 found = (p.theta, None, 0)
             else:
                 tl = self.cache.get(state)
-                mine_bit, opp_bit = bits.bit(me_leaf.position), bits.bit(opp_leaf.position)
+                mine_bit, opp_bit = bits.bit(me_leaf.pos), bits.bit(opp_leaf.pos)
                 s = survivability(tl, mine_bit, opp_bit, p.k_defend)
                 found = (min(s, p.theta), tl, opp_bit)
             leaves[(a, b)] = found
@@ -332,7 +323,7 @@ class Searcher:
 
         kill = False
         if p.forced_kill_value > 0:
-            for a in _kill_order(mine, me_agent.position, bomb_cells):
+            for a in _kill_order(mine, me_agent.pos, bomb_cells):
                 if all(_forces(leaf(a, b), p.theta) for b in theirs):
                     kill = True
                     break
@@ -344,9 +335,9 @@ class Searcher:
         actions[self.me], actions[self.opp] = a, b
         child = sim.step(self.root, actions)
         agent = child.agents[self.me]
-        if not agent.is_alive:
+        if not agent.alive:
             return 0
-        return survivability(self.cache.get(child), bits.bit(agent.position), 0, 0)
+        return survivability(self.cache.get(child), bits.bit(agent.pos), 0, 0)
 
 
 def _merge(into: dict[int, float], extra: dict[int, float]) -> None:

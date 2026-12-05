@@ -10,7 +10,7 @@ from group187.search import Deadline, Searcher, candidate_actions
 from group187.tracker import Tracker
 from tests.corpus import play
 
-P = Params(soft_ms=10_000, hard_ms=10_000)
+P = Params(soft_ms=10_000)
 
 
 def naive(searcher: Searcher, a1: int, theirs: list[int]) -> tuple[int, bool]:
@@ -18,31 +18,31 @@ def naive(searcher: Searcher, a1: int, theirs: list[int]) -> tuple[int, bool]:
     worst1, kill1 = theta, True
     for b1 in theirs:
         child = sim.step(searcher.root, searcher._joint(a1, b1))
-        if not child.agents[me].is_alive:
+        if not child.agents[me].alive:
             worst1, kill1 = 0, False
             continue
-        if not child.agents[opp].is_alive:
+        if not child.agents[opp].alive:
             continue
-        rows = child.board.tolist()
-        bombs = {b.position for b in child.bombs}
+        rows = child.board
+        bombs = {b.pos for b in child.bombs}
         m_agent, o_agent = child.agents[me], child.agents[opp]
-        mine2 = candidate_actions(rows, m_agent.position, m_agent.ammo, m_agent.can_kick, bombs)
-        theirs2 = candidate_actions(rows, o_agent.position, o_agent.ammo, o_agent.can_kick, bombs)
+        mine2 = candidate_actions(rows, m_agent.pos, m_agent.ammo, m_agent.kick, bombs)
+        theirs2 = candidate_actions(rows, o_agent.pos, o_agent.ammo, o_agent.kick, bombs)
         best2, kill2 = 0, False
         for a2 in mine2:
             worst2, forced = theta, True
             for b2 in theirs2:
                 leaf = sim.step(child, searcher._joint(a2, b2))
                 lm, lo = leaf.agents[me], leaf.agents[opp]
-                if not lm.is_alive:
+                if not lm.alive:
                     worst2, forced = 0, False
                     continue
-                if not lo.is_alive:
+                if not lo.alive:
                     continue
                 tl = searcher.cache.get(leaf)
-                s = min(survivability(tl, bits.bit(lm.position), bits.bit(lo.position), 3), theta)
+                s = min(survivability(tl, bits.bit(lm.pos), bits.bit(lo.pos), 3), theta)
                 worst2 = min(worst2, s)
-                doomed = survivability(tl, bits.bit(lo.position), 0, 0) == 0
+                doomed = survivability(tl, bits.bit(lo.pos), 0, 0) == 0
                 forced = forced and s >= theta and doomed
             best2 = max(best2, worst2)
             kill2 = kill2 or forced

@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import bits
 from .obs import BombObs, Pos, View
 
 EXTRA_BOMB, INCR_RANGE, KICK = 6, 7, 8
@@ -55,6 +56,9 @@ class Tracker:
         self.prev = view
         self.history.append(view.pos)
         self.step += 1
+
+    def wood_ever_bits(self) -> int:
+        return bits.from_bool(self.wood_ever)
 
     def owner(self, pos: Pos) -> int:
         return self.owners.get(pos, UNKNOWN)

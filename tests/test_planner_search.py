@@ -31,7 +31,7 @@ class TestPlanner:
         rows = np.zeros((11, 11), dtype=int)
         rows[5, 7] = 2
         rows[3, 5] = 1
-        cells = set(blast_cells(rows.tolist(), (5, 5), 4))
+        cells = set(blast_cells(rows.ravel().tolist(), (5, 5), 4))
         assert (5, 7) in cells and (5, 8) not in cells
         assert (4, 5) in cells and (3, 5) not in cells
         assert {(5, 2), (8, 5), (5, 5)} <= cells
@@ -41,7 +41,7 @@ class TestPlanner:
         rows[5, 6] = 2
         rows[5, 4] = 2
         rows[4, 5] = 8
-        value = bomb_spot_value(rows.tolist(), (5, 5), 2, bits.bit((5, 4)), 0.5, P)
+        value = bomb_spot_value(rows.ravel().tolist(), (5, 5), 2, bits.bit((5, 4)), 0.5, P)
         assert value == pytest.approx(0.5 * P.item_value - P.burn_item_penalty)
 
     def test_kick_is_worth_more_until_owned(self):
@@ -71,9 +71,21 @@ class TestSearch:
         rows = np.zeros((11, 11), dtype=int)
         rows[4, 5] = 1
         rows[6, 5] = 2
-        assert candidate_actions(rows.tolist(), (5, 5), 1, False, {(5, 4)}) == [STOP, RIGHT, BOMB]
-        assert candidate_actions(rows.tolist(), (5, 5), 0, True, {(5, 4)}) == [STOP, LEFT, RIGHT]
-        assert candidate_actions(rows.tolist(), (0, 0), 1, False, {(0, 0)}) == [STOP, DOWN, RIGHT]
+        assert candidate_actions(rows.ravel().tolist(), (5, 5), 1, False, {(5, 4)}) == [
+            STOP,
+            RIGHT,
+            BOMB,
+        ]
+        assert candidate_actions(rows.ravel().tolist(), (5, 5), 0, True, {(5, 4)}) == [
+            STOP,
+            LEFT,
+            RIGHT,
+        ]
+        assert candidate_actions(rows.ravel().tolist(), (0, 0), 1, False, {(0, 0)}) == [
+            STOP,
+            DOWN,
+            RIGHT,
+        ]
 
     def test_safety_tier_beats_value(self):
         m = Matrix([STOP, UP], [STOP, DOWN])
