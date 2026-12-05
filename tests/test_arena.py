@@ -1,0 +1,113 @@
+import json
+
+import numpy as np
+import pytest
+
+from arena.groupsim import p_first, pair_records
+from arena.match import GameResult, play_game
+from arena.runner import paired_jobs
+from arena.stats import summarize, wilson
+
+
+def result(
+    specs: tuple[str, str],
+    alive: tuple[bool, bool],
+    items: tuple[int, int] = (0, 0),
+    time_scale: float = 1.0,
+) -> GameResult:
+    return GameResult(
+        specs=specs,
+        seed=0,
+        time_scale=time_scale,
+        alive=alive,
+        items=items,
+        steps=100,
+        max_move_ms=(1.0, 2.0),
+        overruns=(0, 0),
+        errors=(None, None),
+    )
+
+
+class TestWilson:
+    def test_known_interval(self):
+        low, high = wilson(50, 100)
+        assert low == pytest.approx(0.4038, abs=1e-4)
+        assert high == pytest.approx(0.5962, abs=1e-4)
+
+    def test_extremes_stay_in_unit_interval(self):
+        assert wilson(0, 10)[0] == 0.0
+        assert wilson(10, 10)[1] == 1.0
+        assert wilson(0, 0) == (0.0, 1.0)
+
+
+class TestSummarize:
+    def test_counts_from_the_named_agents_seat(self):
+        games = [
+            result(("us", "them"), (True, False), items=(5, 1)),
+            result(("them", "us"), (True, False), items=(2, 3)),
+            result(("them", "us"), (True, True)),
+            result(("us", "them"), (False, False)),
+            result(("us", "other"), (True, False)),
+        ]
+        s = summarize(games, "us", "them")
+        assert (s.games, s.wins, s.losses, s.timeouts, s.double_deaths) == (4, 1, 1, 1, 1)
+        assert s.items_per_game == pytest.approx(8 / 4)
+        assert s.opponent_items_per_game == pytest.approx(3 / 4)
+        assert s.max_move_ms == 2.0
+
+    def test_json_round_trip(self):
+        r = result(("us", "them"), (True, False), items=(4, 2))
+        assert GameResult.from_json(json.loads(json.dumps(r.to_json()))) == r
+
+
+class TestGroupSim:
+    def test_pair_records_orients_rows_to_first_agent(self):
+        games = [
+            result(("a", "b"), (True, False), items=(3, 1)),
+            result(("b", "a"), (True, False), items=(2, 7)),
+            result(("a", "b"), (True, False), time_scale=3.4),
+        ]
+        rows = pair_records(games, "a", "b", time_scale=1.0)
+        assert rows.tolist() == [[1, 0, 3, 1], [0, 1, 7, 2]]
+
+    def test_dominant_agent_always_wins_group(self):
+        records = {
+            ("a", "b"): np.array([[1, 0, 0, 0]]),
+            ("a", "c"): np.array([[1, 0, 0, 0]]),
+            ("b", "c"): np.array([[0, 0, 0, 0]]),
+        }
+        assert p_first(["a", "b", "c"], records, trials=1000) == {"a": 1.0, "b": 0.0, "c": 0.0}
+
+    def test_items_break_point_ties(self):
+        records = {
+            ("a", "b"): np.array([[0, 0, 4, 2]]),
+            ("a", "c"): np.array([[0, 0, 4, 9]]),
+            ("b", "c"): np.array([[0, 0, 2, 9]]),
+        }
+        assert p_first(["a", "b", "c"], records, trials=1000)["c"] == 1.0
+
+    def test_exact_ties_split_evenly(self):
+        records = {("a", "b"): np.array([[0, 0, 1, 1]])}
+        p = p_first(["a", "b"], records, trials=20_000)
+        assert p["a"] == pytest.approx(0.5, abs=0.02)
+
+    def test_missing_pairing_is_an_error(self):
+        with pytest.raises(ValueError, match="no recorded games"):
+            p_first(["a", "b"], {("a", "b"): np.zeros((0, 4))}, trials=10)
+
+
+def test_paired_jobs_swap_seats_on_same_seed():
+    assert paired_jobs("x", "y", 2, 10, 3.4) == [
+        (("x", "y"), 10, 3.4),
+        (("y", "x"), 10, 3.4),
+        (("x", "y"), 11, 3.4),
+        (("y", "x"), 11, 3.4),
+    ]
+
+
+def test_same_seed_replays_identically():
+    first = play_game(("simple", "vsa"), seed=7)
+    second = play_game(("simple", "vsa"), seed=7)
+    assert first.alive == second.alive
+    assert first.items == second.items
+    assert first.steps == second.steps
