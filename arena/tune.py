@@ -23,7 +23,8 @@ from group187.params import Params
 
 TUNE_DIR = Path(__file__).parent / "results" / "tune"
 LOSS_WEIGHT = 0.6
-ITEM_WEIGHT = 0.05
+# Items summed over all games break ties between agents with equal wins.
+ITEM_WEIGHT = 0.15
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,8 @@ SPACE = (
     Dim("hunt_start", 0, 800, integer=True),
     Dim("hunt_trap_boost", 1.0, 4.0),
     Dim("k_attack", 0, 3, integer=True),
+    Dim("bomb_spot_discount", 0.2, 1.2),
+    Dim("gamma", 0.8, 0.97),
 )
 
 DEFAULT_FIELD = "simple=3,mcts=1,vsa=1"
