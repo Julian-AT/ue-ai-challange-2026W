@@ -46,6 +46,9 @@ SPACE = (
     Dim("forced_kill_value", 0.1, 0.9),
     Dim("approach_value", 0.0, 0.5),
     Dim("goal_scale", 0.005, 0.06),
+    Dim("hunt_start", 0, 800, integer=True),
+    Dim("hunt_trap_boost", 1.0, 4.0),
+    Dim("k_attack", 0, 3, integer=True),
 )
 
 DEFAULT_FIELD = "simple=3,mcts=1,vsa=1"
