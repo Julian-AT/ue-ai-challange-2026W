@@ -49,30 +49,40 @@ The DQN template is degenerate (never moves usefully, all draws).
 - The manual's tree also shows an outer `groupXXX/__init__.py`; the course
   script does not create one. Left as generated (ask tutor if unsure).
 
-## Next: S1 (safe item farmer)
+## S1 to S4 (done)
 
-Modules per the plan: `params.py`, `obs.py`, `tracker.py`, `timeline.py`,
-`safety.py`, `planner.py`, `sim.py` (S2 uses it), agent entry.
-Points adopted from the file-level plan review:
+Agent modules in `group187/group187/`: `obs`, `tracker`, `sim`, `timeline`,
+`safety`, `planner`, `search`, `params`, `bits`, agent entry. Tests:
+engine rules, sim/timeline differential vs engine (0 mismatches),
+survivability vs brute-force oracle (exact), tracker vs truth, Layer B vs
+unpruned minimax, submission contract.
 
-- Package imports relative only; test parses modules with `ast` and rejects
-  `group187`, `arena`, `torch`, `threading`, `multiprocessing` imports.
-- `act`: own step counter (not `obs['step_count']`), static fallback first,
-  top-level guard returns it, `strict` param re-raises in tests, `gc.disable()`
-  during `act`, always `int`. Tuple obs: pick element whose board holds our id.
-- Simulation state: raw `characters.Bomber` objects, `Flame(pos, flame_life - 1)`,
-  `moving_direction` as `constants.Action`, `items={}` always, bombs read
-  from the bomb maps (board hides a bomb under an agent), bomb owners
-  re-pointed to cloned agents so ammo returns.
-- Tests to write: timeline vs `ForwardModel.step` with agents removed (0
-  mismatches, 2k fast / 200k slow fuzz); survivability vs an independent
-  set-based BFS (exact) and vs an own-move DFS over FM (0 optimistic);
-  tracker vs env truth (upper bounds never below truth); sim rebuild from
-  obs with true stats then one step equals next obs except reveal cells;
-  submission contract (check_submission, tuple obs, dead opponent, int).
-- Gate S1: 0 deaths in 1000 statue games; own deaths <= 3% per zoo
-  opponent; M4 max move <= 70 ms; median items > 10 vs statue; 0 overruns
-  and errors at scale 3.4; RSS < 300 MB.
+| Version | vs simple | vs mcts (i5) | vs vsa | vs statue | own deaths |
+|---|---|---|---|---|---|
+| S1 (farmer, n=400/200/400/1000) | 60.3% win | 88.0% | 99.3% | 64.3% | <= 1% |
+| S3 (attack + depth 2, n=400/200/200) | 92.2% | 99.5% | 100% | - | <= 1.5% |
+| S2 only (S3 without Layer B) | 88.5% | - | - | - | 4.3% vs simple |
+
+Against careful copies of itself nearly every game is a draw (S3 vs S1:
+5% win, 0.5% loss, 94% draw). Traces showed deadlocks, fixed in S4:
+room-margin term outweighed goal progress (now a tie-breaker), approach
+targets were a resting place (now only when farming is exhausted or after
+step 400, with doubled trap pressure), deterministic agents bounced off
+the same cell forever (a move that bounced twice is avoided), trap cap 250
+hid real survivability (now 600), and unseen-pickup upper bounds inflated
+opponent strength (simulation now uses expected values).
+
+Timing: idle M4 max move 28 ms (about 97 ms on the i5 estimate), RSS 106 MB.
+Profile: `ForwardModel.step` is about half the time (30 us/call, enum
+overhead); a lean exact simulator is the main speed lever (S6).
+
+## Next
+
+- S4 suite results (`arena/results/s4_suite.jsonl`).
+- CMA-ES tuning (`python -m arena.tune`) on a snapshot, field of templates
+  plus careful snapshots.
+- Optional S6: lean simulator with differential tests, deeper kill search.
+- Submission: `docs/submission/description.txt`, `make submission`.
 
 ### Reference recipes (scratchpad copies are volatile)
 
