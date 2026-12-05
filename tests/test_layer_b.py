@@ -6,7 +6,7 @@ from group187 import bits, sim
 from group187.obs import parse
 from group187.params import Params
 from group187.safety import survivability
-from group187.search import Deadline, Searcher, candidate_actions
+from group187.search import STOP, UP, Cell, Deadline, Matrix, Searcher, candidate_actions, choose
 from group187.tracker import Tracker
 from tests.corpus import play
 
@@ -96,3 +96,50 @@ def test_deadline_returns_none():
     m = Searcher(view, tracker, P, Deadline(time.perf_counter(), P)).matrix()
     if searcher.viable(m):
         assert searcher.deepen(m, searcher.viable(m)) is None
+
+
+def minimax(searcher: Searcher, state: sim.State, depth: int) -> int:
+    """Unpruned max over our actions of min over theirs, capped at theta."""
+    me, opp, theta = searcher.me, searcher.opp, searcher.p.theta
+    m_agent, o_agent = state.agents[me], state.agents[opp]
+    if not m_agent.alive:
+        return 0
+    if not o_agent.alive:
+        return theta
+    if depth == 0:
+        tl = searcher.cache.get(state)
+        s = survivability(tl, bits.bit(m_agent.pos), bits.bit(o_agent.pos), searcher.p.k_defend)
+        return min(s, theta)
+    bombs = {b.pos for b in state.bombs}
+    mine = candidate_actions(state.board, m_agent.pos, m_agent.ammo, m_agent.kick, bombs)
+    theirs = candidate_actions(state.board, o_agent.pos, o_agent.ammo, o_agent.kick, bombs)
+    return max(
+        min(minimax(searcher, sim.step(state, searcher._joint(a, b)), depth - 1) for b in theirs)
+        for a in mine
+    )
+
+
+def test_deepen_to_equals_unpruned_minimax():
+    checked = 0
+    for view, tracker in contact_positions(range(6), 3):
+        searcher = Searcher(view, tracker, P, Deadline(time.perf_counter(), P))
+        m = searcher.matrix()
+        viable = searcher.viable(m)
+        values = searcher.deepen_to(m, viable, 3)
+        assert values is not None
+        for a in viable:
+            expected = min(
+                minimax(searcher, sim.step(searcher.root, searcher._joint(a, b)), 2)
+                for b in m.theirs
+            )
+            assert values[a] == expected, (view.pos, view.opp_pos, a)
+            checked += 1
+    assert checked >= 20
+
+
+def test_deeper_tier_decides_before_shallow():
+    m = Matrix([STOP, UP], [STOP])
+    m.cells[(STOP, STOP)] = Cell(1.0, 100, True)
+    m.cells[(UP, STOP)] = Cell(0.0, 100, True)
+    assert choose(m, P, deeper=[{STOP: 0, UP: 5}]) == UP
+    assert choose(m, P, deeper=[{STOP: 0, UP: 0}]) == STOP

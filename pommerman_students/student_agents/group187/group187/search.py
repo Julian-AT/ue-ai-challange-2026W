@@ -329,6 +329,79 @@ class Searcher:
                     break
         return Deep(max(best, 0), kill)
 
+    def deepen_to(self, m: Matrix, order: list[int], depth: int) -> dict[int, int] | None:
+        """Capped paranoid value of each own action `depth` joint plies deep;
+        None if the deadline hits first."""
+        theta = self.p.theta
+        out: dict[int, int] = {}
+        try:
+            for a in order:
+                worst = theta
+                for b in self._threat_order(m.theirs, self.root):
+                    child = m.children.get((a, b))
+                    if child is None:
+                        value = min(m.cells[(a, b)].s_me, theta)
+                    else:
+                        value = self._value(child, depth - 1, -1, worst)
+                    worst = min(worst, value)
+                    if worst == 0:
+                        break
+                out[a] = worst
+        except _DeadlineError:
+            return None
+        return out
+
+    def _value(self, state: sim.State, depth: int, alpha: int, beta: int) -> int:
+        """max over our actions of min over theirs, fail-hard in [0, theta]."""
+        p = self.p
+        me_agent, opp_agent = state.agents[self.me], state.agents[self.opp]
+        if not me_agent.alive:
+            return 0
+        if not opp_agent.alive:
+            return p.theta
+        if depth == 0:
+            if self.deadline.soft():
+                raise _DeadlineError
+            tl = self.cache.get(state)
+            s = survivability(tl, bits.bit(me_agent.pos), bits.bit(opp_agent.pos), p.k_defend)
+            return min(s, p.theta)
+        board = state.board
+        bomb_cells = {b.pos for b in state.bombs}
+        mine = candidate_actions(board, me_agent.pos, me_agent.ammo, me_agent.kick, bomb_cells)
+        theirs = self._threat_order(
+            candidate_actions(board, opp_agent.pos, opp_agent.ammo, opp_agent.kick, bomb_cells),
+            state,
+        )
+        best = 0
+        for a in mine:
+            floor = max(alpha, best)
+            worst = p.theta
+            for b in theirs:
+                child = sim.step(state, self._joint(a, b))
+                worst = min(worst, self._value(child, depth - 1, floor, worst))
+                if worst <= floor:
+                    break
+            best = max(best, worst)
+            if best >= beta:
+                break
+        return best
+
+    def _threat_order(self, theirs: list[int], state: sim.State) -> list[int]:
+        """Opponent bombs first, then moves toward us: the likeliest refutations."""
+        me_pos = state.agents[self.me].pos
+        opp_pos = state.agents[self.opp].pos
+
+        def rank(b: int) -> int:
+            if b == BOMB:
+                return 0
+            if b in _DELTA:
+                dr, dc = _DELTA[b]
+                r, c = opp_pos[0] + dr, opp_pos[1] + dc
+                return 1 + abs(r - me_pos[0]) + abs(c - me_pos[1])
+            return 1 + abs(opp_pos[0] - me_pos[0]) + abs(opp_pos[1] - me_pos[1])
+
+        return sorted(theirs, key=rank)
+
     def relaxed_survivability(self, a: int, b: int) -> int:
         """Survivability ignoring the opponent's body, for the fallback ladder."""
         actions = [0, 0]
@@ -357,24 +430,27 @@ def choose(
     searcher: Searcher | None = None,
     deep: dict[int, Deep] | None = None,
     avoid: int | None = None,
+    deeper: list[dict[int, int]] | None = None,
 ) -> int:
-    """Best safety tier first (depth 2 when available, then depth 1), then
-    the root rule plus the forced-kill bonus. `avoid` (a move that keeps
-    bouncing off the opponent) is only chosen if nothing else is as safe."""
+    """Best safety tier first, compared from the deepest completed search
+    down to depth 1, so a lost position still delays its loss; then the root
+    rule plus the forced-kill bonus. `avoid` (a move that keeps bouncing off
+    the opponent) is only chosen if nothing else is as safe."""
     evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
     if not evaluated:
         return STOP
     worst = {a: min(m.cells[(a, b)].s_me for b in m.theirs) for a in evaluated}
+    levels: list[dict[int, int]] = list(reversed(deeper or []))
+    if deep is not None:
+        levels.append({a: d.s_me for a, d in deep.items()})
+    levels.append(worst)
 
-    def tier(a: int) -> tuple[int, int]:
-        d1 = _tier(worst[a], p)
-        if deep is None:
-            return (d1, d1)
-        return (_tier(deep[a].s_me, p) if a in deep else 0, d1)
+    def tier(a: int) -> tuple[int, ...]:
+        return tuple(_tier(level.get(a, 0), p) for level in levels)
 
     best = max(tier(a) for a in evaluated)
     pool = [a for a in evaluated if tier(a) == best]
-    if best[0] == 0 and searcher is not None:
+    if not any(best) and searcher is not None:
         pool = _fallback(evaluated, m, searcher)
 
     def score(a: int) -> float:

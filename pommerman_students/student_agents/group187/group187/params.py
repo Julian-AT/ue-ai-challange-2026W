@@ -31,6 +31,7 @@ class Params:
     room_cap: int = 60
 
     contact_dist: int = 5
+    max_depth: int = 4
     forced_kill_value: float = 0.8
 
     trap_weight: float = 0.1

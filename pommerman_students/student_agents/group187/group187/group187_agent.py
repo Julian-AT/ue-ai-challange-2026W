@@ -46,9 +46,20 @@ class Group187Agent(agents.BaseAgent):
         self._count_bounce(view.pos)
         searcher = Searcher(view, self.tracker, self.params, Deadline(start, self.params))
         m = searcher.matrix()
-        deep = searcher.deepen(m, searcher.viable(m)) if searcher.in_contact() else None
+        deep = None
+        deeper: list[dict[int, int]] = []
+        if searcher.in_contact():
+            viable = searcher.viable(m)
+            deep = searcher.deepen(m, viable)
+            depth = 3
+            while deep is not None and depth <= self.params.max_depth:
+                values = searcher.deepen_to(m, viable, depth)
+                if values is None:
+                    break
+                deeper.append(values)
+                depth += 1
         avoid = self._last_action if self._bounces >= self.params.bounce_limit else None
-        action = choose(m, self.params, searcher, deep, avoid)
+        action = choose(m, self.params, searcher, deep, avoid, deeper)
         self._last_action, self._last_pos = action, view.pos
         return action
 
