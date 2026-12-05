@@ -7,6 +7,7 @@ from arena.groupsim import p_first, pair_records
 from arena.match import GameResult, play_game
 from arena.runner import paired_jobs
 from arena.stats import summarize, wilson
+from arena.tune import SPACE, fitness, overrides, parse_field
 
 
 def result(
@@ -111,3 +112,19 @@ def test_same_seed_replays_identically():
     assert first.alive == second.alive
     assert first.items == second.items
     assert first.steps == second.steps
+
+
+def test_tune_maps_unit_cube_to_bounded_params():
+    low = overrides([0.0] * len(SPACE))
+    high = overrides([1.5] * len(SPACE))
+    for d in SPACE:
+        assert low[d.name] == d.lo
+        assert high[d.name] == d.hi
+    assert isinstance(overrides([0.37] * len(SPACE))["theta"], int)
+    assert parse_field("simple=3,snap:s3=2") == {"simple": 3, "snap:s3": 2}
+
+
+def test_tune_fitness_rewards_wins_and_penalises_losses():
+    wins = [result(("us", "simple"), (True, False))] * 4
+    losses = [result(("simple", "us"), (True, False))] * 4
+    assert fitness(wins, "us", {"simple": 1}) > 0 > fitness(losses, "us", {"simple": 1})
