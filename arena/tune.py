@@ -19,6 +19,7 @@ import cma
 from arena.match import GameResult
 from arena.runner import paired_jobs, run
 from arena.stats import summarize
+from group187.params import Params
 
 TUNE_DIR = Path(__file__).parent / "results" / "tune"
 LOSS_WEIGHT = 0.6
@@ -63,6 +64,12 @@ def parse_field(text: str) -> dict[str, int]:
     return field
 
 
+def start_point() -> list[float]:
+    """The shipped defaults, in unit-cube coordinates."""
+    defaults = Params()
+    return [(getattr(defaults, d.name) - d.lo) / (d.hi - d.lo) for d in SPACE]
+
+
 def overrides(x: list[float]) -> dict[str, float | int]:
     return {d.name: d.value(v) for d, v in zip(SPACE, x, strict=True)}
 
@@ -99,7 +106,7 @@ def main() -> None:
     if checkpoint.exists():
         es = pickle.loads(checkpoint.read_bytes())
     else:
-        x0 = [0.5] * len(SPACE)
+        x0 = start_point()
         opts = {"bounds": [0, 1], "popsize": args.popsize, "seed": 1, "verbose": -9}
         es = cma.CMAEvolutionStrategy(x0, 0.25, opts)
 

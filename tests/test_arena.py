@@ -7,7 +7,8 @@ from arena.groupsim import p_first, pair_records
 from arena.match import GameResult, play_game
 from arena.runner import paired_jobs
 from arena.stats import summarize, wilson
-from arena.tune import SPACE, fitness, overrides, parse_field
+from arena.tune import SPACE, fitness, overrides, parse_field, start_point
+from group187.params import Params
 
 
 def result(
@@ -128,3 +129,9 @@ def test_tune_fitness_rewards_wins_and_penalises_losses():
     wins = [result(("us", "simple"), (True, False))] * 4
     losses = [result(("simple", "us"), (True, False))] * 4
     assert fitness(wins, "us", {"simple": 1}) > 0 > fitness(losses, "us", {"simple": 1})
+
+
+def test_tune_starts_at_shipped_defaults():
+    start = overrides(start_point())
+    for name, value in start.items():
+        assert value == getattr(Params(), name)
