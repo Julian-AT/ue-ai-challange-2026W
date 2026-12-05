@@ -137,13 +137,16 @@ class Searcher:
             self.wood_ever,
             p,
         )
-        self._approach = self._approach_targets(view.opp_pos)
+        farming = max(self.targets.values(), default=0.0) >= p.farm_floor
+        self.hunting = tracker.step >= p.hunt_start or not farming
+        self.trap_weight = p.trap_weight * (p.hunt_trap_boost if self.hunting else 1.0)
+        self._approach = self._approach_targets(view.opp_pos) if self.hunting else {}
         _merge(self.targets, self._approach)
         self._after_bomb: dict[int, float] | None = None
         self._pull: dict[tuple, float] = {}
 
     def _approach_targets(self, opp_pos: tuple[int, int] | None) -> dict[int, float]:
-        """Cells within two steps of the opponent, a weak goal for idle phases."""
+        """Cells within two steps of the opponent, a goal while hunting."""
         if opp_pos is None or self.p.approach_value <= 0:
             return {}
         near = bits.nb(bits.bit(opp_pos))
@@ -218,7 +221,7 @@ class Searcher:
         if survivability(tl, opp_bit, 0, 0) == 0:
             return p.kill_value
         s_opp = survivability(tl, opp_bit, me_bit, p.k_attack)
-        return p.trap_weight * (1 - min(s_opp, p.room_cap) / p.room_cap)
+        return self.trap_weight * (1 - min(s_opp, p.trap_cap) / p.trap_cap)
 
     def matrix(self) -> Matrix:
         v = self.view
@@ -362,9 +365,11 @@ def choose(
     p: Params,
     searcher: Searcher | None = None,
     deep: dict[int, Deep] | None = None,
+    avoid: int | None = None,
 ) -> int:
     """Best safety tier first (depth 2 when available, then depth 1), then
-    the root rule plus the forced-kill bonus."""
+    the root rule plus the forced-kill bonus. `avoid` (a move that keeps
+    bouncing off the opponent) is only chosen if nothing else is as safe."""
     evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
     if not evaluated:
         return STOP
@@ -388,6 +393,8 @@ def choose(
             value += p.forced_kill_value
         return value
 
+    if avoid in pool and len(pool) > 1:
+        pool.remove(avoid)
     pool.sort(key=ORDER.index)
     return max(pool, key=score)
 

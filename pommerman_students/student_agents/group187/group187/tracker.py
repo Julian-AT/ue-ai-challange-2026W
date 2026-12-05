@@ -29,6 +29,8 @@ class OppStats:
     ammo_hi: int = 1
     kick: bool = False
     kick_hi: bool = False
+    unseen: int = 0
+    unseen_since_bomb: int = 0
 
 
 @dataclass
@@ -56,6 +58,20 @@ class Tracker:
 
     def owner(self, pos: Pos) -> int:
         return self.owners.get(pos, UNKNOWN)
+
+    def opp_estimate(self, board: np.ndarray) -> tuple[int, int, bool]:
+        """Expected (strength, ammo capacity, kick) for simulated opponent bombs.
+
+        Each unseen pickup held an item with probability p_item, a third of
+        them of each kind. Bombs the opponent has laid are always observed
+        exactly, so this only shapes hypothetical bombs in the search.
+        """
+        o = self.opp
+        per_kind = self.p_item(board) / 3
+        strength = min(o.strength_hi, o.strength + round(o.unseen_since_bomb * per_kind))
+        ammo = min(o.ammo_hi, o.ammo + round(o.unseen * per_kind))
+        kick = o.kick or 1 - (1 - per_kind) ** o.unseen > 0.5
+        return strength, ammo, kick
 
     def opp_bombs_alive(self) -> int:
         return sum(1 for o in self.owners.values() if o == OPP)
@@ -93,6 +109,7 @@ class Tracker:
                 owners[b.pos] = self._new_owner(b, view)
                 if owners[b.pos] == OPP:
                     self.opp.strength = self.opp.strength_hi = b.strength
+                    self.opp.unseen_since_bomb = 0
         self.owners = owners
         alive = self.opp_bombs_alive()
         self.opp.ammo = max(self.opp.ammo, alive)
@@ -116,6 +133,8 @@ class Tracker:
             o.ammo_hi = min(o.ammo_hi + 1, MAX_AMMO)
             o.strength_hi = min(o.strength_hi + 1, MAX_STRENGTH)
             o.kick_hi = True
+            o.unseen += 1
+            o.unseen_since_bomb += 1
         if any(b.pos == now for b in prev.bombs):
             o.kick = o.kick_hi = True
 

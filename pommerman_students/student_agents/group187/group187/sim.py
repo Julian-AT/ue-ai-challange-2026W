@@ -30,7 +30,7 @@ def _bomber(agent_id: int) -> characters.Bomber:
 
 
 def build(view: View, tracker: Tracker) -> SimState:
-    """Opponent stats are the tracker's upper bounds (pessimistic for safety)."""
+    """Opponent stats are the tracker's expected values."""
     agents = [_bomber(0), _bomber(1)]
     me, opp = agents[view.me], agents[view.opp]
     me.position, me.ammo, me.blast_strength, me.can_kick = (
@@ -39,11 +39,11 @@ def build(view: View, tracker: Tracker) -> SimState:
         view.strength,
         view.can_kick,
     )
-    o = tracker.opp
+    strength, capacity, kick = tracker.opp_estimate(view.board)
     opp.is_alive = view.opp_pos is not None
     opp.position = view.opp_pos if view.opp_pos is not None else (-1, -1)
-    opp.ammo = max(0, o.ammo_hi - tracker.opp_bombs_alive())
-    opp.blast_strength, opp.can_kick = o.strength_hi, o.kick_hi
+    opp.ammo = max(0, capacity - tracker.opp_bombs_alive())
+    opp.blast_strength, opp.can_kick = strength, kick
     by_owner = {ME: me, OPP: opp}
     bombs = [
         characters.Bomb(

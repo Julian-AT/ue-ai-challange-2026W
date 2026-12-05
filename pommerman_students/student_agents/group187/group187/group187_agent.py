@@ -6,7 +6,7 @@ from pommerman import agents
 
 from .obs import own_obs, parse
 from .params import Params
-from .search import STOP, Deadline, Searcher, choose
+from .search import DOWN, LEFT, RIGHT, STOP, UP, Deadline, Searcher, choose
 from .tracker import Tracker
 
 
@@ -22,6 +22,9 @@ class Group187Agent(agents.BaseAgent):
         super().__init__(*args, **kwargs)
         self.params = replace(params or Params(), time_scale=time_scale)
         self.tracker = Tracker()
+        self._last_action = STOP
+        self._last_pos: tuple[int, int] | None = None
+        self._bounces = 0
 
     def act(self, obs, action_space):
         start = time.perf_counter()
@@ -40,7 +43,19 @@ class Group187Agent(agents.BaseAgent):
     def _act(self, obs, start: float) -> int:
         view = parse(own_obs(obs, self.agent_id), self.agent_id)
         self.tracker.update(view)
+        self._count_bounce(view.pos)
         searcher = Searcher(view, self.tracker, self.params, Deadline(start, self.params))
         m = searcher.matrix()
         deep = searcher.deepen(m, searcher.viable(m)) if searcher.in_contact() else None
-        return choose(m, self.params, searcher, deep)
+        avoid = self._last_action if self._bounces >= self.params.bounce_limit else None
+        action = choose(m, self.params, searcher, deep, avoid)
+        self._last_action, self._last_pos = action, view.pos
+        return action
+
+    def _count_bounce(self, pos: tuple[int, int]) -> None:
+        """Two deterministic agents can contest the same cell forever."""
+        moved = self._last_action in (UP, DOWN, LEFT, RIGHT)
+        if moved and pos == self._last_pos:
+            self._bounces += 1
+        else:
+            self._bounces = 0
