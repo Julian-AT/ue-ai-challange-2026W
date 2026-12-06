@@ -1,8 +1,11 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NetBars } from "@/components/charts/net-bars";
-import { ChartCard } from "@/components/site/section";
+import { OpponentPanel } from "@/components/cards/opponent-panel";
+import { AgentGlyph } from "@/components/site/agent-glyph";
+import { DecisionBadge } from "@/components/site/decision-badge";
+import { SectionHeader } from "@/components/site/section";
 import { agentColor } from "@/lib/colors";
 import { agentBySlug, agentName, agents, experiments, matrix, slug } from "@/lib/data";
 import { num, pct } from "@/lib/format";
@@ -25,10 +28,10 @@ export async function generateMetadata({
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-lg border border-border p-4">
-      <p className="text-[13px] text-muted-foreground">{label}</p>
-      <p className="mt-1 font-serif text-[30px] leading-none">{value}</p>
-      {sub ? <p className="mt-1.5 text-[12.5px] text-muted-foreground">{sub}</p> : null}
+    <div className="flex flex-col gap-1 rounded-lg border p-4">
+      <p className="text-xs text-neutral-500">{label}</p>
+      <p className="font-serif text-3xl leading-none">{value}</p>
+      {sub ? <p className="text-xs text-neutral-500">{sub}</p> : null}
     </div>
   );
 }
@@ -40,110 +43,122 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
   const row = matrix.agents.indexOf(agent.spec);
   const results = matrix.agents
     .flatMap((opponent, j) => {
-      const s = row >= 0 ? matrix.cells[row][j] : null;
-      return s && s.games > 0 ? [{ opponent, s }] : [];
+      const s = row >= 0 ? matrix.cells[row]?.[j] : null;
+      if (!s || s.games === 0) return [];
+      const [low, high] = netInterval(s);
+      return [
+        {
+          key: opponent,
+          label: agentName(opponent),
+          color: agentColor(opponent),
+          win: s.win,
+          loss: s.loss,
+          draw: s.draw,
+          games: s.games,
+          items: s.items,
+          low,
+          high,
+        },
+      ];
     })
-    .sort((a, b) => b.s.win - b.s.loss - (a.s.win - a.s.loss));
+    .sort((a, b) => b.win - b.loss - (a.win - a.loss));
   const versions = agents.filter((a) => a.kind === "ours");
-  const mentioned = experiments.filter((e) =>
+  const related = experiments.filter((e) =>
     e.variants.some((v) => v.spec === agent.spec || v.spec.startsWith(`${agent.spec}@`)),
   );
+  const playable = agent.kind !== "external";
   return (
-    <div className="pt-10">
-      <div className="flex items-center gap-3">
-        <span className="size-5" style={{ background: agentColor(agent.spec) }} />
-        <span className="font-mono text-[13px] text-muted-foreground">{agent.spec}</span>
-      </div>
-      <h1 className="mt-3 text-[52px] leading-none">{agent.name}</h1>
-      <p className="mt-4 max-w-[720px] text-[17px] leading-relaxed">{agent.summary}</p>
+    <>
+      <section className="container pt-9 pb-10">
+        <div className="mb-4 flex items-center gap-2 text-sm text-neutral-500">
+          <AgentGlyph kind={agent.kind} className="size-4 text-foreground" />
+          <span className="font-mono">{agent.spec}</span>
+        </div>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h1 className="text-5xl leading-none md:text-6xl">{agent.name}</h1>
+            <p className="mt-4 max-w-[60ch] md:text-lg">{agent.summary}</p>
+          </div>
+          {playable ? (
+            <Link
+              href={`/arena?a=${encodeURIComponent(agent.spec)}`}
+              className="inline-flex h-9 w-fit items-center gap-2 rounded-lg bg-brand-purple-dark px-3 text-sm text-white transition-colors hover:bg-brand-purple-dark/90"
+            >
+              Watch it play <ArrowUpRight className="size-4" />
+            </Link>
+          ) : null}
+        </div>
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <Stat
+            label="Arena rating"
+            value={num(agent.rating)}
+            sub={
+              agent.ratingCi[0] !== null
+                ? `95%: ${num(agent.ratingCi[0])} to ${num(agent.ratingCi[1])}`
+                : undefined
+            }
+          />
+          <Stat label="Won" value={pct(agent.win)} sub={`${agent.games} games`} />
+          <Stat label="Lost" value={pct(agent.loss)} sub={`drawn ${pct(agent.draw)}`} />
+          <Stat label="Items per game" value={num(agent.items, 2)} />
+          <Stat
+            label="p99 move time"
+            value={`${num(agent.medianP99MoveMs, 1)} ms`}
+            sub={`slowest ${num(agent.maxMoveMs, 1)} ms`}
+          />
+        </div>
+      </section>
 
-      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <Stat
-          label="Arena rating"
-          value={num(agent.rating)}
-          sub={
-            agent.ratingCi[0] !== null
-              ? `95%: ${num(agent.ratingCi[0])} to ${num(agent.ratingCi[1])}`
-              : undefined
-          }
-        />
-        <Stat label="Won" value={pct(agent.win)} sub={`of ${agent.games} games`} />
-        <Stat label="Lost" value={pct(agent.loss)} />
-        <Stat label="Items per game" value={num(agent.items, 2)} />
-        <Stat
-          label="p99 move time"
-          value={`${num(agent.medianP99MoveMs, 1)} ms`}
-          sub={`worst ${num(agent.maxMoveMs, 1)} ms`}
-        />
-      </div>
-
-      <div className="mt-10 grid items-start gap-6 lg:grid-cols-[1fr_300px]">
-        <ChartCard
-          title="Against each opponent"
-          subtitle="Net result (wins minus losses) with 95% interval · won / lost / items (games)"
-        >
+      <div className="container grid items-start gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-8">
           {results.length ? (
-            <NetBars
-              ariaLabel={`${agent.name} against each opponent`}
-              format={(v) => `${v > 0 ? "+" : ""}${Math.round(v * 100)}`}
-              bars={results.map(({ opponent, s: summary }) => {
-                const [low, high] = netInterval(summary);
-                return {
-                  key: opponent,
-                  label: agentName(opponent),
-                  value: summary.win - summary.loss,
-                  low,
-                  high,
-                  color: agentColor(opponent),
-                  note: `${pct(summary.win, 0)} / ${pct(summary.loss, 0)} / ${summary.items.toFixed(1)} (${summary.games})`,
-                };
-              })}
-            />
-          ) : (
-            <p className="text-[15px] text-muted-foreground">Not in the round robin yet.</p>
-          )}
-        </ChartCard>
-        <aside className="space-y-6">
+            <div className="rounded-lg border p-4">
+              <OpponentPanel name={agent.name} data={results} />
+            </div>
+          ) : null}
+        </div>
+        <aside className="flex flex-col gap-10 lg:col-span-4">
           {agent.kind === "ours" ? (
             <div>
-              <h2 className="font-sans text-[14px] font-semibold">Versions</h2>
-              <ol className="mt-3 space-y-1.5 text-[14px]">
+              <SectionHeader title="Versions" color="var(--brand-purple)" />
+              <ol className="-mt-4 flex flex-col">
                 {versions.map((v) => (
                   <li key={v.spec}>
                     <Link
                       href={`/agents/${slug(v.spec)}`}
-                      className={v.spec === agent.spec ? "font-semibold" : "hover:underline"}
+                      className="group flex items-start justify-between gap-4 border-b py-3 transition-colors hover:border-foreground"
                     >
-                      {v.name}
+                      <span>
+                        <span className={v.spec === agent.spec ? "font-medium" : ""}>{v.name}</span>
+                        <span className="block text-sm text-neutral-500">{v.summary}</span>
+                      </span>
+                      <span className="text-sm tabular-nums">{num(v.rating)}</span>
                     </Link>
-                    <span className="text-muted-foreground"> · {v.summary}</span>
                   </li>
                 ))}
               </ol>
             </div>
           ) : null}
-          {mentioned.length ? (
+          {related.length ? (
             <div>
-              <h2 className="font-sans text-[14px] font-semibold">Experiments</h2>
-              <ul className="mt-3 space-y-1.5 text-[14px]">
-                {mentioned.map((e) => (
+              <SectionHeader title="Experiments" />
+              <ul className="-mt-4 flex flex-col">
+                {related.map((e) => (
                   <li key={e.id}>
-                    <Link href={`/experiments#${e.id}`} className="hover:underline">
+                    <Link
+                      href={`/experiments#${e.id}`}
+                      className="flex items-center justify-between gap-4 border-b py-3 transition-colors hover:border-foreground"
+                    >
                       {e.title}
+                      <DecisionBadge decision={e.decision} />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
           ) : null}
-          <Link
-            href={`/arena?a=${encodeURIComponent(agent.spec)}`}
-            className="inline-flex h-9 items-center rounded-md bg-foreground px-3 text-[14px] font-medium text-background"
-          >
-            Watch it play
-          </Link>
         </aside>
       </div>
-    </div>
+    </>
   );
 }

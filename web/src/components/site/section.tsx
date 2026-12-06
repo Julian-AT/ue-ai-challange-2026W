@@ -2,93 +2,55 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-export function SectionTitle({
+/** Section heading as on artificialanalysis.ai: square, serif title, optional explore link. */
+export function SectionHeader({
   id,
   title,
   color = "var(--foreground)",
-  children,
+  description,
   link,
 }: {
   id?: string;
   title: string;
   color?: string;
-  children?: ReactNode;
+  description?: ReactNode;
   link?: { href: string; label: string };
 }) {
   return (
-    <div id={id} className="mb-8 flex scroll-mt-28 items-start justify-between gap-6">
-      <div className="max-w-[640px]">
-        <h2 className="flex items-center gap-3 text-[32px] leading-tight">
+    <div id={id} className="mb-8 flex scroll-mt-36 flex-col gap-4">
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="flex items-baseline gap-3">
           <span aria-hidden className="size-5 shrink-0" style={{ background: color }} />
-          {title}
+          {link ? (
+            <Link href={link.href} className="underline-offset-8 hover:underline">
+              {title}
+            </Link>
+          ) : (
+            title
+          )}
         </h2>
-        {children ? <div className="mt-3 text-[16px] leading-relaxed">{children}</div> : null}
+        {link ? (
+          <Link
+            href={link.href}
+            className="group flex shrink-0 items-center gap-2.5 text-sm font-medium"
+          >
+            {link.label}
+            <span className="flex size-8 items-center justify-center bg-foreground text-background transition-colors group-hover:bg-brand-purple">
+              <ArrowUpRight className="size-4" />
+            </span>
+          </Link>
+        ) : null}
       </div>
-      {link ? (
-        <Link href={link.href} className="flex shrink-0 items-center gap-3 text-[15px] font-medium">
-          {link.label}
-          <span className="flex size-8 items-center justify-center bg-foreground text-background">
-            <ArrowUpRight className="size-4" />
-          </span>
-        </Link>
-      ) : null}
+      {description ? <p className="max-w-[60ch] text-base">{description}</p> : null}
     </div>
   );
 }
 
-export function ChartCard({
-  title,
-  subtitle,
-  children,
-  tabs,
-  aside,
-  href,
-}: {
-  title: string;
-  subtitle?: ReactNode;
-  children: ReactNode;
-  tabs?: ReactNode;
-  aside?: ReactNode;
-  href?: string;
-}) {
+export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <section className="overflow-hidden rounded-lg border border-border bg-card">
-      {tabs ? <div className="border-b border-border bg-surface px-4 py-3">{tabs}</div> : null}
-      <div className="p-4 sm:p-5">
-        <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-[560px]">
-            <h3 className="flex items-center gap-2 text-[22px] leading-snug">
-              {href ? (
-                <Link href={href} className="flex items-center gap-1.5 hover:underline">
-                  {title}
-                  <ArrowUpRight className="size-3.5 text-muted-foreground" />
-                </Link>
-              ) : (
-                title
-              )}
-            </h3>
-            {subtitle ? (
-              <p className="mt-1.5 text-[12.5px] leading-snug text-muted-foreground">{subtitle}</p>
-            ) : null}
-          </div>
-          {aside}
-        </div>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-export function Pill({ children, active = false }: { children: ReactNode; active?: boolean }) {
-  return (
-    <span
-      className={
-        active
-          ? "rounded-md bg-pill px-3 py-1.5 text-[14px] font-medium"
-          : "px-3 py-1.5 text-[14px] text-foreground/80"
-      }
-    >
-      {children}
-    </span>
+    <div className="container pt-9 pb-10">
+      <h1 className="text-5xl leading-none md:text-6xl">{title}</h1>
+      {children ? <p className="mt-4 max-w-[60ch] md:text-lg">{children}</p> : null}
+    </div>
   );
 }

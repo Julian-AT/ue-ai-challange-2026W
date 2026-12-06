@@ -17,14 +17,14 @@ export function NotePanel({ note }: { note: Note }) {
     .map(Number)
     .sort((a, b) => a - b);
   return (
-    <div className="mt-4 border-t border-border pt-3">
-      <p className="text-[12.5px] text-muted-foreground">
+    <div className="mt-4 border-t border-neutral-100 pt-3">
+      <p className="text-xs text-muted-foreground">
         Chose <span className="font-medium text-foreground">{ACTIONS[note.action]}</span> · depth{" "}
         {note.depth}
         {note.contact ? " · in contact" : " · farming"}
         {note.hunting ? " · hunting" : ""} · {note.ms.toFixed(0)} ms
       </p>
-      <table className="mt-2 w-full text-[12.5px]">
+      <table className="mt-2 w-full text-xs">
         <thead>
           <tr className="text-left text-muted-foreground">
             <th className="py-1 font-normal">Action</th>
@@ -39,7 +39,11 @@ export function NotePanel({ note }: { note: Note }) {
             <tr key={a} className={cn(a === note.action && "font-semibold")}>
               <td className="py-0.5">
                 {ACTIONS[a]}
-                {note.kill[a] ? <span className="ml-1 text-brand-plum">kill</span> : null}
+                {note.kill[a] ? (
+                  <span className="ml-1 text-brand-purple-dark dark:text-brand-purple-light">
+                    kill
+                  </span>
+                ) : null}
               </td>
               <td className="py-0.5">
                 <span className="flex gap-0.5">
@@ -57,7 +61,7 @@ export function NotePanel({ note }: { note: Note }) {
           ))}
         </tbody>
       </table>
-      <p className="mt-2 text-[11.5px] text-muted-foreground">
+      <p className="mt-2 text-[11px] text-muted-foreground">
         Safety: green safe, yellow risky, red dies, for the worst opponent reply. The agent picks
         the safest action, then the highest value.
       </p>

@@ -3,7 +3,7 @@ import { cellKind, type Frame } from "@/lib/board";
 const C = 40;
 
 const ITEM: Record<string, { glyph: string; color: string; name: string }> = {
-  extraBomb: { glyph: "+1", color: "var(--brand)", name: "Extra bomb" },
+  extraBomb: { glyph: "+1", color: "var(--brand-purple)", name: "Extra bomb" },
   range: { glyph: "R", color: "var(--brand-orange)", name: "Blast range" },
   kick: { glyph: "K", color: "var(--brand-green)", name: "Kick" },
 };
@@ -19,11 +19,11 @@ export function BoardView({ frame, colors }: { frame: Frame; colors: [string, st
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      className="h-auto w-full rounded-md border border-border"
+      className="h-auto w-full rounded-md border border"
       role="img"
       aria-label={`Board at step ${frame.step}`}
     >
-      <rect width={size} height={size} fill="var(--surface)" />
+      <rect width={size} height={size} fill="var(--brand-blue-light)" />
       {frame.board.flatMap((row, r) =>
         row.map((value, c) => {
           const kind = cellKind(value);

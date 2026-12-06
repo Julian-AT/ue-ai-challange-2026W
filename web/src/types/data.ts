@@ -15,6 +15,8 @@ export interface AgentRow {
   maxMoveMs: number;
   medianP99MoveMs: number;
   overruns: number;
+  peakRssMb?: number | null;
+  medianMoveMs?: number | null;
 }
 
 export interface Summary {
@@ -52,6 +54,7 @@ export interface Experiment {
   question: string;
   decision: "adopted" | "rejected" | "reference" | "running" | "planned";
   finding: string;
+  date?: string;
   variants: { label: string; spec: string; timeScale: number | null }[];
   rows: ExperimentRow[];
 }

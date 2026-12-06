@@ -1,34 +1,46 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const suisse = localFont({
+  variable: "--font-suisse",
+  src: [
+    { path: "../fonts/SuisseIntl-Light.woff2", weight: "300" },
+    { path: "../fonts/SuisseIntl-Regular.woff2", weight: "400" },
+    { path: "../fonts/SuisseIntl-Medium.woff2", weight: "500" },
+  ],
 });
-const mono = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
+
+const victor = localFont({
+  variable: "--font-victor",
+  src: [
+    { path: "../fonts/VictorSerifBasic-Medium.woff2", weight: "500" },
+    { path: "../fonts/VictorSerifBasic-Semibold.woff2", weight: "600" },
+  ],
+});
 
 export const metadata: Metadata = {
   title: "G187 Arena: Pommerman agents, measured",
-  description:
-    "Ratings, head-to-head results, experiments and a live board for the group 187 Pommerman agent and its opponents.",
+  description: "Ratings, head-to-head results, experiments and a live board for Pommerman agents.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${mono.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${suisse.variable} ${victor.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-screen flex-col">
-        <SiteHeader />
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-5">{children}</main>
-        <SiteFooter />
+      <body className="relative min-h-screen overscroll-y-none antialiased">
+        <TooltipProvider delayDuration={100}>
+          <SiteHeader />
+          <main className="min-h-screen pt-24">{children}</main>
+          <SiteFooter />
+        </TooltipProvider>
       </body>
     </html>
   );

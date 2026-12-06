@@ -1,19 +1,19 @@
 const PALETTE: Record<string, string> = {
-  statue: "hsl(0 0% 62%)",
-  random: "hsl(0 0% 78%)",
-  vsa: "hsl(38 100% 50%)",
-  simple: "hsl(19.8 100% 60.2%)",
-  mcts: "hsl(350 80% 55%)",
-  dqn: "hsl(190 80% 45%)",
-  frankfurt: "hsl(0 0% 12%)",
-  "snap:s1": "hsl(213 100% 72%)",
-  "snap:s3": "hsl(213 100% 60%)",
-  "snap:s4": "hsl(230 85% 58%)",
-  "snap:s5": "hsl(250 90% 62%)",
-  "snap:s6": "hsl(262 80% 52%)",
   "snap:s7": "hsl(262.46 97.91% 62.55%)",
+  "snap:s6": "hsl(309.33 63.38% 27.84%)",
+  "snap:s5": "hsl(261.54 98.2% 54.9%)",
+  "snap:s4": "hsl(222 89% 55%)",
+  "snap:s3": "hsl(207 90% 54%)",
+  "snap:s1": "hsl(199 89% 70%)",
+  frankfurt: "hsl(0 0% 9%)",
+  mcts: "hsl(349 79% 56%)",
+  simple: "hsl(19.8 100% 60.2%)",
+  dqn: "hsl(187 85% 43%)",
+  vsa: "hsl(39 100% 50%)",
+  statue: "hsl(0 0% 64%)",
+  random: "hsl(0 0% 80%)",
 };
 
 export function agentColor(spec: string): string {
-  return PALETTE[spec] ?? "hsl(145 63% 42%)";
+  return PALETTE[spec.split("@")[0]] ?? "hsl(142 60% 45%)";
 }

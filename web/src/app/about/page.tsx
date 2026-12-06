@@ -1,72 +1,86 @@
 import type { Metadata } from "next";
-import { SectionTitle } from "@/components/site/section";
+import { PageTitle, SectionHeader } from "@/components/site/section";
 
 export const metadata: Metadata = { title: "About · G187 Arena" };
 
-const METHOD = [
+const METHOD: [string, string][] = [
   [
     "Games",
-    "Pommerman free-for-all with two agents on an 11x11 board, 800 steps at most. Only kills count; a game without a kill is a draw. Each seed is played twice with the agents swapping corners, so board luck cancels out.",
+    "Pommerman free-for-all, two agents on an 11×11 board, at most 800 steps. Only kills count.",
   ],
+  ["Seats", "Every seed is played twice with the corners swapped, so board luck cancels out."],
   [
     "Time limit",
-    "The tournament gives 500 ms per move on an Intel i5-6400 and replaces a late move with Stop. We emulate that machine as 3.4 times slower than the development machine (Apple M4 Pro), so search budgets and the limit are divided by 3.4. Experiment B3 checks other factors.",
+    "500 ms per move on an i5-6400; we emulate it as 3.4× slower than the Apple M4 Pro, so the limit here is 147 ms.",
   ],
   [
     "Ratings",
-    "Bradley-Terry strengths fitted by minorization-maximization to all round-robin games, a draw counting half a win for each side, one virtual draw per pairing as a prior, shown on an Elo scale with SimpleAgent at 1000. Intervals come from 200 bootstrap resamples of the games within each pairing.",
+    "Bradley-Terry, fitted by minorization-maximization, draws count half, one virtual draw per pairing, Elo scale with SimpleAgent at 1000, 200 bootstrap resamples for the interval.",
   ],
+  ["Intervals", "Wilson for win and loss rates, normal approximation for wins minus losses."],
   [
-    "Intervals",
-    "Win and loss rates carry 95% Wilson intervals; net results (wins minus losses) carry normal-approximation intervals.",
-  ],
-  [
-    "Adoption rule",
-    "A new version of our agent replaced the old one only if it beat it head to head on seeds the tuner never saw and lost nothing against the course agents.",
+    "Adoption",
+    "A new version replaced the old one only if it beat it on seeds the tuner never saw and lost nothing against the course agents.",
   ],
   [
     "Replays",
-    "Every round-robin game is stored as its seed and one action digit per step and player. The environment is deterministic, so this reproduces the game exactly. The live board runs the same Python code in your browser through Pyodide.",
+    "Each game is stored as its start state and one action per step and player; the environment is deterministic. Live games run the same Python in your browser via Pyodide.",
   ],
 ];
 
+const OPPONENTS: [string, string][] = [
+  [
+    "Course agents",
+    "SimpleAgent, a very simple rule agent, a Monte Carlo tree search agent and a small DQN.",
+  ],
+  [
+    "frankfurt",
+    "Görög's winner of the NeurIPS 2019 competition, built from its MIT-licensed C++ source. Team-only, so it plays our 1v1 as a team game with both teammates dead; single-threaded.",
+  ],
+];
+
+function List({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl className="border-t">
+      {rows.map(([term, text]) => (
+        <div key={term} className="grid gap-1 border-b py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
+          <dt className="text-sm font-medium">{term}</dt>
+          <dd className="text-sm text-neutral-600">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function AboutPage() {
   return (
-    <div className="max-w-[860px] pt-10">
-      <SectionTitle title="About">
-        G187 Arena documents the Pommerman agent of group 187 for the JKU AI challenge (winter term
-        2026), the opponents it was measured against, and every experiment behind its design.
-      </SectionTitle>
-
-      <section className="mb-14 rounded-lg border-2 border-foreground p-6">
-        <h2 className="text-[26px]">Built mostly by AI</h2>
-        <p className="mt-3 text-[16px] leading-relaxed">
-          Most of this project, the agent, the arena, the experiments, this website and the paper,
-          was written by AI models. Mythos 5.2 did the planning; Opus 5.5 and GPT 6.2 Astra and Sol
-          wrote and reviewed the code and ran the experiments. The group set the goals, chose
-          between the options the models proposed, and approved the plans and results. Numbers on
-          this site are generated from recorded games, not written by hand.
-        </p>
-      </section>
-
-      <h2 className="mb-6 text-[26px]">Methodology</h2>
-      <dl className="divide-y divide-border border-y border-border">
-        {METHOD.map(([term, text]) => (
-          <div key={term} className="grid gap-2 py-5 sm:grid-cols-[180px_1fr]">
-            <dt className="font-medium">{term}</dt>
-            <dd className="text-[15px] leading-relaxed text-foreground/85">{text}</dd>
+    <>
+      <PageTitle title="About">
+        The Pommerman agent of group 187, JKU AI challenge, winter term 2026
+      </PageTitle>
+      <div className="container grid gap-16 lg:grid-cols-12">
+        <div className="flex flex-col gap-16 lg:col-span-7">
+          <section>
+            <SectionHeader title="Method" color="var(--brand-purple)" />
+            <List rows={METHOD} />
+          </section>
+          <section>
+            <SectionHeader title="Opponents" color="var(--brand-orange)" />
+            <List rows={OPPONENTS} />
+          </section>
+        </div>
+        <aside className="lg:col-span-4 lg:col-start-9">
+          <div className="sticky top-28 rounded-xl bg-neutral-900 p-6 text-white ring-1 ring-white/10 ring-inset">
+            <p className="mb-4 font-serif text-3xl">Built mostly by AI</p>
+            <p className="text-sm leading-relaxed text-neutral-300">
+              The agent, the arena, the experiments, this site and the paper were written mostly by
+              AI models: Mythos 5.2 for planning; Opus 5.5 and GPT 6.2 Astra and Sol for code,
+              reviews and experiments. The group set the goals, chose between options and approved
+              plans and results. Every number here is generated from recorded games.
+            </p>
           </div>
-        ))}
-      </dl>
-
-      <h2 className="mt-14 mb-4 text-[26px]">Opponents</h2>
-      <p className="text-[15px] leading-relaxed">
-        The course provides SimpleAgent, a very simple rule agent, a Monte Carlo tree search agent
-        and a small DQN. As an external reference we built Görög&apos;s frankfurt agent, winner of
-        the NeurIPS 2019 Pommerman competition, from its MIT-licensed C++ source. It only supports
-        team games, so it plays our 1v1 games as a team game with both teammates dead, and it runs
-        single-threaded; treat it as a strong sparring partner rather than the competition version.
-      </p>
-    </div>
+        </aside>
+      </div>
+    </>
   );
 }
