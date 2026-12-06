@@ -351,8 +351,11 @@ EXPERIMENTS = (
         ),
         opponents=("snap:s7", "simple", "frankfurt"),
         files=("b6_depth5.jsonl",),
-        decision="running",
-        finding="",
+        decision="rejected",
+        finding="A fifth ply fits the limit (longest move 82 ms against 147 ms) but wins "
+        "nothing measurable: the pooled net result changes by +0.02, well within noise. "
+        "It matches B2, where capping the search at depth 2 or 3 cost nothing either. "
+        "S7 keeps depth 4.",
         pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_400_000,
     ),
