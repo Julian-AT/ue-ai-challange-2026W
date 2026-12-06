@@ -133,6 +133,47 @@ to 4, kick attacks); item collection without the safety cost; less
 pessimism against weak opponents; real i5 timing; speed for depth 5; a
 longer tuning run with more pairs per candidate (noise dominated `t2`).
 
+## Campaign, web arena, paper (plan approved 2026-12-06)
+
+Plan: experiment campaign B1 to B8, arena web UI, paper (same plan file).
+
+Done:
+- Phase A: recording (`play_game(record=True)`, one action digit per step
+  and seat), `arena/replay.py`, `arena/ratings.py` (Bradley-Terry on an
+  Elo scale, simple = 1000, bootstrap CI), registry `arena/experiments.py`,
+  exporter `arena/export.py` (writes `web/public/data/`), campaign runner
+  `python -m arena.campaign <id>`, round robin `arena/roundrobin.py`.
+- `arena/live.py`: steppable game loop shared by the arena and the browser.
+  Our agent explains its move with `Params(notes=True)` (tiers per depth,
+  value, kill per action); only the live package has it, not `snap:s7`.
+- Sparring partner frankfurt (Gorog, NeurIPS 2019 winner): built by
+  `arena/frankfurt_build.sh` into `build/frankfurt/` (gitignored), ctypes
+  wrapper `arena/frankfurt.py`, 1v1 passed as a team game with dead mates.
+  It beats simple 93% (n=60); S7 vs frankfurt 63% won, 10% lost (n=30),
+  the only opponent that beats S7 regularly.
+- Web (`web/`, Bun, Biome, Next 16 static export, Vitest): home,
+  leaderboard, head to head, experiments, agent pages, about (AI
+  disclosure), arena viewer. `bun run check` passes, 22 static pages.
+  Viewer: Pyodide 314.0.8 from jsDelivr in `public/arena-worker.mjs`,
+  code from `public/py/bundle.zip` (`python -m arena.webbundle`,
+  gitignored, needs torch for the DQN weights). Checked in headless Chrome:
+  live S7 vs simple to the end, recorded replay of 801 steps ends as
+  recorded; Node check: worker replays equal CPython frames.
+- Pyodide boards differ from CPython for the same seed (set order with
+  32-bit hashes); replays carry CPython's start board and items
+  (`live.set_start`).
+
+Running (results in `arena/results/`, not in git):
+- B1 round robin `b1_matrix.jsonl` (8100 games planned).
+- Queue after B1: `b2-ablations`, `b4-far-farming`, `b3-cpu-speed`.
+
+Next:
+- After the queue: round robin again with frankfurt added (resumable),
+  `python -m arena.export`, write findings and decisions into the registry.
+- B5 kick attacks and deeper kill certificate; B6 depth 5 speed; B8
+  tuning `t3` (pairs 24, far params, field with frankfurt).
+- Paper (`paper/`, Tectonic), numbers from the exporter.
+
 ### Reference recipes (scratchpad copies are volatile)
 
 Survivability (dypm style, 13x13 padded int bitboards, bit = r*13 + c with
