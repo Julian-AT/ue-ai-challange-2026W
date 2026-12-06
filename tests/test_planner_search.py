@@ -1,6 +1,10 @@
 import numpy as np
+import pommerman
 import pytest
+from pommerman import agents
 
+from arena.match import play_game
+from arena.zoo import make_agent
 from group187 import bits
 from group187.params import Params
 from group187.planner import blast_cells, bomb_spot_value, item_value, pull
@@ -112,3 +116,21 @@ class TestSearch:
         m = Matrix([BOMB, UP, STOP], [STOP])
         m.cells = {(a, STOP): Cell(0.0, 100, True) for a in (BOMB, UP, STOP)}
         assert choose(m, P) == STOP
+
+
+def test_notes_explain_the_chosen_action_without_changing_it():
+    quiet = play_game(('group187@{"soft_ms": 1e6}', "simple"), 11, record=True)
+    noted = play_game(('group187@{"soft_ms": 1e6, "notes": true}', "simple"), 11, record=True)
+    assert quiet.actions == noted.actions
+
+    agent = make_agent('group187@{"notes": true}')
+    env = pommerman.make("PommeFFACompetition-v0", [agent, agents.SimpleAgent()])
+    obs, _ = env.reset(seed=11)
+    for _ in range(30):
+        action = agent.act(obs[0], env.action_space)
+        note = agent.note
+        assert note is not None and note["action"] == action
+        best = max(tuple(t) for t in note["tiers"].values())
+        assert tuple(note["tiers"][action]) == best or not any(best)
+        obs, *_ = env.step([action, 0])
+    env.close()

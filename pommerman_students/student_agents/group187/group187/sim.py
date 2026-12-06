@@ -13,9 +13,9 @@ from .tracker import ME, OPP, Tracker
 step = fastsim.step
 
 
-def build(view: View, tracker: Tracker) -> State:
-    """Opponent stats are the tracker's expected values."""
-    strength, capacity, kick = tracker.opp_estimate(view.board)
+def build(view: View, tracker: Tracker, opp_stats: str = "expected") -> State:
+    """Opponent stats are the tracker's estimate (`Tracker.opp_estimate`)."""
+    strength, capacity, kick = tracker.opp_estimate(view.board, opp_stats)
     me = Agent(view.me, view.pos, view.ammo, view.strength, view.can_kick, True)
     opp = Agent(
         view.opp,

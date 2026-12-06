@@ -1,0 +1,41 @@
+import json
+
+from arena import export
+from arena.experiments import AGENTS, DECISIONS, EXPERIMENTS, Experiment, Variant
+from arena.match import GameResult
+from arena.stats import wilson
+
+
+def game(specs, alive, items=(1, 2)) -> GameResult:
+    return GameResult(specs, 0, 3.4, alive, items, 10, (1.0, 1.0), (0, 0), (None, None))
+
+
+def test_registry_is_consistent():
+    ids = [e.id for e in EXPERIMENTS]
+    assert len(ids) == len(set(ids))
+    assert all(e.decision in DECISIONS for e in EXPERIMENTS)
+    assert len({a.spec for a in AGENTS}) == len(AGENTS)
+
+
+def test_experiment_rows_count_both_seats(tmp_path, monkeypatch):
+    monkeypatch.setattr(export, "RESULTS_DIR", tmp_path)
+    games = [
+        game(("a", "b"), (True, False)),
+        game(("b", "a"), (True, True)),
+        game(("b", "a"), (True, False)),
+        game(("a", "b"), (True, True), items=(5, 5)),
+    ]
+    (tmp_path / "x.jsonl").write_text("".join(json.dumps(g.to_json()) + "\n" for g in games))
+    e = Experiment("e", "t", "q", (Variant("A", "a"),), ("b",), ("x.jsonl",), "adopted", "f")
+    (row,) = export.experiment_json(e)["rows"]
+    assert (row["games"], row["wins"], row["losses"], row["draws"]) == (4, 1, 1, 2)
+    assert row["winCi"] == list(wilson(1, 4))
+    assert row["items"] == (1 + 2 + 2 + 5) / 4
+
+
+def test_matrix_cells_are_mirrored():
+    games = [game(("snap:s7", "simple"), (True, False))] * 3
+    m = export.matrix_json(games)
+    i, j = m["agents"].index("snap:s7"), m["agents"].index("simple")
+    assert m["cells"][i][j]["wins"] == m["cells"][j][i]["losses"] == 3
+    assert m["cells"][i][i] is None

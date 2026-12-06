@@ -1,0 +1,134 @@
+"""Turn result files and the experiment registry into the web UI's data.
+
+    python -m arena.export
+
+Writes `web/public/data/{agents,matrix,experiments}.json`. These files are
+generated; edit the registry or rerun experiments instead.
+"""
+
+import json
+from pathlib import Path
+from typing import Any
+
+from arena.experiments import AGENTS, EXPERIMENTS, Experiment
+from arena.match import GameResult
+from arena.ratings import ratings
+from arena.runner import RESULTS_DIR, load
+from arena.stats import Summary, summarize, wilson
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB_DATA = ROOT / "web" / "public" / "data"
+MATRIX_FILE = "b1_matrix.jsonl"
+ANCHOR = "simple"
+
+
+def results_from(files: tuple[str, ...], time_scale: float | None) -> list[GameResult]:
+    out: list[GameResult] = []
+    for name in files:
+        path = RESULTS_DIR / name
+        if path.exists():
+            out += [r for r in load(path) if time_scale is None or r.time_scale == time_scale]
+    return out
+
+
+def summary_json(s: Summary) -> dict[str, Any]:
+    n = max(s.games, 1)
+    draws = s.timeouts + s.double_deaths
+    return {
+        "games": s.games,
+        "wins": s.wins,
+        "losses": s.losses,
+        "draws": draws,
+        "bothDead": s.double_deaths,
+        "win": s.wins / n,
+        "loss": s.losses / n,
+        "draw": draws / n,
+        "winCi": list(wilson(s.wins, s.games)),
+        "lossCi": list(wilson(s.losses, s.games)),
+        "items": round(s.items_per_game, 3),
+        "opponentItems": round(s.opponent_items_per_game, 3),
+        "maxMoveMs": s.max_move_ms,
+        "overruns": s.overruns,
+        "errors": s.errors,
+    }
+
+
+def p99_of(results: list[GameResult], spec: str) -> float:
+    values = [r.p99_move_ms[seat] for r in results for seat in (0, 1) if r.specs[seat] == spec]
+    values = [v for v in values if v > 0]
+    return round(sorted(values)[len(values) // 2], 2) if values else 0.0
+
+
+def agents_json(matrix: list[GameResult]) -> list[dict[str, Any]]:
+    specs = [a.spec for a in AGENTS]
+    rated = ratings(matrix, specs, ANCHOR) if matrix else {}
+    out = []
+    for a in AGENTS:
+        mine = [r for r in matrix if a.spec in r.specs]
+        total = [summarize(mine, a.spec, other) for other in specs if other != a.spec]
+        games = sum(s.games for s in total)
+        n = max(games, 1)
+        value, low, high = rated.get(a.spec, (None, None, None))
+        out.append(
+            {
+                "spec": a.spec,
+                "name": a.name,
+                "kind": a.kind,
+                "summary": a.summary,
+                "rating": value,
+                "ratingCi": [low, high],
+                "games": games,
+                "win": sum(s.wins for s in total) / n,
+                "loss": sum(s.losses for s in total) / n,
+                "draw": sum(s.timeouts + s.double_deaths for s in total) / n,
+                "items": sum(s.items_per_game * s.games for s in total) / n,
+                "maxMoveMs": max((s.max_move_ms for s in total), default=0.0),
+                "medianP99MoveMs": p99_of(mine, a.spec),
+                "overruns": sum(s.overruns for s in total),
+            }
+        )
+    return out
+
+
+def matrix_json(matrix: list[GameResult]) -> dict[str, Any]:
+    specs = [a.spec for a in AGENTS]
+    cells = [
+        [summary_json(summarize(matrix, a, b)) if a != b else None for b in specs] for a in specs
+    ]
+    return {"agents": specs, "cells": cells}
+
+
+def experiment_json(e: Experiment) -> dict[str, Any]:
+    results = results_from(e.files, e.time_scale)
+    rows = []
+    for v in e.variants:
+        for opponent in e.opponents:
+            s = summarize(results, v.spec, opponent)
+            if s.games:
+                rows.append({"variant": v.label, "opponent": opponent, **summary_json(s)})
+    return {
+        "id": e.id,
+        "title": e.title,
+        "question": e.question,
+        "decision": e.decision,
+        "finding": e.finding,
+        "variants": [{"label": v.label, "spec": v.spec} for v in e.variants],
+        "rows": rows,
+    }
+
+
+def write(name: str, data: Any) -> None:
+    WEB_DATA.mkdir(parents=True, exist_ok=True)
+    (WEB_DATA / name).write_text(json.dumps(data, indent=1) + "\n")
+
+
+def main() -> None:
+    matrix = results_from((MATRIX_FILE,), 3.4)
+    write("agents.json", agents_json(matrix))
+    write("matrix.json", matrix_json(matrix))
+    write("experiments.json", [experiment_json(e) for e in EXPERIMENTS])
+    print(f"wrote {WEB_DATA} from {len(matrix)} matrix games")
+
+
+if __name__ == "__main__":
+    main()

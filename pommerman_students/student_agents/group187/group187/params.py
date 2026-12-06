@@ -8,6 +8,7 @@ class Params:
     time_scale: float = 1.0
     soft_ms: float = 250.0
     strict: bool = False
+    notes: bool = False
 
     horizon: int = 12
     k_defend: int = 3
@@ -43,6 +44,9 @@ class Params:
     hunt_trap_boost: float = 3.9972
     farm_floor: float = 0.05
     bounce_limit: int = 2
+
+    opp_stats: str = "expected"
+    item_prior: float = -1.0
 
 
 def with_overrides(p: Params, overrides: dict[str, float]) -> Params:

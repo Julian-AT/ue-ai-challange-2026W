@@ -121,10 +121,10 @@ class Searcher:
         self.p = p
         self.deadline = deadline
         self.me, self.opp = view.me, view.opp
-        self.root = sim.build(view, tracker)
+        self.root = sim.build(view, tracker, p.opp_stats)
         self.cache = TimelineCache(p.horizon)
         self.root_tl = self.cache.get(self.root)
-        self.p_item = tracker.p_item(view.board)
+        self.p_item = tracker.p_item(view.board) if p.item_prior < 0 else p.item_prior
         self.wood_ever = tracker.wood_ever_bits()
         self.targets = planner.goals(
             self.root.board,
@@ -427,6 +427,27 @@ def _tier(s: int, p: Params) -> int:
     return 1 if s > 0 else 0
 
 
+def _levels(
+    m: Matrix, deep: dict[int, Deep] | None, deeper: list[dict[int, int]] | None
+) -> list[dict[int, int]]:
+    """Worst-case survivability per action, deepest completed search first."""
+    evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
+    worst = {a: min(m.cells[(a, b)].s_me for b in m.theirs) for a in evaluated}
+    levels: list[dict[int, int]] = list(reversed(deeper or []))
+    if deep is not None:
+        levels.append({a: d.s_me for a, d in deep.items()})
+    levels.append(worst)
+    return levels
+
+
+def _score(m: Matrix, p: Params, deep: dict[int, Deep] | None, a: int) -> float:
+    qs = [m.cells[(a, b)].q for b in m.theirs]
+    value = (1 - p.beta) * min(qs) + p.beta * sum(qs) / len(qs)
+    if deep is not None and a in deep and deep[a].kill:
+        value += p.forced_kill_value
+    return value
+
+
 def choose(
     m: Matrix,
     p: Params,
@@ -442,11 +463,7 @@ def choose(
     evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
     if not evaluated:
         return STOP
-    worst = {a: min(m.cells[(a, b)].s_me for b in m.theirs) for a in evaluated}
-    levels: list[dict[int, int]] = list(reversed(deeper or []))
-    if deep is not None:
-        levels.append({a: d.s_me for a, d in deep.items()})
-    levels.append(worst)
+    levels = _levels(m, deep, deeper)
 
     def tier(a: int) -> tuple[int, ...]:
         return tuple(_tier(level.get(a, 0), p) for level in levels)
@@ -455,18 +472,27 @@ def choose(
     pool = [a for a in evaluated if tier(a) == best]
     if not any(best) and searcher is not None:
         pool = _fallback(evaluated, m, searcher)
-
-    def score(a: int) -> float:
-        qs = [m.cells[(a, b)].q for b in m.theirs]
-        value = (1 - p.beta) * min(qs) + p.beta * sum(qs) / len(qs)
-        if deep is not None and a in deep and deep[a].kill:
-            value += p.forced_kill_value
-        return value
-
     if avoid in pool and len(pool) > 1:
         pool.remove(avoid)
     pool.sort(key=ORDER.index)
-    return max(pool, key=score)
+    return max(pool, key=lambda a: _score(m, p, deep, a))
+
+
+def explain(
+    m: Matrix,
+    p: Params,
+    deep: dict[int, Deep] | None,
+    deeper: list[dict[int, int]] | None,
+) -> dict[str, dict[int, object]]:
+    """What `choose` compared, per own action: tiers (deepest first), the
+    root value and whether a forced kill was proven. For the arena viewer."""
+    levels = _levels(m, deep, deeper)
+    evaluated = [a for a in m.mine if all((a, b) in m.cells for b in m.theirs)]
+    return {
+        "tiers": {a: [_tier(level.get(a, 0), p) for level in levels] for a in evaluated},
+        "value": {a: round(_score(m, p, deep, a), 4) for a in evaluated},
+        "kill": {a: bool(deep and a in deep and deep[a].kill) for a in evaluated},
+    }
 
 
 def _fallback(evaluated: list[int], m: Matrix, searcher: Searcher) -> list[int]:

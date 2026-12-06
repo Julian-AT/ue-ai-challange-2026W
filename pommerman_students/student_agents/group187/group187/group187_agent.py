@@ -6,7 +6,7 @@ from pommerman import agents
 
 from .obs import own_obs, parse
 from .params import Params
-from .search import DOWN, LEFT, RIGHT, STOP, UP, Deadline, Searcher, choose
+from .search import DOWN, LEFT, RIGHT, STOP, UP, Deadline, Searcher, choose, explain
 from .tracker import Tracker
 
 
@@ -25,6 +25,7 @@ class Group187Agent(agents.BaseAgent):
         self._last_action = STOP
         self._last_pos: tuple[int, int] | None = None
         self._bounces = 0
+        self.note: dict | None = None
 
     def act(self, obs, action_space):
         start = time.perf_counter()
@@ -66,6 +67,15 @@ class Group187Agent(agents.BaseAgent):
         avoid = self._last_action if self._bounces >= self.params.bounce_limit else None
         action = choose(m, self.params, searcher, deep, avoid, deeper)
         self._last_action, self._last_pos = action, view.pos
+        if self.params.notes:
+            self.note = {
+                "action": action,
+                "depth": 2 + len(deeper) if deep is not None else 1,
+                "contact": deep is not None,
+                "hunting": searcher.hunting,
+                "ms": round((time.perf_counter() - start) * 1000, 2),
+                **explain(m, self.params, deep, deeper),
+            }
         return action
 
     def _count_bounce(self, pos: tuple[int, int]) -> None:

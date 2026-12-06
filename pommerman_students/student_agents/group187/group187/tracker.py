@@ -63,14 +63,20 @@ class Tracker:
     def owner(self, pos: Pos) -> int:
         return self.owners.get(pos, UNKNOWN)
 
-    def opp_estimate(self, board: np.ndarray) -> tuple[int, int, bool]:
+    def opp_estimate(self, board: np.ndarray, mode: str = "expected") -> tuple[int, int, bool]:
         """Expected (strength, ammo capacity, kick) for simulated opponent bombs.
 
         Each unseen pickup held an item with probability p_item, a third of
         them of each kind. Bombs the opponent has laid are always observed
         exactly, so this only shapes hypothetical bombs in the search.
+        `mode` "observed" ignores unseen pickups and "max" assumes every one
+        held the worst item; both exist for ablation experiments.
         """
         o = self.opp
+        if mode == "observed":
+            return o.strength, o.ammo, o.kick
+        if mode == "max":
+            return o.strength_hi, o.ammo_hi, o.kick_hi
         per_kind = self.p_item(board) / 3
         strength = min(o.strength_hi, o.strength + round(o.unseen_since_bomb * per_kind))
         ammo = min(o.ammo_hi, o.ammo + round(o.unseen * per_kind))

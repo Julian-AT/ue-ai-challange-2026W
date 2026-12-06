@@ -55,3 +55,12 @@ def test_item_belief_stays_a_probability():
     for tracker, truth in run_tracker(("simple", "simple"), range(2)):
         p = tracker.p_item(truth.board)
         assert 0.0 <= p <= 1.0
+
+
+def test_ablation_modes_bracket_the_expected_estimate():
+    for tracker, truth in run_tracker(("simple", "simple"), range(2)):
+        observed = tracker.opp_estimate(truth.board, "observed")
+        expected = tracker.opp_estimate(truth.board, "expected")
+        worst = tracker.opp_estimate(truth.board, "max")
+        for low, mid, high in zip(observed, expected, worst, strict=True):
+            assert low <= mid <= high
