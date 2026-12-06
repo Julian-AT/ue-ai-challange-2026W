@@ -4,3 +4,4 @@ __pycache__/
 arena/results/
 arena/snapshots/
 dist/
+build/
