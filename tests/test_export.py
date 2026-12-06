@@ -1,6 +1,7 @@
 import json
 
 from arena import export
+from arena.campaign import jobs_for
 from arena.experiments import AGENTS, DECISIONS, EXPERIMENTS, Experiment, Variant
 from arena.match import GameResult
 from arena.stats import wilson
@@ -39,3 +40,10 @@ def test_matrix_cells_are_mirrored():
     i, j = m["agents"].index("snap:s7"), m["agents"].index("simple")
     assert m["cells"][i][j]["wins"] == m["cells"][j][i]["losses"] == 3
     assert m["cells"][i][i] is None
+
+
+def test_campaign_plays_each_variant_at_its_own_time_scale():
+    e = next(x for x in EXPERIMENTS if x.id == "b3-cpu-speed")
+    scales = {job[2] for job in jobs_for(e)}
+    assert scales == {2.0, 3.4, 5.0, 8.0}
+    assert all(job[3] for job in jobs_for(e))

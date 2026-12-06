@@ -6,6 +6,7 @@ numbers mean and why the decision followed; the numbers themselves always
 come from the result files.
 """
 
+import json
 from dataclasses import dataclass
 
 T2_FAV = (
@@ -20,6 +21,11 @@ T2_G10 = (
     '"goal_scale": 0.0137, "hunt_start": 512, "hunt_trap_boost": 3.2747, "k_attack": 1, '
     '"bomb_spot_discount": 0.2071, "gamma": 0.8015}'
 )
+
+
+def _x7(**overrides: object) -> str:
+    """The experimental base (S7 plus switches, defaults identical) with overrides."""
+    return "snap:x7@" + json.dumps(overrides)
 
 
 @dataclass(frozen=True)
@@ -72,6 +78,7 @@ AGENTS = (
 class Variant:
     label: str
     spec: str
+    time_scale: float | None = None
 
 
 DECISIONS = ("adopted", "rejected", "reference", "running", "planned")
@@ -88,6 +95,8 @@ class Experiment:
     decision: str
     finding: str
     time_scale: float | None = 3.4
+    pairs: tuple[tuple[str, int], ...] = ()
+    seed_base: int = 0
 
 
 EXPERIMENTS = (
@@ -196,5 +205,76 @@ EXPERIMENTS = (
         files=("b1_matrix.jsonl",),
         decision="reference",
         finding="The leaderboard's ratings come from this round robin.",
+    ),
+    Experiment(
+        id="b2-ablations",
+        title="What each component buys",
+        question="Switch off one part of the agent at a time: how much head-to-head strength, "
+        "safety and items does each part contribute?",
+        variants=(
+            Variant("Full agent", "snap:x7"),
+            Variant("One step only (no joint search)", _x7(contact_dist=-1)),
+            Variant("Search depth 2", _x7(max_depth=2)),
+            Variant("Search depth 3", _x7(max_depth=3)),
+            Variant("No kill certificate", _x7(forced_kill_value=0.0)),
+            Variant("No attack pressure", _x7(kill_value=0.0, trap_weight=0.0)),
+            Variant("Opponent reach k=0", _x7(k_defend=0)),
+            Variant("Opponent reach k=1", _x7(k_defend=1)),
+            Variant("Opponent reach k=2", _x7(k_defend=2)),
+            Variant("Opponent reach k=4", _x7(k_defend=4)),
+            Variant("Worst case only (beta 0)", _x7(beta=0.0)),
+            Variant("Half average (beta 0.5)", _x7(beta=0.5)),
+            Variant("No hunt schedule", _x7(approach_value=0.0, hunt_trap_boost=1.0)),
+            Variant("Opponent stats as observed", _x7(opp_stats="observed")),
+            Variant("Opponent stats at worst", _x7(opp_stats="max")),
+            Variant("Fixed item prior", _x7(item_prior=20 / 36)),
+            Variant("No item goals", _x7(goal_scale=0.0)),
+            Variant("No deadlock breaking", _x7(bounce_limit=10_000)),
+        ),
+        opponents=("snap:s7", "simple", "frankfurt"),
+        files=("b2_ablations.jsonl",),
+        decision="running",
+        finding="",
+        pairs=(("snap:s7", 60), ("simple", 25), ("frankfurt", 25)),
+        seed_base=3_000_000,
+    ),
+    Experiment(
+        id="b4-far-farming",
+        title="Greedier farming away from the opponent",
+        question="Do stronger item weights, used only while the opponent is out of contact "
+        "range, add items without costing safety?",
+        variants=(
+            Variant("S7 weights", "snap:x7"),
+            Variant("Goal pull 0.03", _x7(goal_scale_far=0.03)),
+            Variant("Goal pull 0.045", _x7(goal_scale_far=0.045)),
+            Variant("Bomb spots 0.5", _x7(bomb_spot_discount_far=0.5)),
+            Variant("Bomb spots 0.8", _x7(bomb_spot_discount_far=0.8)),
+            Variant("Pull 0.03, spots 0.5", _x7(goal_scale_far=0.03, bomb_spot_discount_far=0.5)),
+            Variant("Pull 0.045, spots 0.8", _x7(goal_scale_far=0.045, bomb_spot_discount_far=0.8)),
+            Variant("Slower discount (gamma 0.9)", _x7(gamma_far=0.9)),
+        ),
+        opponents=("snap:s7", "simple", "frankfurt"),
+        files=("b4_far_farming.jsonl",),
+        decision="running",
+        finding="",
+        pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
+        seed_base=3_200_000,
+    ),
+    Experiment(
+        id="b3-cpu-speed",
+        title="Robustness to the tournament CPU",
+        question="The i5-6400 factor of 3.4 is an estimate. How do strength and move time change "
+        "if the real machine is faster or slower?",
+        variants=tuple(
+            Variant(f"S7 at {f}x slower than M4", "snap:s7", time_scale=f)
+            for f in (2.0, 3.4, 5.0, 8.0)
+        ),
+        opponents=("snap:s6", "simple"),
+        files=("b3_cpu_speed.jsonl",),
+        decision="running",
+        finding="",
+        time_scale=None,
+        pairs=(("snap:s6", 75), ("simple", 25)),
+        seed_base=3_100_000,
     ),
 )

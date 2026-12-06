@@ -99,20 +99,32 @@ def matrix_json(matrix: list[GameResult]) -> dict[str, Any]:
 
 
 def experiment_json(e: Experiment) -> dict[str, Any]:
-    results = results_from(e.files, e.time_scale)
+    everything = results_from(e.files, None)
     rows = []
     for v in e.variants:
+        scale = v.time_scale or e.time_scale
+        results = [r for r in everything if scale is None or r.time_scale == scale]
         for opponent in e.opponents:
             s = summarize(results, v.spec, opponent)
             if s.games:
-                rows.append({"variant": v.label, "opponent": opponent, **summary_json(s)})
+                rows.append(
+                    {
+                        "variant": v.label,
+                        "opponent": opponent,
+                        "timeScale": scale,
+                        **summary_json(s),
+                    }
+                )
     return {
         "id": e.id,
         "title": e.title,
         "question": e.question,
         "decision": e.decision,
         "finding": e.finding,
-        "variants": [{"label": v.label, "spec": v.spec} for v in e.variants],
+        "variants": [
+            {"label": v.label, "spec": v.spec, "timeScale": v.time_scale or e.time_scale}
+            for v in e.variants
+        ],
         "rows": rows,
     }
 
