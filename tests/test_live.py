@@ -1,4 +1,5 @@
 import json
+import time
 from pathlib import Path
 
 import pommerman
@@ -57,3 +58,22 @@ def test_frames_are_plain_json():
     text = json.dumps(game.frame())
     assert json.loads(text) == game.frame()
     game.close()
+
+
+class _Slow(agents.BaseAgent):
+    def act(self, obs, action_space):
+        time.sleep(0.003)
+        return 5
+
+
+class _SlowExempt(_Slow):
+    exempt_from_limit = True
+
+
+def test_only_exempt_agents_keep_moves_over_the_limit():
+    made = iter([_Slow(), _SlowExempt()])
+    game = LiveGame(("slow", "exempt"), 3, time_scale=1000, factory=lambda spec, scale: next(made))
+    game.step()
+    game.close()
+    assert [game.sent[0][-1], game.sent[1][-1]] == ["0", "5"]
+    assert game.overruns == [1, 0]

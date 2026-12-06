@@ -23,7 +23,7 @@ export default function LeaderboardPage() {
         <div className="container pt-12 pb-16">
           <div className="grid gap-8 lg:grid-cols-12">
             <h1 className="text-4xl leading-[1.1] md:text-5xl lg:col-span-6">
-              Leaderboard: our agents, the course agents and an external champion
+              Leaderboard: our agents, the course agents and past competition winners
             </h1>
             <div className="flex flex-col gap-4 text-sm lg:col-span-5 lg:col-start-8">
               <p>

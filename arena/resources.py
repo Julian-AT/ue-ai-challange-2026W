@@ -21,6 +21,8 @@ from arena.stress import peak_rss_mb
 
 OUT = RESULTS_DIR / "b9_resources.jsonl"
 OPPONENT = "simple"
+# Runs in a Docker container, so this process's RSS would not include it.
+OUT_OF_PROCESS = frozenset({"hakozaki"})
 
 
 @dataclass(frozen=True)
@@ -88,6 +90,8 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w") as f:
         for agent in AGENTS:
+            if agent.spec in OUT_OF_PROCESS:
+                continue
             command = [sys.executable, "-W", "ignore", "-m", "arena.resources", "--one", agent.spec]
             command += ["--games", str(args.games), "--time-scale", str(args.time_scale)]
             line = subprocess.run(command, check=True, capture_output=True, text=True).stdout

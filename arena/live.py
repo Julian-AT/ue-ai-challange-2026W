@@ -103,7 +103,11 @@ def _enable_notes(player: agents.BaseAgent) -> None:
 
 
 class LiveGame:
-    """Moves over the scaled limit are replaced by Stop, as the tournament does."""
+    """Moves over the scaled limit are replaced by Stop, as the tournament does.
+
+    An agent with `exempt_from_limit` (an emulated external one) keeps every
+    move; its move times are still recorded.
+    """
 
     def __init__(
         self,
@@ -146,7 +150,7 @@ class LiveGame:
             elapsed = time.perf_counter() - start
             self.move_ms[seat].append(elapsed * 1000)
             self.last_ms[seat] = elapsed * 1000
-            if elapsed > self.limit_s:
+            if elapsed > self.limit_s and not getattr(player, "exempt_from_limit", False):
                 self.overruns[seat] += 1
                 action = STOP
             actions.append(action)

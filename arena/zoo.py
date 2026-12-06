@@ -1,6 +1,7 @@
 """Opponent registry: builds agents from short spec strings.
 
-Specs: simple, vsa, mcts, dqn, statue, random, frankfurt, eisenach, group187, snap:<tag>. Our
+Specs: simple, vsa, mcts, dqn, statue, random, frankfurt, eisenach, hakozaki,
+group187, snap:<tag>. Our
 agents accept parameter overrides as JSON after `@`, e.g.
 `group187@{"beta": 0.3}` or `snap:s2@{"lam": 1.0}`.
 `time_scale` emulates a slower CPU: time budgets are divided by it, so
@@ -123,4 +124,8 @@ def make_agent(spec: str, time_scale: float = 1.0) -> agents.BaseAgent:
             from arena.eisenach import Eisenach
 
             return Eisenach(threads=1)
+        case "hakozaki":
+            from arena.hakozaki import Hakozaki
+
+            return Hakozaki()
     raise ValueError(f"unknown agent spec {spec!r}")
