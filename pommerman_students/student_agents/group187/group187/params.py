@@ -45,8 +45,29 @@ class Params:
     farm_floor: float = 0.05
     bounce_limit: int = 2
 
+    goal_scale_far: float = -1.0
+    gamma_far: float = -1.0
+    bomb_spot_discount_far: float = -1.0
+
     opp_stats: str = "expected"
     item_prior: float = -1.0
+
+
+def far(p: Params) -> Params:
+    """Farming weights for when the opponent is out of contact range.
+
+    A negative `*_far` value keeps the normal weight.
+    """
+    changes = {
+        name: value
+        for name, value in (
+            ("goal_scale", p.goal_scale_far),
+            ("gamma", p.gamma_far),
+            ("bomb_spot_discount", p.bomb_spot_discount_far),
+        )
+        if value >= 0
+    }
+    return replace(p, **changes) if changes else p
 
 
 def with_overrides(p: Params, overrides: dict[str, float]) -> Params:

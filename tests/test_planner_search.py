@@ -6,7 +6,7 @@ from pommerman import agents
 from arena.match import play_game
 from arena.zoo import make_agent
 from group187 import bits
-from group187.params import Params
+from group187.params import Params, far
 from group187.planner import blast_cells, bomb_spot_value, item_value, pull
 from group187.search import (
     BOMB,
@@ -134,3 +134,9 @@ def test_notes_explain_the_chosen_action_without_changing_it():
         assert tuple(note["tiers"][action]) == best or not any(best)
         obs, *_ = env.step([action, 0])
     env.close()
+
+
+def test_far_weights_apply_only_when_set():
+    assert far(P) is P
+    tuned = far(Params(goal_scale_far=0.05, gamma_far=-1.0, bomb_spot_discount_far=0.7))
+    assert (tuned.goal_scale, tuned.gamma, tuned.bomb_spot_discount) == (0.05, P.gamma, 0.7)

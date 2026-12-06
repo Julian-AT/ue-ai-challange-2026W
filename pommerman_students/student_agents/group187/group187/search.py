@@ -9,7 +9,7 @@ picks within the best tier. Deterministic: ties go to the earlier action.
 import time
 from dataclasses import dataclass, field
 
-from . import bits, planner, sim
+from . import bits, params, planner, sim
 from .obs import View
 from .params import Params
 from .safety import survivability
@@ -119,6 +119,8 @@ class Searcher:
     def __init__(self, view: View, tracker: Tracker, p: Params, deadline: Deadline) -> None:
         self.view = view
         self.p = p
+        if not self.in_contact():
+            p = self.p = params.far(p)
         self.deadline = deadline
         self.me, self.opp = view.me, view.opp
         self.root = sim.build(view, tracker, p.opp_stats)
