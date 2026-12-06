@@ -264,8 +264,13 @@ EXPERIMENTS = (
         ),
         opponents=("snap:s7", "simple", "frankfurt"),
         files=("b2_ablations.jsonl",),
-        decision="running",
-        finding="",
+        decision="reference",
+        finding="Only the joint search clearly pays: without it wins minus losses per game "
+        "drop by about 0.2, mostly against S7 and frankfurt. Search beyond depth 2 adds "
+        "nothing measurable, and every other switch stays within noise on the pooled net "
+        "result. Item goals are what collect the items (8 to 9 per game, under 1 without "
+        "them). Single per-opponent gains, such as beta 0.5 against frankfurt, are what "
+        "48 comparisons produce by chance; B8 tunes those parameters on more games.",
         pairs=(("snap:s7", 60), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_000_000,
     ),
