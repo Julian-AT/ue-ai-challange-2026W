@@ -21,8 +21,8 @@ from arena.stress import peak_rss_mb
 
 OUT = RESULTS_DIR / "b9_resources.jsonl"
 OPPONENT = "simple"
-# Runs in a Docker container, so this process's RSS would not include it.
-OUT_OF_PROCESS = frozenset({"hakozaki"})
+# They run in Docker containers, so this process's RSS would not include them.
+OUT_OF_PROCESS = frozenset({"hakozaki", "jasek"})
 
 
 @dataclass(frozen=True)

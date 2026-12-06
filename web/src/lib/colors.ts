@@ -8,6 +8,7 @@ const PALETTE: Record<string, string> = {
   frankfurt: "hsl(0 0% 9%)",
   eisenach: "hsl(0 0% 38%)",
   hakozaki: "hsl(172.89 100% 14.9%)",
+  jasek: "hsl(307.16 100% 13.14%)",
   mcts: "hsl(349 79% 56%)",
   simple: "hsl(19.8 100% 60.2%)",
   dqn: "hsl(187 85% 43%)",

@@ -76,4 +76,4 @@ def test_only_exempt_agents_keep_moves_over_the_limit():
     game.step()
     game.close()
     assert [game.sent[0][-1], game.sent[1][-1]] == ["0", "5"]
-    assert game.overruns == [1, 0]
+    assert game.overruns == [1, 1]

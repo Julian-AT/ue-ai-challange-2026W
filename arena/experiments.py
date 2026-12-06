@@ -88,6 +88,14 @@ AGENTS = (
         "pessimistic scenarios). Runs the 2018 image under x86 emulation, so it plays without "
         "the move limit; adapted from team play.",
     ),
+    Agent(
+        "jasek",
+        "Jasek",
+        "external",
+        "Second at the NeurIPS 2019 Pommerman team radio competition (IMPALA reinforcement "
+        "learning with population-based training). Runs the author's weights under x86 "
+        "emulation, well within the move limit; adapted from team play.",
+    ),
     Agent("snap:s1", "G187 S1", "ours", "Safe item farmer: survivability tiers, no attack."),
     Agent("snap:s3", "G187 S3", "ours", "Adds the joint 6x6 matrix and the depth-2 search."),
     Agent("snap:s4", "G187 S4", "ours", "Adds the hunt schedule and deadlock breaking."),
