@@ -1,0 +1,3646 @@
+{
+ "agents": [
+  "statue",
+  "random",
+  "vsa",
+  "simple",
+  "mcts",
+  "dqn",
+  "frankfurt",
+  "snap:s1",
+  "snap:s3",
+  "snap:s4",
+  "snap:s5",
+  "snap:s6",
+  "snap:s7"
+ ],
+ "cells": [
+  [
+   null,
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.0,
+    "opponentItems": 0.05,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 59,
+    "losses": 37,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.59,
+    "loss": 0.37,
+    "draw": 0.04,
+    "winCi": [
+     0.4920125056109662,
+     0.6813284290433533
+    ],
+    "lossCi": [
+     0.28182212569509163,
+     0.46779652424866885
+    ],
+    "items": 0.0,
+    "opponentItems": 7.71,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 40,
+    "losses": 53,
+    "draws": 7,
+    "bothDead": 5,
+    "win": 0.4,
+    "loss": 0.53,
+    "draw": 0.07,
+    "winCi": [
+     0.3093997461136028,
+     0.4979992153815976
+    ],
+    "lossCi": [
+     0.4328868313724773,
+     0.6248934801789626
+    ],
+    "items": 0.0,
+    "opponentItems": 9.03,
+    "maxMoveMs": 0.04,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 18,
+    "losses": 63,
+    "draws": 19,
+    "bothDead": 3,
+    "win": 0.18,
+    "loss": 0.63,
+    "draw": 0.19,
+    "winCi": [
+     0.11700131654251038,
+     0.26667536024213084
+    ],
+    "lossCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "items": 0.0,
+    "opponentItems": 7.16,
+    "maxMoveMs": 0.17,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 0,
+    "draws": 100,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 1.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.36,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 76,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.76,
+    "draw": 0.24,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "items": 0.0,
+    "opponentItems": 12.71,
+    "maxMoveMs": 0.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 79,
+    "draws": 21,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.79,
+    "draw": 0.21,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7001985069803768,
+     0.8583445046835422
+    ],
+    "items": 0.0,
+    "opponentItems": 11.96,
+    "maxMoveMs": 0.63,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 78,
+    "draws": 22,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.78,
+    "draw": 0.22,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6892946528499969,
+     0.849988254963442
+    ],
+    "items": 0.0,
+    "opponentItems": 10.25,
+    "maxMoveMs": 0.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 77,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.77,
+    "draw": 0.23,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "items": 0.0,
+    "opponentItems": 10.28,
+    "maxMoveMs": 0.17,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 77,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.77,
+    "draw": 0.23,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "items": 0.0,
+    "opponentItems": 10.28,
+    "maxMoveMs": 1.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 88,
+    "draws": 12,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.88,
+    "draw": 0.12,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.8018773199709163,
+     0.9300066263473222
+    ],
+    "items": 0.0,
+    "opponentItems": 11.24,
+    "maxMoveMs": 0.15,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.05,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.17,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 100,
+    "wins": 1,
+    "losses": 98,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.01,
+    "loss": 0.98,
+    "draw": 0.01,
+    "winCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "lossCi": [
+     0.9299868370580063,
+     0.9944981477650318
+    ],
+    "items": 0.03,
+    "opponentItems": 0.82,
+    "maxMoveMs": 0.12,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 2,
+    "losses": 98,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.02,
+    "loss": 0.98,
+    "draw": 0.0,
+    "winCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "lossCi": [
+     0.9299868370580063,
+     0.9944981477650318
+    ],
+    "items": 0.03,
+    "opponentItems": 0.61,
+    "maxMoveMs": 0.16,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.11,
+    "opponentItems": 0.33,
+    "maxMoveMs": 1.33,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.05,
+    "opponentItems": 0.0,
+    "maxMoveMs": 1.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.06,
+    "opponentItems": 0.81,
+    "maxMoveMs": 0.62,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.03,
+    "opponentItems": 0.98,
+    "maxMoveMs": 0.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.12,
+    "opponentItems": 0.83,
+    "maxMoveMs": 0.14,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.05,
+    "opponentItems": 1.04,
+    "maxMoveMs": 1.32,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.06,
+    "opponentItems": 1.17,
+    "maxMoveMs": 0.39,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.05,
+    "opponentItems": 1.11,
+    "maxMoveMs": 0.31,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 37,
+    "losses": 59,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.37,
+    "loss": 0.59,
+    "draw": 0.04,
+    "winCi": [
+     0.28182212569509163,
+     0.46779652424866885
+    ],
+    "lossCi": [
+     0.4920125056109662,
+     0.6813284290433533
+    ],
+    "items": 7.71,
+    "opponentItems": 0.0,
+    "maxMoveMs": 13.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 98,
+    "losses": 1,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.98,
+    "loss": 0.01,
+    "draw": 0.01,
+    "winCi": [
+     0.9299868370580063,
+     0.9944981477650318
+    ],
+    "lossCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "items": 0.82,
+    "opponentItems": 0.03,
+    "maxMoveMs": 1.54,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 100,
+    "wins": 34,
+    "losses": 63,
+    "draws": 3,
+    "bothDead": 2,
+    "win": 0.34,
+    "loss": 0.63,
+    "draw": 0.03,
+    "winCi": [
+     0.25461379497543,
+     0.43722454341689065
+    ],
+    "lossCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "items": 6.1,
+    "opponentItems": 4.14,
+    "maxMoveMs": 8.59,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 38,
+    "losses": 56,
+    "draws": 6,
+    "bothDead": 6,
+    "win": 0.38,
+    "loss": 0.56,
+    "draw": 0.06,
+    "winCi": [
+     0.2909744920013438,
+     0.47790426179289663
+    ],
+    "lossCi": [
+     0.4622792771125631,
+     0.6532813459903167
+    ],
+    "items": 5.97,
+    "opponentItems": 3.04,
+    "maxMoveMs": 10.49,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 35,
+    "losses": 61,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.35,
+    "loss": 0.61,
+    "draw": 0.04,
+    "winCi": [
+     0.2636410465347802,
+     0.4474573957080203
+    ],
+    "lossCi": [
+     0.5120283616749817,
+     0.699832780680298
+    ],
+    "items": 7.48,
+    "opponentItems": 0.0,
+    "maxMoveMs": 7.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 95,
+    "draws": 5,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.95,
+    "draw": 0.05,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "items": 4.97,
+    "opponentItems": 8.76,
+    "maxMoveMs": 8.46,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.63,
+    "opponentItems": 7.86,
+    "maxMoveMs": 17.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.4,
+    "opponentItems": 6.73,
+    "maxMoveMs": 16.21,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.43,
+    "opponentItems": 6.81,
+    "maxMoveMs": 23.17,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.42,
+    "opponentItems": 6.74,
+    "maxMoveMs": 7.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.45,
+    "opponentItems": 7.21,
+    "maxMoveMs": 10.32,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 53,
+    "losses": 40,
+    "draws": 7,
+    "bothDead": 5,
+    "win": 0.53,
+    "loss": 0.4,
+    "draw": 0.07,
+    "winCi": [
+     0.4328868313724773,
+     0.6248934801789626
+    ],
+    "lossCi": [
+     0.3093997461136028,
+     0.4979992153815976
+    ],
+    "items": 9.03,
+    "opponentItems": 0.0,
+    "maxMoveMs": 18.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 98,
+    "losses": 2,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.98,
+    "loss": 0.02,
+    "draw": 0.0,
+    "winCi": [
+     0.9299868370580063,
+     0.9944981477650318
+    ],
+    "lossCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "items": 0.61,
+    "opponentItems": 0.03,
+    "maxMoveMs": 9.79,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 63,
+    "losses": 34,
+    "draws": 3,
+    "bothDead": 2,
+    "win": 0.63,
+    "loss": 0.34,
+    "draw": 0.03,
+    "winCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "lossCi": [
+     0.25461379497543,
+     0.43722454341689065
+    ],
+    "items": 4.14,
+    "opponentItems": 6.1,
+    "maxMoveMs": 3.06,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 100,
+    "wins": 33,
+    "losses": 63,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.33,
+    "loss": 0.63,
+    "draw": 0.04,
+    "winCi": [
+     0.24562983793895452,
+     0.4269483966028862
+    ],
+    "lossCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "items": 5.27,
+    "opponentItems": 4.42,
+    "maxMoveMs": 6.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 56,
+    "losses": 39,
+    "draws": 5,
+    "bothDead": 3,
+    "win": 0.56,
+    "loss": 0.39,
+    "draw": 0.05,
+    "winCi": [
+     0.4622792771125631,
+     0.6532813459903167
+    ],
+    "lossCi": [
+     0.300167219319702,
+     0.48797163832501844
+    ],
+    "items": 8.64,
+    "opponentItems": 0.0,
+    "maxMoveMs": 6.14,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 61,
+    "draws": 39,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.61,
+    "draw": 0.39,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.5120283616749817,
+     0.699832780680298
+    ],
+    "items": 3.84,
+    "opponentItems": 11.55,
+    "maxMoveMs": 12.74,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 97,
+    "draws": 3,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.97,
+    "draw": 0.03,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.915479219195973,
+     0.9897456617765851
+    ],
+    "items": 3.75,
+    "opponentItems": 10.61,
+    "maxMoveMs": 12.24,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 3.68,
+    "opponentItems": 7.8,
+    "maxMoveMs": 22.69,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 3.78,
+    "opponentItems": 7.83,
+    "maxMoveMs": 10.74,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 3.8,
+    "opponentItems": 7.86,
+    "maxMoveMs": 10.43,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 3.83,
+    "opponentItems": 8.45,
+    "maxMoveMs": 12.66,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 63,
+    "losses": 18,
+    "draws": 19,
+    "bothDead": 3,
+    "win": 0.63,
+    "loss": 0.18,
+    "draw": 0.19,
+    "winCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "lossCi": [
+     0.11700131654251038,
+     0.26667536024213084
+    ],
+    "items": 7.16,
+    "opponentItems": 0.0,
+    "maxMoveMs": 182.81,
+    "overruns": 1856,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.33,
+    "opponentItems": 0.11,
+    "maxMoveMs": 182.69,
+    "overruns": 136,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 56,
+    "losses": 38,
+    "draws": 6,
+    "bothDead": 6,
+    "win": 0.56,
+    "loss": 0.38,
+    "draw": 0.06,
+    "winCi": [
+     0.4622792771125631,
+     0.6532813459903167
+    ],
+    "lossCi": [
+     0.2909744920013438,
+     0.47790426179289663
+    ],
+    "items": 3.04,
+    "opponentItems": 5.97,
+    "maxMoveMs": 165.55,
+    "overruns": 115,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 63,
+    "losses": 33,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.63,
+    "loss": 0.33,
+    "draw": 0.04,
+    "winCi": [
+     0.5322034757513312,
+     0.7181778743049083
+    ],
+    "lossCi": [
+     0.24562983793895452,
+     0.4269483966028862
+    ],
+    "items": 4.42,
+    "opponentItems": 5.27,
+    "maxMoveMs": 160.46,
+    "overruns": 145,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 100,
+    "wins": 51,
+    "losses": 23,
+    "draws": 26,
+    "bothDead": 3,
+    "win": 0.51,
+    "loss": 0.23,
+    "draw": 0.26,
+    "winCi": [
+     0.4134784047743415,
+     0.6057816990761385
+    ],
+    "lossCi": [
+     0.15843154746876406,
+     0.32154564856827694
+    ],
+    "items": 6.42,
+    "opponentItems": 0.0,
+    "maxMoveMs": 182.24,
+    "overruns": 2839,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 84,
+    "draws": 16,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.84,
+    "draw": 0.16,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "items": 2.8,
+    "opponentItems": 11.17,
+    "maxMoveMs": 200.84,
+    "overruns": 887,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 99,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.99,
+    "draw": 0.01,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "items": 2.71,
+    "opponentItems": 9.65,
+    "maxMoveMs": 189.98,
+    "overruns": 306,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 99,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.99,
+    "draw": 0.01,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "items": 3.06,
+    "opponentItems": 7.44,
+    "maxMoveMs": 182.55,
+    "overruns": 206,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 2.87,
+    "opponentItems": 7.9,
+    "maxMoveMs": 173.21,
+    "overruns": 169,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 99,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.99,
+    "draw": 0.01,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "items": 2.78,
+    "opponentItems": 7.79,
+    "maxMoveMs": 172.9,
+    "overruns": 127,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 99,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.99,
+    "draw": 0.01,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "items": 2.44,
+    "opponentItems": 8.39,
+    "maxMoveMs": 171.81,
+    "overruns": 92,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 0,
+    "draws": 100,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 1.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 4.06,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.0,
+    "opponentItems": 0.05,
+    "maxMoveMs": 3.43,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 61,
+    "losses": 35,
+    "draws": 4,
+    "bothDead": 4,
+    "win": 0.61,
+    "loss": 0.35,
+    "draw": 0.04,
+    "winCi": [
+     0.5120283616749817,
+     0.699832780680298
+    ],
+    "lossCi": [
+     0.2636410465347802,
+     0.4474573957080203
+    ],
+    "items": 0.0,
+    "opponentItems": 7.48,
+    "maxMoveMs": 18.47,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 39,
+    "losses": 56,
+    "draws": 5,
+    "bothDead": 3,
+    "win": 0.39,
+    "loss": 0.56,
+    "draw": 0.05,
+    "winCi": [
+     0.300167219319702,
+     0.48797163832501844
+    ],
+    "lossCi": [
+     0.4622792771125631,
+     0.6532813459903167
+    ],
+    "items": 0.0,
+    "opponentItems": 8.64,
+    "maxMoveMs": 18.55,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 23,
+    "losses": 51,
+    "draws": 26,
+    "bothDead": 3,
+    "win": 0.23,
+    "loss": 0.51,
+    "draw": 0.26,
+    "winCi": [
+     0.15843154746876406,
+     0.32154564856827694
+    ],
+    "lossCi": [
+     0.4134784047743415,
+     0.6057816990761385
+    ],
+    "items": 0.0,
+    "opponentItems": 6.42,
+    "maxMoveMs": 5.23,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 77,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.77,
+    "draw": 0.23,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "items": 0.01,
+    "opponentItems": 11.89,
+    "maxMoveMs": 27.35,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 78,
+    "draws": 22,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.78,
+    "draw": 0.22,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6892946528499969,
+     0.849988254963442
+    ],
+    "items": 0.01,
+    "opponentItems": 11.36,
+    "maxMoveMs": 5.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 77,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.77,
+    "draw": 0.23,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "items": 0.0,
+    "opponentItems": 10.08,
+    "maxMoveMs": 2.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 76,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.76,
+    "draw": 0.24,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "items": 0.0,
+    "opponentItems": 10.12,
+    "maxMoveMs": 4.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 76,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.76,
+    "draw": 0.24,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "items": 0.0,
+    "opponentItems": 10.12,
+    "maxMoveMs": 10.86,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 0,
+    "losses": 85,
+    "draws": 15,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.85,
+    "draw": 0.15,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7671626666784216,
+     0.906940968088377
+    ],
+    "items": 0.0,
+    "opponentItems": 10.72,
+    "maxMoveMs": 7.84,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 76,
+    "losses": 0,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.76,
+    "loss": 0.0,
+    "draw": 0.24,
+    "winCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 12.71,
+    "opponentItems": 0.0,
+    "maxMoveMs": 19.94,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.81,
+    "opponentItems": 0.06,
+    "maxMoveMs": 7.37,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 95,
+    "losses": 0,
+    "draws": 5,
+    "bothDead": 0,
+    "win": 0.95,
+    "loss": 0.0,
+    "draw": 0.05,
+    "winCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 8.76,
+    "opponentItems": 4.97,
+    "maxMoveMs": 10.6,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 61,
+    "losses": 0,
+    "draws": 39,
+    "bothDead": 0,
+    "win": 0.61,
+    "loss": 0.0,
+    "draw": 0.39,
+    "winCi": [
+     0.5120283616749817,
+     0.699832780680298
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.55,
+    "opponentItems": 3.84,
+    "maxMoveMs": 14.89,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 84,
+    "losses": 0,
+    "draws": 16,
+    "bothDead": 1,
+    "win": 0.84,
+    "loss": 0.0,
+    "draw": 0.16,
+    "winCi": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.17,
+    "opponentItems": 2.8,
+    "maxMoveMs": 21.93,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 77,
+    "losses": 0,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.77,
+    "loss": 0.0,
+    "draw": 0.23,
+    "winCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.89,
+    "opponentItems": 0.01,
+    "maxMoveMs": 11.62,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 200,
+    "wins": 0,
+    "losses": 14,
+    "draws": 186,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.07,
+    "draw": 0.93,
+    "winCi": [
+     0.0,
+     0.018846005918320894
+    ],
+    "lossCi": [
+     0.04215178292291873,
+     0.11405578216683726
+    ],
+    "items": 7.845,
+    "opponentItems": 7.64,
+    "maxMoveMs": 28.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 200,
+    "wins": 1,
+    "losses": 40,
+    "draws": 159,
+    "bothDead": 4,
+    "win": 0.005,
+    "loss": 0.2,
+    "draw": 0.795,
+    "winCi": [
+     0.0008831459893662054,
+     0.02777439986977148
+    ],
+    "lossCi": [
+     0.15045120743928825,
+     0.26085639611170436
+    ],
+    "items": 9.23,
+    "opponentItems": 6.63,
+    "maxMoveMs": 31.72,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 25,
+    "wins": 0,
+    "losses": 9,
+    "draws": 16,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.36,
+    "draw": 0.64,
+    "winCi": [
+     0.0,
+     0.13319649395317873
+    ],
+    "lossCi": [
+     0.20247656431735636,
+     0.5548184539895337
+    ],
+    "items": 8.28,
+    "opponentItems": 7.52,
+    "maxMoveMs": 11.41,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 79,
+    "losses": 0,
+    "draws": 21,
+    "bothDead": 0,
+    "win": 0.79,
+    "loss": 0.0,
+    "draw": 0.21,
+    "winCi": [
+     0.7001985069803768,
+     0.8583445046835422
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.96,
+    "opponentItems": 0.0,
+    "maxMoveMs": 61.5,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.98,
+    "opponentItems": 0.03,
+    "maxMoveMs": 32.4,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.86,
+    "opponentItems": 4.63,
+    "maxMoveMs": 62.83,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 97,
+    "losses": 0,
+    "draws": 3,
+    "bothDead": 1,
+    "win": 0.97,
+    "loss": 0.0,
+    "draw": 0.03,
+    "winCi": [
+     0.915479219195973,
+     0.9897456617765851
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.61,
+    "opponentItems": 3.75,
+    "maxMoveMs": 47.96,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 99,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.99,
+    "loss": 0.0,
+    "draw": 0.01,
+    "winCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 9.65,
+    "opponentItems": 2.71,
+    "maxMoveMs": 51.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 78,
+    "losses": 0,
+    "draws": 22,
+    "bothDead": 0,
+    "win": 0.78,
+    "loss": 0.0,
+    "draw": 0.22,
+    "winCi": [
+     0.6892946528499969,
+     0.849988254963442
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.36,
+    "opponentItems": 0.01,
+    "maxMoveMs": 41.07,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 200,
+    "wins": 14,
+    "losses": 0,
+    "draws": 186,
+    "bothDead": 0,
+    "win": 0.07,
+    "loss": 0.0,
+    "draw": 0.93,
+    "winCi": [
+     0.04215178292291873,
+     0.11405578216683726
+    ],
+    "lossCi": [
+     0.0,
+     0.018846005918320894
+    ],
+    "items": 7.64,
+    "opponentItems": 7.845,
+    "maxMoveMs": 73.77,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 78,
+    "losses": 0,
+    "draws": 22,
+    "bothDead": 0,
+    "win": 0.78,
+    "loss": 0.0,
+    "draw": 0.22,
+    "winCi": [
+     0.6892946528499969,
+     0.849988254963442
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.25,
+    "opponentItems": 0.0,
+    "maxMoveMs": 59.61,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.83,
+    "opponentItems": 0.12,
+    "maxMoveMs": 29.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 6.73,
+    "opponentItems": 4.4,
+    "maxMoveMs": 57.62,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.8,
+    "opponentItems": 3.68,
+    "maxMoveMs": 62.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 99,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.99,
+    "loss": 0.0,
+    "draw": 0.01,
+    "winCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.44,
+    "opponentItems": 3.06,
+    "maxMoveMs": 67.64,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 77,
+    "losses": 0,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.77,
+    "loss": 0.0,
+    "draw": 0.23,
+    "winCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.08,
+    "opponentItems": 0.0,
+    "maxMoveMs": 48.03,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 200,
+    "wins": 40,
+    "losses": 1,
+    "draws": 159,
+    "bothDead": 4,
+    "win": 0.2,
+    "loss": 0.005,
+    "draw": 0.795,
+    "winCi": [
+     0.15045120743928825,
+     0.26085639611170436
+    ],
+    "lossCi": [
+     0.0008831459893662054,
+     0.02777439986977148
+    ],
+    "items": 6.63,
+    "opponentItems": 9.23,
+    "maxMoveMs": 73.95,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 77,
+    "losses": 0,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.77,
+    "loss": 0.0,
+    "draw": 0.23,
+    "winCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.28,
+    "opponentItems": 0.0,
+    "maxMoveMs": 89.54,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 1.04,
+    "opponentItems": 0.05,
+    "maxMoveMs": 73.55,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 6.81,
+    "opponentItems": 4.43,
+    "maxMoveMs": 74.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.83,
+    "opponentItems": 3.78,
+    "maxMoveMs": 80.44,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.9,
+    "opponentItems": 2.87,
+    "maxMoveMs": 81.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 76,
+    "losses": 0,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.76,
+    "loss": 0.0,
+    "draw": 0.24,
+    "winCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.12,
+    "opponentItems": 0.0,
+    "maxMoveMs": 80.4,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 25,
+    "wins": 9,
+    "losses": 0,
+    "draws": 16,
+    "bothDead": 0,
+    "win": 0.36,
+    "loss": 0.0,
+    "draw": 0.64,
+    "winCi": [
+     0.20247656431735636,
+     0.5548184539895337
+    ],
+    "lossCi": [
+     0.0,
+     0.13319649395317873
+    ],
+    "items": 7.52,
+    "opponentItems": 8.28,
+    "maxMoveMs": 76.57,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 77,
+    "losses": 0,
+    "draws": 23,
+    "bothDead": 0,
+    "win": 0.77,
+    "loss": 0.0,
+    "draw": 0.23,
+    "winCi": [
+     0.6784543514317231,
+     0.841568452531236
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.28,
+    "opponentItems": 0.0,
+    "maxMoveMs": 74.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 1.17,
+    "opponentItems": 0.06,
+    "maxMoveMs": 70.38,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 6.74,
+    "opponentItems": 4.42,
+    "maxMoveMs": 74.14,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.86,
+    "opponentItems": 3.8,
+    "maxMoveMs": 73.82,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 99,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.99,
+    "loss": 0.0,
+    "draw": 0.01,
+    "winCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.79,
+    "opponentItems": 2.78,
+    "maxMoveMs": 74.29,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 76,
+    "losses": 0,
+    "draws": 24,
+    "bothDead": 0,
+    "win": 0.76,
+    "loss": 0.0,
+    "draw": 0.24,
+    "winCi": [
+     0.6676748127670786,
+     0.8330878873454004
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.12,
+    "opponentItems": 0.0,
+    "maxMoveMs": 74.53,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null,
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   }
+  ],
+  [
+   {
+    "games": 100,
+    "wins": 88,
+    "losses": 0,
+    "draws": 12,
+    "bothDead": 0,
+    "win": 0.88,
+    "loss": 0.0,
+    "draw": 0.12,
+    "winCi": [
+     0.8018773199709163,
+     0.9300066263473222
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.24,
+    "opponentItems": 0.0,
+    "maxMoveMs": 74.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 1.11,
+    "opponentItems": 0.05,
+    "maxMoveMs": 52.02,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.21,
+    "opponentItems": 4.45,
+    "maxMoveMs": 74.06,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 8.45,
+    "opponentItems": 3.83,
+    "maxMoveMs": 84.36,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 99,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.99,
+    "loss": 0.0,
+    "draw": 0.01,
+    "winCi": [
+     0.9455124752390653,
+     0.9982326134344526
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 8.39,
+    "opponentItems": 2.44,
+    "maxMoveMs": 74.06,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 100,
+    "wins": 85,
+    "losses": 0,
+    "draws": 15,
+    "bothDead": 0,
+    "win": 0.85,
+    "loss": 0.0,
+    "draw": 0.15,
+    "winCi": [
+     0.7671626666784216,
+     0.906940968088377
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 10.72,
+    "opponentItems": 0.0,
+    "maxMoveMs": 77.8,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.0,
+    "maxMoveMs": 0.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   null
+  ]
+ ]
+}

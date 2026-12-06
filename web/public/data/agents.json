@@ -1,0 +1,249 @@
+[
+ {
+  "spec": "statue",
+  "name": "Statue",
+  "kind": "baseline",
+  "summary": "Never moves. Wins only when the opponent kills itself.",
+  "rating": 1011.9643680750305,
+  "ratingCi": [
+   984.5591667234492,
+   1039.5613578861328
+  ],
+  "games": 1100,
+  "win": 0.19727272727272727,
+  "loss": 0.5709090909090909,
+  "draw": 0.2318181818181818,
+  "items": 0.0,
+  "maxMoveMs": 1.11,
+  "medianP99MoveMs": 0.01,
+  "overruns": 0
+ },
+ {
+  "spec": "random",
+  "name": "Random",
+  "kind": "baseline",
+  "summary": "Uniformly random actions.",
+  "rating": 281.28610865630264,
+  "ratingCi": [
+   203.7205450810461,
+   362.18527060699654
+  ],
+  "games": 1100,
+  "win": 0.0027272727272727275,
+  "loss": 0.9963636363636363,
+  "draw": 0.0009090909090909091,
+  "items": 0.05818181818181818,
+  "maxMoveMs": 1.33,
+  "medianP99MoveMs": 0.03,
+  "overruns": 0
+ },
+ {
+  "spec": "vsa",
+  "name": "Very simple agent",
+  "kind": "course",
+  "summary": "Course example: a few hand-written rules around bombs and items.",
+  "rating": 907.3347174991873,
+  "ratingCi": [
+   873.9841769313138,
+   943.4544023199198
+  ],
+  "games": 1100,
+  "win": 0.22,
+  "loss": 0.759090909090909,
+  "draw": 0.02090909090909091,
+  "items": 5.034545454545454,
+  "maxMoveMs": 23.17,
+  "medianP99MoveMs": 1.03,
+  "overruns": 0
+ },
+ {
+  "spec": "simple",
+  "name": "SimpleAgent",
+  "kind": "course",
+  "summary": "The framework's rule agent: Dijkstra to items and enemies, bomb-danger avoidance.",
+  "rating": 1000.0,
+  "ratingCi": [
+   1000.0,
+   1000.0
+  ],
+  "games": 1100,
+  "win": 0.27545454545454545,
+  "loss": 0.6690909090909091,
+  "draw": 0.05545454545454546,
+  "items": 4.579090909090909,
+  "maxMoveMs": 22.69,
+  "medianP99MoveMs": 1.88,
+  "overruns": 0
+ },
+ {
+  "spec": "mcts",
+  "name": "Course MCTS",
+  "kind": "course",
+  "summary": "Course heuristic agent: Monte Carlo tree search on the framework's forward model, with the move budget scaled to the tournament CPU.",
+  "rating": 1039.778719773073,
+  "ratingCi": [
+   1012.2720683660971,
+   1066.6355056547295
+  ],
+  "games": 1100,
+  "win": 0.30272727272727273,
+  "loss": 0.6290909090909091,
+  "draw": 0.06818181818181818,
+  "items": 3.457272727272727,
+  "maxMoveMs": 200.84,
+  "medianP99MoveMs": 147.36,
+  "overruns": 6878
+ },
+ {
+  "spec": "dqn",
+  "name": "Course DQN",
+  "kind": "course",
+  "summary": "Course learning agent: a small convolutional Q-network. The shipped weights barely move, so most of its games end in draws.",
+  "rating": 1024.3403980591995,
+  "ratingCi": [
+   994.5199499481454,
+   1058.4193707056172
+  ],
+  "games": 1100,
+  "win": 0.20272727272727273,
+  "loss": 0.5554545454545454,
+  "draw": 0.24181818181818182,
+  "items": 0.0018181818181818182,
+  "maxMoveMs": 27.35,
+  "medianP99MoveMs": 0.53,
+  "overruns": 0
+ },
+ {
+  "spec": "frankfurt",
+  "name": "Frankfurt (G\u00f6r\u00f6g)",
+  "kind": "external",
+  "summary": "Winner of the NeurIPS 2019 Pommerman competition (C++, depth-limited joint search). Runs single-threaded here and is adapted from team play, so it is weaker than in the competition.",
+  "rating": null,
+  "ratingCi": [
+   null,
+   null
+  ],
+  "games": 0,
+  "win": 0.0,
+  "loss": 0.0,
+  "draw": 0.0,
+  "items": 0.0,
+  "maxMoveMs": 0.0,
+  "medianP99MoveMs": 0.0,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s1",
+  "name": "G187 S1",
+  "kind": "ours",
+  "summary": "Safe item farmer: survivability tiers, no attack.",
+  "rating": 1403.6201092307651,
+  "ratingCi": [
+   1376.1836753735347,
+   1433.9936614776552
+  ],
+  "games": 1025,
+  "win": 0.4819512195121951,
+  "loss": 0.06146341463414634,
+  "draw": 0.45658536585365855,
+  "items": 9.08390243902439,
+  "maxMoveMs": 31.72,
+  "medianP99MoveMs": 5.74,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s3",
+  "name": "G187 S3",
+  "kind": "ours",
+  "summary": "Adds the joint 6x6 matrix and the depth-2 search.",
+  "rating": 1455.9867975139402,
+  "ratingCi": [
+   1429.0016659561081,
+   1488.9166301596433
+  ],
+  "games": 800,
+  "win": 0.70875,
+  "loss": 0.0,
+  "draw": 0.29125,
+  "items": 8.4625,
+  "maxMoveMs": 73.77,
+  "medianP99MoveMs": 25.24,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s4",
+  "name": "G187 S4",
+  "kind": "ours",
+  "summary": "Adds the hunt schedule and deadlock breaking.",
+  "rating": 1484.8306844647939,
+  "ratingCi": [
+   1455.18465296838,
+   1517.026469046951
+  ],
+  "games": 800,
+  "win": 0.7425,
+  "loss": 0.00125,
+  "draw": 0.25625,
+  "items": 7.04875,
+  "maxMoveMs": 73.95,
+  "medianP99MoveMs": 26.49,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s5",
+  "name": "G187 S5",
+  "kind": "ours",
+  "summary": "Exact lean simulator, paranoid search to depth 4.",
+  "rating": 1509.6296412453473,
+  "ratingCi": [
+   1469.1724459999089,
+   1551.2252663837696
+  ],
+  "games": 625,
+  "win": 0.8992,
+  "loss": 0.0,
+  "draw": 0.1008,
+  "items": 7.3376,
+  "maxMoveMs": 89.54,
+  "medianP99MoveMs": 73.68,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s6",
+  "name": "G187 S6",
+  "kind": "ours",
+  "summary": "Time guard for deeper iterations; tuned items weight.",
+  "rating": 1501.6179318562615,
+  "ratingCi": [
+   1463.6754588080978,
+   1549.2280822211912
+  ],
+  "games": 600,
+  "win": 0.92,
+  "loss": 0.0,
+  "draw": 0.08,
+  "items": 7.326666666666667,
+  "maxMoveMs": 74.98,
+  "medianP99MoveMs": 45.51,
+  "overruns": 0
+ },
+ {
+  "spec": "snap:s7",
+  "name": "G187 S7",
+  "kind": "ours",
+  "summary": "S6 with the CMA-ES weights. Round 1 submission.",
+  "rating": 1585.7365679683421,
+  "ratingCi": [
+   1531.9036552211103,
+   1649.6120608556907
+  ],
+  "games": 600,
+  "win": 0.9533333333333334,
+  "loss": 0.0,
+  "draw": 0.04666666666666667,
+  "items": 7.8533333333333335,
+  "maxMoveMs": 84.36,
+  "medianP99MoveMs": 45.63,
+  "overruns": 0
+ }
+]
