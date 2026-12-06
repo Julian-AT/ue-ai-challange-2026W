@@ -302,4 +302,20 @@ EXPERIMENTS = (
         pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_300_000,
     ),
+    Experiment(
+        id="b6-depth5",
+        title="Search depth 5",
+        question="The time guard already stops deepening when the next ply would not fit. "
+        "Does allowing a fifth ply win more, and does it stay within the move limit?",
+        variants=(
+            Variant("Depth up to 4 (S7)", "snap:x7"),
+            Variant("Depth up to 5", _x7(max_depth=5)),
+        ),
+        opponents=("snap:s7", "simple", "frankfurt"),
+        files=("b6_depth5.jsonl",),
+        decision="running",
+        finding="",
+        pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
+        seed_base=3_400_000,
+    ),
 )
