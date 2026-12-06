@@ -22,6 +22,7 @@ from arena.stats import Summary, summarize, wilson
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DATA = ROOT / "web" / "public" / "data"
 MATRIX_FILE = "b1_matrix.jsonl"
+RESOURCES_FILE = "b9_resources.jsonl"
 ANCHOR = "simple"
 
 
@@ -62,8 +63,18 @@ def p99_of(results: list[GameResult], spec: str) -> float:
     return round(sorted(values)[len(values) // 2], 2) if values else 0.0
 
 
+def resource_usage() -> dict[str, dict[str, Any]]:
+    """B9 rows by spec; empty until `python -m arena.resources` has run."""
+    path = RESULTS_DIR / RESOURCES_FILE
+    if not path.exists():
+        return {}
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return {row["spec"]: row for row in rows}
+
+
 def agents_json(matrix: list[GameResult]) -> list[dict[str, Any]]:
     specs = [a.spec for a in AGENTS]
+    usage = resource_usage()
     played = [s for s in specs if any(s in r.specs for r in matrix)]
     rated = ratings(matrix, played, ANCHOR) if ANCHOR in played else {}
     out = []
@@ -89,6 +100,8 @@ def agents_json(matrix: list[GameResult]) -> list[dict[str, Any]]:
                 "maxMoveMs": max((s.max_move_ms for s in total), default=0.0),
                 "medianP99MoveMs": p99_of(mine, a.spec),
                 "overruns": sum(s.overruns for s in total),
+                "peakRssMb": usage.get(a.spec, {}).get("peak_rss_mb"),
+                "medianMoveMs": usage.get(a.spec, {}).get("p50_ms"),
             }
         )
     return out

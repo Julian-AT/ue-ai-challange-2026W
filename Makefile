@@ -2,7 +2,7 @@ RUN := conda run --no-capture-output -n pommerman_student
 AGENT_DIR := pommerman_students/student_agents/group187
 SRC := $(AGENT_DIR)/group187 arena tests
 
-.PHONY: fmt lint typecheck test test-slow check stress submission export web-bundle paper
+.PHONY: fmt lint typecheck test test-slow check stress resources submission export web-bundle paper
 
 fmt:
 	$(RUN) ruff format $(SRC)
@@ -25,6 +25,9 @@ check: lint typecheck test
 
 stress:
 	$(RUN) python -m arena.stress
+
+resources:
+	$(RUN) python -W ignore -m arena.resources
 
 submission:
 	cd pommerman_students/student_agents && $(RUN) python check_submission.py --gn 187
