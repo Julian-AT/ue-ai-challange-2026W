@@ -217,25 +217,37 @@ More opponents (user request, 2026-12-06), past competition winners:
   errors, `docker stats` memory, and S7's overruns in games against Docker
   agents vs native games (VM load could cost S7 moves).
 
-Running (results in `arena/results/`, not in git), one after another:
-B1 round robin (done) -> B2 ablations -> B4 far farming -> B3 CPU speed ->
-round robin with frankfurt -> B5 kill depth -> B9 resources -> B6 depth 5
--> round robin with eisenach -> round robin with hakozaki and jasek (25
-pairs, 50 among hakozaki, jasek and S7; 4 workers). Background shells:
-bk2qdvik7, b587s2phh, b599lt7rm, bm1nxmrtl, b5u0ukiby, bgnax701x,
-bwd1c0qsq. Do not run other heavy jobs meanwhile (emulated time limit).
-The web build (17 s, niced) overlapped B1 once.
+Done on 2026-12-06 (results in `arena/results/`, not in git; findings in
+`arena/experiments.py`): B2 ablations (reference: only the joint search
+pays), B4 far farming (adopted into the S8 candidate: bomb spots 0.8, more
+items, net unchanged; commit 5e6ef33), B3 CPU speed (reference: no overruns
+even 8x slower), round robin with frankfurt and eisenach (S7 52/4 and 58/0
+W/L), B5 kill depth (rejected), B9 resources, B6 depth 5 (rejected).
+
+Running, detached `screen` sessions outside the repo (scripts in
+`~/.local/share/g187/`, log `arena/results/queue.log`):
+- `g187b`: B8 tuning `t3` from `snap:x8` (S7 + bomb spots 0.8), 8
+  generations, field `simple=3,frankfurt=2,snap:s7=2,vsa=1`, popsize 10,
+  12 pairs per unit (1,920 games per generation). Checkpoints in
+  `arena/results/tune/t3/`; rerunning resumes.
+- `g187c`: waits for `g187b`, then resumes the Docker round robin
+  (hakozaki, jasek; 25 pairs, 50 among hakozaki, jasek and S7). It was
+  stopped at 249 of 1,600 games because hakozaki games ran at about 220
+  per hour and would have pushed S8 past the Round 1 deadline. It resumes
+  from `b1_matrix.jsonl`.
+Never run two of these at once (emulated time limit). `screen -X quit` on
+a session does not stop its `conda run` children: kill the process tree.
 
 Next:
-- B8 tuning `t3` after B6: CMA-ES from x7 with adopted B4/B5/B6 values,
-  field with frankfurt; budget: about 1,400 games per generation at
-  popsize 10 and 72 pairs per candidate, so about 1 h per generation.
-  Then confirmation on held-out seeds; S8 only if it passes the gate.
-- After each result: finding and decision in `arena/experiments.py`; when
-  none is running, drop `running`/`planned` from `DECISIONS` (and the web
-  type) and add a test that none is left.
-- `make export`, `make web-bundle` (x7 changed), `make paper`; write the
-  results paragraphs and abstract in `paper/` from the final data.
+- After `t3`: candidate = CMA-ES mean of the last generation. Gate on
+  held-out seeds against S7, frankfurt and SimpleAgent with items tracked;
+  S8 only if net >= S7 and no loss of safety. Pass: snapshot S8, `make
+  submission`, `check_submission`, rebuild `dist/`, add S8 to the round
+  robin, B4 stays adopted. Fail: revert 5e6ef33, B4 becomes rejected.
+- Add a `b8-tuning` entry to the registry; then drop `running`/`planned`
+  from `DECISIONS` (and the web type) and add a test that none is left.
+- `make export`, `make web-bundle`, `make paper`; write the results
+  paragraphs and abstract in `paper/` from the final data.
 
 ### Reference recipes (scratchpad copies are volatile)
 
