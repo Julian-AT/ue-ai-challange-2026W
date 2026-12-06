@@ -291,8 +291,13 @@ EXPERIMENTS = (
         ),
         opponents=("snap:s7", "simple", "frankfurt"),
         files=("b4_far_farming.jsonl",),
-        decision="running",
-        finding="",
+        decision="adopted",
+        finding="Every bomb-spot variant collects more items, and none changes the pooled net "
+        "result. Bomb spots 0.8 adds about 0.9 items per game against S7 and 2 against "
+        "SimpleAgent (10.8 per game), with one parameter. The variants seem to lose ground "
+        "against frankfurt only because the shared baseline had a lucky run there (+0.60 net, "
+        "+0.30 in B2); judged alone, they score as well as S7 does. It goes into the S8 "
+        "candidate, whose gate rechecks frankfurt on fresh seeds. Gamma 0.9 lowers items.",
         pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_200_000,
     ),
