@@ -163,16 +163,29 @@ Done:
   32-bit hashes); replays carry CPython's start board and items
   (`live.set_start`).
 
+- Paper `paper/` (Tectonic, `make paper`): 7 pages, disclosure box on
+  page 1, numbers and tables from `arena/paper_tex.py` (n/a where no data).
+  References checked against arXiv and Crossref.
+
 Running (results in `arena/results/`, not in git):
 - B1 round robin `b1_matrix.jsonl` (8100 games planned).
 - Queue after B1: `b2-ablations`, `b4-far-farming`, `b3-cpu-speed`.
+- Then the round robin again with frankfurt added (queued, resumable).
+- Do not run other heavy jobs meanwhile: the experiments measure moves
+  against an emulated time limit, so extra load distorts them.
 
 Next:
-- After the queue: round robin again with frankfurt added (resumable),
-  `python -m arena.export`, write findings and decisions into the registry.
-- B5 kick attacks and deeper kill certificate; B6 depth 5 speed; B8
-  tuning `t3` (pairs 24, far params, field with frankfurt).
-- Paper (`paper/`, Tectonic), numbers from the exporter.
+- When the queue ends: `make paper` (exports web data too), read B2/B3/B4
+  and frankfurt results, write findings and decisions into the registry,
+  then the matching paragraphs in `paper/results.tex` (currently setup
+  only, no interpretation) and the abstract. Check the sentence "the only
+  opponent that beats S7 regularly" against the frankfurt data.
+- B5: kicks are already candidate moves (moving into a bomb kicks it).
+  The forced-kill proof exists only at depth 2 (`Searcher._reply`); extend
+  it to depth 3 to 4 inside `deepen_to`, test against brute-force
+  AND-OR search on constructed positions, then A/B against S7.
+- B6 depth 5 speed; B8 tuning `t3` (pairs 24, far params, field with
+  frankfurt). Rebuild `dist/` only if a version passes the adoption gate.
 
 ### Reference recipes (scratchpad copies are volatile)
 
