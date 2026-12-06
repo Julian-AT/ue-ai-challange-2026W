@@ -1,0 +1,61 @@
+\section{Results}
+\label{sec:results}
+
+\paragraph{Round robin.} Table~\ref{tab:leaderboard} ranks all agents by their rating in a round robin
+of \MatrixGames{} games: every pairing of course agents and our versions, with 200 games between
+two of our search agents and 100 for every other pairing. The submitted version S7 wins
+\WinSnapSSeven{} of its games and loses \LossSnapSSeven{}. Against SimpleAgent it wins
+\SnapSSevenVsSimpleWin{} of \SnapSSevenVsSimpleGames{} games.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/leaderboard.tex}
+\caption{Round-robin ratings on an Elo scale (SimpleAgent = 1000), share of games won and lost,
+power-ups collected per game, and the median over games of the 99th percentile move time in
+milliseconds on the development machine at the emulated limit of 147\,ms.}
+\label{tab:leaderboard}
+\end{table}
+
+\paragraph{A stronger opponent.} The course agents lose many games to their own bombs. To see
+how the agent fares against a careful attacker we built frankfurt, the agent with which
+\citet{gorog2020frankfurt} won the NeurIPS 2019 team competition, from its C++ source. It
+supports only team games, so it plays our games as a team game in which both teammates are dead,
+on one thread. Against it, S7 wins \SnapSSevenVsFrankfurtWin{} and loses
+\SnapSSevenVsFrankfurtLoss{} of \SnapSSevenVsFrankfurtGames{} games. It is the only opponent that
+beats S7 regularly.
+
+\paragraph{What each component buys (B2).} Table~\ref{tab:ablations} switches off one component at a
+time against S7 and two fixed opponents.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/exp-b2-ablations.tex}
+\caption{Ablations of S7 (experiment B2): each variant against S7, SimpleAgent and frankfurt.}
+\label{tab:ablations}
+\end{table}
+
+\paragraph{Items without risk (B4).} The tiebreak counts power-ups, and an earlier tuning candidate
+that collected far more of them lost head to head (Appendix~\ref{app:development}). Experiment B4
+gives the agent separate, greedier weights only while the opponent is out of reach
+(Table~\ref{tab:far}).
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/exp-b4-far-farming.tex}
+\caption{Separate farming weights while the opponent is out of reach (experiment B4).}
+\label{tab:far}
+\end{table}
+
+\paragraph{The tournament CPU (B3).} Table~\ref{tab:cpu} plays S7 with the time limit and budgets
+scaled for machines 2 to 8 times slower than the development machine.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/exp-b3-cpu-speed.tex}
+\caption{S7 at different emulated CPU speeds (experiment B3).}
+\label{tab:cpu}
+\end{table}

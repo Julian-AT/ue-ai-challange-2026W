@@ -1,0 +1,17 @@
+\section{The web arena}
+\label{sec:arena}
+
+All results are published in a static website whose layout follows the benchmark site
+artificialanalysis.ai: a leaderboard, a head-to-head matrix, one page per agent and one card per
+experiment with its question, its result per opponent with intervals and its decision. The data
+comes from the same exporter as this paper.
+
+The arena page plays any two agents against each other in the browser. Our agent is a search
+without weights, so there is no network to export; instead the browser runs the same Python code
+as the arena with Pyodide \citep{pyodide}, in a web worker, at a speed the viewer chooses. The
+course's DQN agent is the only network; it runs as a NumPy forward pass whose outputs match the
+PyTorch model on recorded observations. For our agent the page shows why it moved: the tier of
+each action at each search depth and its value. Recorded round-robin games are replayed move by
+move. In WebAssembly, Python orders sets differently, and the game draws a different board from
+the same seed; replays therefore carry the recorded start board, and we checked that a replay in
+the browser ends in exactly the recorded state.

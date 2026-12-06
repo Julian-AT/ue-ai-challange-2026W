@@ -1,0 +1,33 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Pommerman \citep{resnick2018pommerman} is a multi-agent version of Bomberman built for research:
+agents place bombs on a grid, blasts destroy wooden walls and kill agents, and power-ups hidden
+under the wood give more bombs, a longer blast or the ability to kick bombs. The course challenge
+uses its free-for-all mode with two agents. Games are decided by kills only, each move must be
+returned within 500\,ms on the course machine, and in the group stage ties between agents are
+broken by the number of power-ups they collect.
+
+The course agents show where the difficulty lies. Against an agent that never moves, the
+rule-based SimpleAgent and the even simpler course agent kill themselves in a large share of games
+(Appendix~\ref{app:development}). An agent that never dies therefore already wins often, and our
+design follows from that: survival is a hard constraint that no other term can buy back, and only
+among the safest moves does the agent look for kills and items. This is the approach of the
+strongest search agents in the NeurIPS Pommerman competitions, in particular the pessimistic
+scenarios of \citet{osogami2019pessimistic} and the agents of \citet{gorog2020frankfurt}.
+
+The second part of the work is measurement. A safe agent wins most games against weak opponents,
+so small differences between versions vanish in noise unless the same seeds are played from both
+corners, at the real time limit, often enough. We built an arena that does this, and we decided
+every change by a recorded experiment. The contributions are:
+\begin{itemize}
+\item an agent that combines opponent tracking, an exact simulator, a survivability measure over a
+bomb timeline and a joint search that deepens only when the agents can interact
+(Section~\ref{sec:agent});
+\item an evaluation protocol with paired seeds, an emulated tournament CPU, Bradley-Terry ratings
+and a fixed adoption rule (Section~\ref{sec:protocol});
+\item the results of all experiments, including the ones that were rejected
+(Section~\ref{sec:results} and Appendix~\ref{app:development});
+\item a web arena that shows these results and plays any two agents in the browser
+(Section~\ref{sec:arena}).
+\end{itemize}

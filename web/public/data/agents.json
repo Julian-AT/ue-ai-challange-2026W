@@ -4,10 +4,10 @@
   "name": "Statue",
   "kind": "baseline",
   "summary": "Never moves. Wins only when the opponent kills itself.",
-  "rating": 1011.9643680750305,
+  "rating": 1011.9620803681968,
   "ratingCi": [
-   984.5591667234492,
-   1039.5613578861328
+   978.6200402593907,
+   1040.8594368162583
   ],
   "games": 1100,
   "win": 0.19727272727272727,
@@ -23,10 +23,10 @@
   "name": "Random",
   "kind": "baseline",
   "summary": "Uniformly random actions.",
-  "rating": 281.28610865630264,
+  "rating": 281.2975626114835,
   "ratingCi": [
-   203.7205450810461,
-   362.18527060699654
+   200.57541488964821,
+   342.09695760965434
   ],
   "games": 1100,
   "win": 0.0027272727272727275,
@@ -42,10 +42,10 @@
   "name": "Very simple agent",
   "kind": "course",
   "summary": "Course example: a few hand-written rules around bombs and items.",
-  "rating": 907.3347174991873,
+  "rating": 907.3440963557407,
   "ratingCi": [
-   873.9841769313138,
-   943.4544023199198
+   874.2897572593627,
+   937.9591787847095
   ],
   "games": 1100,
   "win": 0.22,
@@ -80,10 +80,10 @@
   "name": "Course MCTS",
   "kind": "course",
   "summary": "Course heuristic agent: Monte Carlo tree search on the framework's forward model, with the move budget scaled to the tournament CPU.",
-  "rating": 1039.778719773073,
+  "rating": 1039.7695987443815,
   "ratingCi": [
-   1012.2720683660971,
-   1066.6355056547295
+   1008.5888401647934,
+   1068.527905198757
   ],
   "games": 1100,
   "win": 0.30272727272727273,
@@ -99,10 +99,10 @@
   "name": "Course DQN",
   "kind": "course",
   "summary": "Course learning agent: a small convolutional Q-network. The shipped weights barely move, so most of its games end in draws.",
-  "rating": 1024.3403980591995,
+  "rating": 1024.3353541531296,
   "ratingCi": [
-   994.5199499481454,
-   1058.4193707056172
+   997.8405175462532,
+   1055.7474039791011
   ],
   "games": 1100,
   "win": 0.20272727272727273,
@@ -137,18 +137,18 @@
   "name": "G187 S1",
   "kind": "ours",
   "summary": "Safe item farmer: survivability tiers, no attack.",
-  "rating": 1403.6201092307651,
+  "rating": 1410.8370390527114,
   "ratingCi": [
-   1376.1836753735347,
-   1433.9936614776552
+   1386.6077517749984,
+   1435.5460239494357
   ],
-  "games": 1025,
-  "win": 0.4819512195121951,
-  "loss": 0.06146341463414634,
-  "draw": 0.45658536585365855,
-  "items": 9.08390243902439,
+  "games": 1327,
+  "win": 0.37226827430293896,
+  "loss": 0.09495101733232857,
+  "draw": 0.5327807083647325,
+  "items": 9.078372268274302,
   "maxMoveMs": 31.72,
-  "medianP99MoveMs": 5.74,
+  "medianP99MoveMs": 5.93,
   "overruns": 0
  },
  {
@@ -156,10 +156,10 @@
   "name": "G187 S3",
   "kind": "ours",
   "summary": "Adds the joint 6x6 matrix and the depth-2 search.",
-  "rating": 1455.9867975139402,
+  "rating": 1460.3724317114893,
   "ratingCi": [
-   1429.0016659561081,
-   1488.9166301596433
+   1429.6626108763423,
+   1487.8794765797231
   ],
   "games": 800,
   "win": 0.70875,
@@ -175,10 +175,10 @@
   "name": "G187 S4",
   "kind": "ours",
   "summary": "Adds the hunt schedule and deadlock breaking.",
-  "rating": 1484.8306844647939,
+  "rating": 1489.4098627405765,
   "ratingCi": [
-   1455.18465296838,
-   1517.026469046951
+   1463.5789038106507,
+   1516.4899100813088
   ],
   "games": 800,
   "win": 0.7425,
@@ -194,18 +194,18 @@
   "name": "G187 S5",
   "kind": "ours",
   "summary": "Exact lean simulator, paranoid search to depth 4.",
-  "rating": 1509.6296412453473,
+  "rating": 1490.5713302889321,
   "ratingCi": [
-   1469.1724459999089,
-   1551.2252663837696
+   1461.8991129936574,
+   1519.1771439246895
   ],
-  "games": 625,
-  "win": 0.8992,
+  "games": 800,
+  "win": 0.7425,
   "loss": 0.0,
-  "draw": 0.1008,
-  "items": 7.3376,
+  "draw": 0.2575,
+  "items": 7.16125,
   "maxMoveMs": 89.54,
-  "medianP99MoveMs": 73.68,
+  "medianP99MoveMs": 73.79,
   "overruns": 0
  },
  {
@@ -213,18 +213,18 @@
   "name": "G187 S6",
   "kind": "ours",
   "summary": "Time guard for deeper iterations; tuned items weight.",
-  "rating": 1501.6179318562615,
+  "rating": 1498.9566241888715,
   "ratingCi": [
-   1463.6754588080978,
-   1549.2280822211912
+   1467.3454325824716,
+   1528.8113805500088
   ],
-  "games": 600,
-  "win": 0.92,
+  "games": 727,
+  "win": 0.8019257221458047,
   "loss": 0.0,
-  "draw": 0.08,
-  "items": 7.326666666666667,
-  "maxMoveMs": 74.98,
-  "medianP99MoveMs": 45.51,
+  "draw": 0.19807427785419532,
+  "items": 7.207702888583219,
+  "maxMoveMs": 75.43,
+  "medianP99MoveMs": 47.5,
   "overruns": 0
  },
  {
@@ -232,10 +232,10 @@
   "name": "G187 S7",
   "kind": "ours",
   "summary": "S6 with the CMA-ES weights. Round 1 submission.",
-  "rating": 1585.7365679683421,
+  "rating": 1585.7338795332914,
   "ratingCi": [
-   1531.9036552211103,
-   1649.6120608556907
+   1537.1086269044602,
+   1635.1963330904898
   ],
   "games": 600,
   "win": 0.9533333333333334,

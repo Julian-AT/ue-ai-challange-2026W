@@ -3204,25 +3204,51 @@
     "variant": "G187 S1",
     "opponent": "snap:s5",
     "timeScale": 3.4,
-    "games": 26,
+    "games": 200,
     "wins": 0,
-    "losses": 10,
-    "draws": 16,
-    "bothDead": 0,
+    "losses": 41,
+    "draws": 159,
+    "bothDead": 2,
     "win": 0.0,
-    "loss": 0.38461538461538464,
-    "draw": 0.6153846153846154,
+    "loss": 0.205,
+    "draw": 0.795,
     "winCi": [
      0.0,
-     0.12873304380462175
+     0.018846005918320894
     ],
     "lossCi": [
-     0.22428359511834428,
-     0.5746547996057992
+     0.15486094831106376,
+     0.26625819518074556
     ],
-    "items": 8.346,
-    "opponentItems": 7.462,
-    "maxMoveMs": 11.41,
+    "items": 9.035,
+    "opponentItems": 6.655,
+    "maxMoveMs": 18.5,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 130,
+    "wins": 0,
+    "losses": 32,
+    "draws": 98,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.24615384615384617,
+    "draw": 0.7538461538461538,
+    "winCi": [
+     0.0,
+     0.02870258574314712
+    ],
+    "lossCi": [
+     0.18009686195009064,
+     0.32678291235027634
+    ],
+    "items": 8.985,
+    "opponentItems": 6.638,
+    "maxMoveMs": 28.52,
     "overruns": 0,
     "errors": 0
    },
@@ -3750,25 +3776,25 @@
     "variant": "G187 S5",
     "opponent": "snap:s1",
     "timeScale": 3.4,
-    "games": 26,
-    "wins": 10,
+    "games": 200,
+    "wins": 41,
     "losses": 0,
-    "draws": 16,
-    "bothDead": 0,
-    "win": 0.38461538461538464,
+    "draws": 159,
+    "bothDead": 2,
+    "win": 0.205,
     "loss": 0.0,
-    "draw": 0.6153846153846154,
+    "draw": 0.795,
     "winCi": [
-     0.22428359511834428,
-     0.5746547996057992
+     0.15486094831106376,
+     0.26625819518074556
     ],
     "lossCi": [
      0.0,
-     0.12873304380462175
+     0.018846005918320894
     ],
-    "items": 7.462,
-    "opponentItems": 8.346,
-    "maxMoveMs": 76.57,
+    "items": 6.655,
+    "opponentItems": 9.035,
+    "maxMoveMs": 83.26,
     "overruns": 0,
     "errors": 0
    },
@@ -3925,6 +3951,32 @@
     "items": 10.12,
     "opponentItems": 0.0,
     "maxMoveMs": 74.53,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 130,
+    "wins": 32,
+    "losses": 0,
+    "draws": 98,
+    "bothDead": 1,
+    "win": 0.24615384615384617,
+    "loss": 0.0,
+    "draw": 0.7538461538461538,
+    "winCi": [
+     0.18009686195009064,
+     0.32678291235027634
+    ],
+    "lossCi": [
+     0.0,
+     0.02870258574314712
+    ],
+    "items": 6.638,
+    "opponentItems": 8.985,
+    "maxMoveMs": 75.43,
     "overruns": 0,
     "errors": 0
    },

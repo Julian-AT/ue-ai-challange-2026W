@@ -1,0 +1,19 @@
+\section{Evaluation protocol}
+\label{sec:protocol}
+
+Each comparison plays pairs of games on the same seed, with the agents swapping corners within the
+pair, so that the luck of the board cancels. Every game runs with the emulated tournament time
+limit, and a late move becomes Stop as in the tournament. A game is recorded as its seed and one
+action per step and player; the environment is deterministic given the seed, so the record
+reproduces every board.
+
+Win and loss rates carry Wilson intervals \citep{wilson1927probable}. Ratings are Bradley-Terry
+strengths \citep{bradley1952rank} fitted by the MM algorithm of \citet{hunter2004mm}: a draw
+counts as half a win for each side, each pairing adds one virtual draw as a prior, and the
+strengths are shown on an Elo scale with SimpleAgent fixed at 1000. Rating intervals come from 200
+bootstrap resamples of the games within each pairing.
+
+A new version replaced the previous one only if it beat it head to head on seeds that were not used
+during development and lost no games against the course agents that the previous version won. All
+experiments, with their question, variants, seeds and decision, are kept in one registry
+(\texttt{arena/experiments.py}), from which the website and this paper are generated.

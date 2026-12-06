@@ -2,14 +2,16 @@
 
     python -m arena.export
 
-Writes `web/public/data/{agents,matrix,experiments}.json`. These files are
-generated; edit the registry or rerun experiments instead.
+Writes `web/public/data/` (agents, matrix, experiments, replays) and
+`paper/generated/`. These files are generated; edit the registry or rerun
+experiments instead.
 """
 
 import json
 from pathlib import Path
 from typing import Any
 
+from arena import paper_tex
 from arena.experiments import AGENTS, EXPERIMENTS, Experiment
 from arena.match import GameResult
 from arena.ratings import ratings
@@ -165,9 +167,13 @@ def write(name: str, data: Any) -> None:
 
 def main() -> None:
     matrix = results_from((MATRIX_FILE,), 3.4)
-    write("agents.json", agents_json(matrix))
-    write("matrix.json", matrix_json(matrix))
-    write("experiments.json", [experiment_json(e) for e in EXPERIMENTS])
+    agents = agents_json(matrix)
+    cells = matrix_json(matrix)
+    experiments = [experiment_json(e) for e in EXPERIMENTS]
+    write("agents.json", agents)
+    write("matrix.json", cells)
+    write("experiments.json", experiments)
+    paper_tex.write_all(agents, cells, experiments, len(matrix))
     replays = replays_json(matrix)
     for key, games in replays.items():
         write(f"replays/{key}.json", games)
