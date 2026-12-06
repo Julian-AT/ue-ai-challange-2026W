@@ -167,25 +167,46 @@ Done:
   page 1, numbers and tables from `arena/paper_tex.py` (n/a where no data).
   References checked against arXiv and Crossref.
 
-Running (results in `arena/results/`, not in git):
-- B1 round robin `b1_matrix.jsonl` (8100 games planned).
-- Queue after B1: `b2-ablations`, `b4-far-farming`, `b3-cpu-speed`.
-- Then the round robin again with frankfurt added (queued, resumable).
-- Do not run other heavy jobs meanwhile: the experiments measure moves
-  against an emulated time limit, so extra load distorts them.
+Done in the second pass (2026-12-06, plan "finish every experiment,
+rebuild the web UI to artificialanalysis.ai fidelity"):
+- Web rebuilt in AA's style (`620a6ce`): AA's fonts (downloaded from their
+  site at the user's request, gitignored in `web/src/fonts/`; replace with
+  the purchased files, a fresh clone cannot build without them), AA colour
+  tokens in `globals.css`, shadcn (radix-nova) components, Recharts charts
+  with tooltips, hover dimming, intervals, picker, table view, PNG, full
+  screen; Cmd+K palette; tile row with changelog; scroll-spy side nav.
+  New deps: recharts, cmdk, vaul, radix-ui. `bun run check` parts all pass;
+  checked in headless Chrome: Cmd+K navigates, picker filters, tooltips,
+  live game and `?pair=` replay run to the end, 390 px and dark mode.
+- B5 code (`1372ce3`): `Params.kill_depth` (default 2 = unchanged), AND-OR
+  proof in `Searcher._prove_deeper`, brute-force test in
+  `tests/test_layer_b.py`. Depth-3-only kills are rare: 1 in 312 contact
+  positions of simple vs simple. Snapshot `x7` regenerated from the package
+  (only difference was this change).
+- B9 (`f4242a9`): `arena/resources.py`, `make resources`: per agent p50,
+  p99, max move time and peak RSS (own process vs SimpleAgent). Export adds
+  `peakRssMb` and `medianMoveMs`; leaderboard shows them once present.
+- B6 registered (`b6-depth5`: max_depth 5 vs 4, the time guard decides).
+- Export dates each experiment from its newest result file; `make paper`
+  fails while any generated number is n/a.
+
+Running (results in `arena/results/`, not in git), one after another:
+B1 round robin -> B2 ablations -> B4 far farming -> B3 CPU speed -> round
+robin with frankfurt -> B5 kill depth -> B9 resources -> B6 depth 5.
+Background shells: bp20m656c, bk2qdvik7, b587s2phh, b599lt7rm, bm1nxmrtl,
+b5u0ukiby. Do not run other heavy jobs meanwhile (emulated time limit).
+The web build (17 s, niced) overlapped B1 once.
 
 Next:
-- When the queue ends: `make paper` (exports web data too), read B2/B3/B4
-  and frankfurt results, write findings and decisions into the registry,
-  then the matching paragraphs in `paper/results.tex` (currently setup
-  only, no interpretation) and the abstract. Check the sentence "the only
-  opponent that beats S7 regularly" against the frankfurt data.
-- B5: kicks are already candidate moves (moving into a bomb kicks it).
-  The forced-kill proof exists only at depth 2 (`Searcher._reply`); extend
-  it to depth 3 to 4 inside `deepen_to`, test against brute-force
-  AND-OR search on constructed positions, then A/B against S7.
-- B6 depth 5 speed; B8 tuning `t3` (pairs 24, far params, field with
-  frankfurt). Rebuild `dist/` only if a version passes the adoption gate.
+- B8 tuning `t3` after B6: CMA-ES from x7 with adopted B4/B5/B6 values,
+  field with frankfurt; budget: about 1,400 games per generation at
+  popsize 10 and 72 pairs per candidate, so about 1 h per generation.
+  Then confirmation on held-out seeds; S8 only if it passes the gate.
+- After each result: finding and decision in `arena/experiments.py`; when
+  none is running, drop `running`/`planned` from `DECISIONS` (and the web
+  type) and add a test that none is left.
+- `make export`, `make web-bundle` (x7 changed), `make paper`; write the
+  results paragraphs and abstract in `paper/` from the final data.
 
 ### Reference recipes (scratchpad copies are volatile)
 
