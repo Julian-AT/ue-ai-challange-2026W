@@ -190,11 +190,27 @@ rebuild the web UI to artificialanalysis.ai fidelity"):
 - Export dates each experiment from its newest result file; `make paper`
   fails while any generated number is n/a.
 
+More opponents (user request, 2026-12-06), past competition winners:
+- eisenach (`c03df44`; Gorog, 2nd NeurIPS 2018): native, built by
+  `arena/eisenach_build.sh` from `gorogm/pommerman_cpp` at `acd0c27` (MIT,
+  the source of the 2018 image) into `build/eisenach/`.
+- hakozaki (`7122185`; IBM, 1st NeurIPS 2018): the official
+  `multiagentlearning/*` images return 401 (taken down); only
+  `takumaynd/hakozakijunctions-notest` (2019 re-upload) exists. Runs in
+  Docker Desktop under Rosetta (amd64), one reused container per worker,
+  1v1 shown as a team game, exempt from the move limit (`exempt_from_limit`
+  in `LiveGame`): its search does fixed work and takes about 180 ms per
+  move emulated. Not in B9 (memory is in the container). Docker Desktop
+  must be running for its games.
+- Not available anywhere: dypm (IBM, 3rd 2018), navocado (learning 1st),
+  skynet955 (only its action filter is public, no weights).
+
 Running (results in `arena/results/`, not in git), one after another:
-B1 round robin -> B2 ablations -> B4 far farming -> B3 CPU speed -> round
-robin with frankfurt -> B5 kill depth -> B9 resources -> B6 depth 5.
-Background shells: bp20m656c, bk2qdvik7, b587s2phh, b599lt7rm, bm1nxmrtl,
-b5u0ukiby. Do not run other heavy jobs meanwhile (emulated time limit).
+B1 round robin (done) -> B2 ablations -> B4 far farming -> B3 CPU speed ->
+round robin with frankfurt -> B5 kill depth -> B9 resources -> B6 depth 5
+-> round robin with eisenach -> round robin with hakozaki (25 pairs, 50
+for S7, 4 workers). Background shells: bk2qdvik7, b587s2phh, b599lt7rm,
+bm1nxmrtl, b5u0ukiby, bgnax701x, bqjodfg5n. Do not run other heavy jobs meanwhile (emulated time limit).
 The web build (17 s, niced) overlapped B1 once.
 
 Next:
