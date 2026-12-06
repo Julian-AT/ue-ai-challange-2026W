@@ -312,8 +312,11 @@ EXPERIMENTS = (
         ),
         opponents=("snap:s6", "simple"),
         files=("b3_cpu_speed.jsonl",),
-        decision="running",
-        finding="",
+        decision="reference",
+        finding="S7 never ran over the limit, even on a machine 8x slower than the M4 (a 62 ms "
+        "limit): its longest move always stayed near half the scaled limit. Strength barely "
+        "moves either: SimpleAgent loses every game at every speed, and against S6 the "
+        "changes stay within noise. The 3.4x estimate does not need to be exact.",
         time_scale=None,
         pairs=(("snap:s6", 75), ("simple", 25)),
         seed_base=3_100_000,
