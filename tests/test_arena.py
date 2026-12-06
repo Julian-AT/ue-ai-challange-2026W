@@ -1,10 +1,12 @@
 import json
+from dataclasses import replace
 
 import numpy as np
 import pytest
 
 from arena.groupsim import p_first, pair_records
 from arena.match import GameResult, play_game
+from arena.roundrobin import jobs_for
 from arena.runner import paired_jobs
 from arena.stats import summarize, wilson
 from arena.tune import SPACE, fitness, overrides, parse_field, start_point
@@ -61,6 +63,15 @@ class TestSummarize:
         r = result(("us", "them"), (True, False), items=(4, 2))
         assert GameResult.from_json(json.loads(json.dumps(r.to_json()))) == r
 
+    def test_json_round_trip_with_actions(self):
+        r = replace(result(("us", "them"), (True, True)), actions=("012", "345"))
+        assert GameResult.from_json(json.loads(json.dumps(r.to_json()))) == r
+
+    def test_old_records_without_new_fields_load(self):
+        data = result(("us", "them"), (True, True)).to_json()
+        del data["p99_move_ms"], data["actions"]
+        assert GameResult.from_json(data).actions is None
+
 
 class TestGroupSim:
     def test_pair_records_orients_rows_to_first_agent(self):
@@ -100,10 +111,10 @@ class TestGroupSim:
 
 def test_paired_jobs_swap_seats_on_same_seed():
     assert paired_jobs("x", "y", 2, 10, 3.4) == [
-        (("x", "y"), 10, 3.4),
-        (("y", "x"), 10, 3.4),
-        (("x", "y"), 11, 3.4),
-        (("y", "x"), 11, 3.4),
+        (("x", "y"), 10, 3.4, False),
+        (("y", "x"), 10, 3.4, False),
+        (("x", "y"), 11, 3.4, False),
+        (("y", "x"), 11, 3.4, False),
     ]
 
 
@@ -135,3 +146,15 @@ def test_tune_starts_at_shipped_defaults():
     start = overrides(start_point())
     for name, value in start.items():
         assert value == getattr(Params(), name)
+
+
+def test_round_robin_gives_heavy_pairings_more_seeds():
+    jobs = jobs_for(
+        ["a", "b", "c"], pairs=1, heavy={"b", "c"}, heavy_pairs=3, seed_base=0, time_scale=1.0
+    )
+    count = {}
+    for specs, _, _, record in jobs:
+        assert record
+        key = frozenset(specs)
+        count[key] = count.get(key, 0) + 1
+    assert count == {frozenset("ab"): 2, frozenset("ac"): 2, frozenset("bc"): 6}

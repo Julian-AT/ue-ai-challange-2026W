@@ -17,20 +17,22 @@ from arena.stats import summarize
 
 RESULTS_DIR = Path(__file__).parent / "results"
 
-Job = tuple[tuple[str, str], int, float]
+Job = tuple[tuple[str, str], int, float, bool]
 
 
-def paired_jobs(a: str, b: str, pairs: int, seed_base: int, time_scale: float) -> list[Job]:
+def paired_jobs(
+    a: str, b: str, pairs: int, seed_base: int, time_scale: float, record: bool = False
+) -> list[Job]:
     jobs: list[Job] = []
     for seed in range(seed_base, seed_base + pairs):
-        jobs.append(((a, b), seed, time_scale))
-        jobs.append(((b, a), seed, time_scale))
+        jobs.append(((a, b), seed, time_scale, record))
+        jobs.append(((b, a), seed, time_scale, record))
     return jobs
 
 
 def _play(job: Job) -> GameResult:
-    specs, seed, time_scale = job
-    return play_game(specs, seed, time_scale)
+    specs, seed, time_scale, record = job
+    return play_game(specs, seed, time_scale, record)
 
 
 def run(jobs: list[Job], workers: int) -> Iterator[GameResult]:

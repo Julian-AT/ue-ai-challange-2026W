@@ -28,6 +28,8 @@ class GameResult:
     max_move_ms: tuple[float, float]
     overruns: tuple[int, int]
     errors: tuple[str | None, str | None]
+    p99_move_ms: tuple[float, float] = (0.0, 0.0)
+    actions: tuple[str, str] | None = None
 
     @property
     def winner(self) -> int | None:
@@ -56,18 +58,34 @@ class GameResult:
             max_move_ms=pair("max_move_ms"),
             overruns=pair("overruns"),
             errors=pair("errors"),
+            p99_move_ms=pair("p99_move_ms") if "p99_move_ms" in data else (0.0, 0.0),
+            actions=pair("actions") if data.get("actions") else None,
         )
 
 
-def play_game(specs: tuple[str, str], seed: int, time_scale: float = 1.0) -> GameResult:
-    """Moves over the scaled limit are replaced by Stop, as the tournament does."""
+def p99(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, int(0.99 * len(ordered)))]
+
+
+def play_game(
+    specs: tuple[str, str], seed: int, time_scale: float = 1.0, record: bool = False
+) -> GameResult:
+    """Moves over the scaled limit are replaced by Stop, as the tournament does.
+
+    With `record`, the actions sent to the env are kept as one digit per step
+    and seat; seed plus actions replay the game exactly (arena.replay).
+    """
     random.seed(seed)
     np.random.seed(seed % 2**32)
     players = [make_agent(spec, time_scale) for spec in specs]
     env = pommerman.make("PommeFFACompetition-v0", players)
     obs, _ = env.reset(seed=seed)
     limit_s = MOVE_LIMIT_S / time_scale
-    max_ms = [0.0, 0.0]
+    move_ms: list[list[float]] = [[], []]
+    sent: list[list[str]] = [[], []]
     overruns = [0, 0]
     errors: list[str | None] = [None, None]
     steps = 0
@@ -85,11 +103,13 @@ def play_game(specs: tuple[str, str], seed: int, time_scale: float = 1.0) -> Gam
                 errors[seat] = errors[seat] or traceback.format_exc(limit=5)
                 action = STOP
             elapsed = time.perf_counter() - start
-            max_ms[seat] = max(max_ms[seat], elapsed * 1000)
+            move_ms[seat].append(elapsed * 1000)
             if elapsed > limit_s:
                 overruns[seat] += 1
                 action = STOP
             actions.append(action)
+        for seat in (0, 1):
+            sent[seat].append(str(actions[seat]))
         obs, _, terminated, truncated, _ = env.step(actions)
         steps += 1
         done = terminated or truncated
@@ -101,7 +121,12 @@ def play_game(specs: tuple[str, str], seed: int, time_scale: float = 1.0) -> Gam
         alive=(players[0].is_alive, players[1].is_alive),
         items=(players[0].picked_up_items, players[1].picked_up_items),
         steps=steps,
-        max_move_ms=(round(max_ms[0], 2), round(max_ms[1], 2)),
+        max_move_ms=(
+            round(max(move_ms[0], default=0.0), 2),
+            round(max(move_ms[1], default=0.0), 2),
+        ),
         overruns=(overruns[0], overruns[1]),
         errors=(errors[0], errors[1]),
+        p99_move_ms=(round(p99(move_ms[0]), 2), round(p99(move_ms[1]), 2)),
+        actions=("".join(sent[0]), "".join(sent[1])) if record else None,
     )
