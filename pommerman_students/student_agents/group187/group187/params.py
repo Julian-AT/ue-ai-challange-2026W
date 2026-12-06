@@ -12,20 +12,20 @@ class Params:
     horizon: int = 12
     k_defend: int = 3
     k_attack: int = 1
-    theta: int = 26
+    theta: int = 42
 
-    beta: float = 0.1
+    beta: float = 0.1389
     win: float = 1.0
     lam: float = 0.6
     double_death: float = -0.25
 
-    goal_scale: float = 0.02
-    gamma: float = 0.9
+    goal_scale: float = 0.0187
+    gamma: float = 0.824
     item_value: float = 1.0
     kick_bonus: float = 1.5
     ammo_bonus: float = 0.8
     range_bonus: float = 0.6
-    bomb_spot_discount: float = 0.6
+    bomb_spot_discount: float = 0.2481
     burn_item_penalty: float = 1.0
     room_weight: float = 0.002
     room_cap: int = 60
@@ -33,14 +33,14 @@ class Params:
     contact_dist: int = 5
     max_depth: int = 4
     depth_growth: float = 6.0
-    forced_kill_value: float = 0.8
+    forced_kill_value: float = 0.5207
 
-    trap_weight: float = 0.1
+    trap_weight: float = 0.0416
     trap_cap: int = 600
-    kill_value: float = 0.5
-    approach_value: float = 0.15
-    hunt_start: int = 400
-    hunt_trap_boost: float = 2.0
+    kill_value: float = 0.3495
+    approach_value: float = 0.2915
+    hunt_start: int = 521
+    hunt_trap_boost: float = 3.9972
     farm_floor: float = 0.05
     bounce_limit: int = 2
 

@@ -54,13 +54,15 @@ numpy and the pommerman framework (which is only imported for BaseAgent).
    - The search stops after 250 ms (half the 500 ms limit) and a deeper
      iteration only starts if the previous one suggests it fits. Measured
      with the i5-6400 emulated at 3.4x slower than the development machine:
-     no move over the limit in local stress tests, about 110 MB memory.
+     no move over the limit in local stress tests, about 135 MB memory.
 
 6. How it was built and tuned
    - Local arena: seeded, seat-swapped games against SimpleAgent, the course
      MCTS and very simple agents, and our own earlier versions; Wilson
-     confidence intervals; CMA-ES for the weights.
-   - Results of the version submitted (i5 timing): 100% wins in 400 games
-     against SimpleAgent, 100% in 100 games against the course MCTS agent,
-     99% in 100 games against the very simple agent; no own deaths against
-     SimpleAgent and MCTS.
+     confidence intervals; CMA-ES for the weights (13 generations of 10
+     candidates against a field of course agents and earlier versions).
+   - Results of the version submitted (i5 timing, seeds not used in tuning):
+     99.5% wins in 200 games against SimpleAgent, 100% in 100 games against
+     the very simple agent and 100% in 50 games against the course MCTS
+     agent, with no own deaths. Against the previous hand-tuned version:
+     78 wins to 43 losses in 900 games, the rest draws.

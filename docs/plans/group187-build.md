@@ -104,28 +104,34 @@ All at time_scale 3.4 (i5 emulation), seat-swapped paired seeds.
 
 ## Next
 
-Round 1 package built from S6 (`7a3e319`): `make submission` passes
-`check_submission`, zip 18 KB, a clean install from the zip into a cloned
-env wins 6/6 vs SimpleAgent. Upload is the user's call.
+S7 = S6 with the CMA-ES `t2` weights as `Params` defaults. Run `t2`
+(2026-12-05 23:01 to 2026-12-06 07:04, 13 generations of 10, 8 pairs per
+field unit) was noisy: population mean fitness 0.52 to 0.55, no clear
+best single candidate. Confirmation on held-out seeds (bases 500000 and
+600000, time scale 3.4):
 
-Overnight (started 2026-12-05 23:01): CMA-ES run `t2`
-(`python -m arena.tune --base snap:s6 --run t2 --generations 25 --popsize
-10 --pairs 8 --field simple=2,vsa=1,snap:s3=2,snap:s5=2,snap:s1=1`),
-about 36 min per generation, checkpoint `arena/results/tune/t2/es.pkl`,
-resumable by rerunning the same command. The S5/S6 suite spikes (221 ms)
-were machine-wide load bursts: they cluster in two seed windows where the
-opponent snapshots spiked too; 190k instrumented loaded moves had none
-over 80 ms.
+| Candidate | vs S6 (win/loss) | vs S5 | vs S3 | simple | vsa | mcts |
+|---|---|---|---|---|---|---|
+| CMA mean (adopted) | 78/43 of 900 | 8.0/4.5% | 50/7 of 500 | 99.5% (200) | 100% (100) | 100% (50) |
+| best of gen 10 | 5.0/9.7% (300) | 3.5/7.5% | 7.5/3.5% | 99.5% | 100% | 100% |
 
-Morning, after about 13 generations:
-1. Stop the tuner; read `es.result.xfavorite` from the checkpoint
-   (`overrides(list(x))`) plus the best logged candidates of the last
-   generations.
-2. Confirmation suite on held-out seeds for each candidate:
-   `python -m arena.suite 'snap:s6@{...}' --vs snap:s6=150,snap:s5=150,
-   snap:s3=150,simple=100,vsa=50,mcts=25`.
-3. Adopt as new `Params` defaults only if it beats S6 head to head and
-   loses nothing against the zoo; then rebuild the zip and rerun checks.
+Adopted values changed: theta 26 -> 42, beta 0.1 -> 0.1389, goal_scale
+0.02 -> 0.0187, gamma 0.9 -> 0.824, bomb_spot_discount 0.6 -> 0.2481,
+forced_kill_value 0.8 -> 0.5207, trap_weight 0.1 -> 0.0416, kill_value
+0.5 -> 0.3495, approach_value 0.15 -> 0.2915, hunt_start 400 -> 521,
+hunt_trap_boost 2.0 -> 3.9972 (k_defend 3, k_attack 1 unchanged).
+Items per game rose (vs S6 8.2 to 7.8; vs simple 8.7) but S3 still
+collects more (8.9 vs 7.4). The gen-10 candidate collected far more items
+(10.9 vs simple) but lost head to head, so item greed costs safety.
+
+Round 1 package rebuilt from S7: `make submission` passes
+`check_submission`, zip 18 KB; stress max 73.7 ms of 147 ms scaled,
+0 overruns, 134 MB. Upload is the user's call.
+
+Ideas not done: Gorog-port sparring partner; deeper kill search (depth 3
+to 4, kick attacks); item collection without the safety cost; less
+pessimism against weak opponents; real i5 timing; speed for depth 5; a
+longer tuning run with more pairs per candidate (noise dominated `t2`).
 
 ### Reference recipes (scratchpad copies are volatile)
 
