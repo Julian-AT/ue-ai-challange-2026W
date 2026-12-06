@@ -13,39 +13,10 @@ import numpy as np
 import pommerman
 from pommerman import agents
 
+from arena.live import frame
 from arena.match import GameResult
 
 Frame = dict[str, Any]
-
-
-def frame(wrapped: Any) -> Frame:
-    """The env's state as plain JSON-ready values (board rows, agents, bombs, flames)."""
-    env = wrapped.unwrapped
-    return {
-        "step": int(env._step_count),
-        "board": env._board.astype(int).tolist(),
-        "agents": [
-            {
-                "pos": list(a.position),
-                "alive": bool(a.is_alive),
-                "ammo": int(a.ammo),
-                "strength": int(a.blast_strength),
-                "kick": bool(a.can_kick),
-            }
-            for a in env._agents
-        ],
-        "bombs": [
-            {
-                "pos": list(b.position),
-                "life": int(b.life),
-                "strength": int(b.blast_strength),
-                "owner": int(b.bomber.agent_id),
-                "moving": b.moving_direction.value if b.moving_direction is not None else 0,
-            }
-            for b in env._bombs
-        ],
-        "flames": [{"pos": list(f.position), "life": int(f.life)} for f in env._flames],
-    }
 
 
 def frames(seed: int, actions: tuple[str, str]) -> Iterator[Frame]:
