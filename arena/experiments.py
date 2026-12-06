@@ -336,8 +336,7 @@ EXPERIMENTS = (
         decision="rejected",
         finding="Deeper proofs fit the time limit (longest move 90 ms against 147 ms) but win "
         "nothing measurable: the pooled net result changes by +0.00 at depth 3 and +0.02 at "
-        "depth 4, both well within noise. Kills that take three or more forced moves are rare "
-        "in 1v1, and the search already finds most of them. S7 keeps depth 2.",
+        "depth 4, both well within noise. S7 keeps depth 2, the cheaper proof.",
         pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_300_000,
     ),
