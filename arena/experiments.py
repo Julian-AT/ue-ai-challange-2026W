@@ -285,4 +285,21 @@ EXPERIMENTS = (
         pairs=(("snap:s6", 75), ("simple", 25)),
         seed_base=3_100_000,
     ),
+    Experiment(
+        id="b5-kill-depth",
+        title="Deeper forced-kill proof",
+        question="S7 proves a forced kill two joint moves ahead. Does proving it three or four "
+        "moves ahead win more games within the time limit?",
+        variants=(
+            Variant("Proof depth 2 (S7)", "snap:x7"),
+            Variant("Proof depth 3", _x7(kill_depth=3)),
+            Variant("Proof depth 4", _x7(kill_depth=4)),
+        ),
+        opponents=("snap:s7", "simple", "frankfurt"),
+        files=("b5_kill_depth.jsonl",),
+        decision="running",
+        finding="",
+        pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
+        seed_base=3_300_000,
+    ),
 )

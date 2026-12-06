@@ -1,6 +1,7 @@
 """Layer B with cut-offs must equal an unpruned depth-2 minimax."""
 
 import time
+from collections.abc import Iterable
 
 from group187 import bits, sim
 from group187.obs import parse
@@ -51,7 +52,7 @@ def naive(searcher: Searcher, a1: int, theirs: list[int]) -> tuple[int, bool]:
     return worst1, kill1
 
 
-def contact_positions(seeds: range, per_game: int):
+def contact_positions(seeds: Iterable[int], per_game: int):
     for seed in seeds:
         tracker = Tracker()
         found = 0
@@ -143,3 +144,73 @@ def test_deeper_tier_decides_before_shallow():
     m.cells[(UP, STOP)] = Cell(0.0, 100, True)
     assert choose(m, P, deeper=[{STOP: 0, UP: 5}]) == UP
     assert choose(m, P, deeper=[{STOP: 0, UP: 0}]) == STOP
+
+
+def naive_forced(searcher: Searcher, state: sim.State, plies: int) -> bool:
+    """Unpruned, unordered AND-OR: the opponent is doomed while we keep full room,
+    or some action of ours forces that within `plies` moves against every reply."""
+    me, opp, theta = searcher.me, searcher.opp, searcher.p.theta
+    m_agent, o_agent = state.agents[me], state.agents[opp]
+    if not m_agent.alive:
+        return False
+    if not o_agent.alive:
+        return True
+    tl = searcher.cache.get(state)
+    s = min(survivability(tl, bits.bit(m_agent.pos), bits.bit(o_agent.pos), 3), theta)
+    if s >= theta and survivability(tl, bits.bit(o_agent.pos), 0, 0) == 0:
+        return True
+    if plies == 0 or s == 0:
+        return False
+    bombs = {b.pos for b in state.bombs}
+    mine = candidate_actions(state.board, m_agent.pos, m_agent.ammo, m_agent.kick, bombs)
+    theirs = candidate_actions(state.board, o_agent.pos, o_agent.ammo, o_agent.kick, bombs)
+    results = [
+        [naive_forced(searcher, sim.step(state, searcher._joint(a, b)), plies - 1) for b in theirs]
+        for a in mine
+    ]
+    return any(all(row) for row in results)
+
+
+def test_deeper_kill_proof_equals_brute_force():
+    p3 = Params(soft_ms=10_000, kill_depth=3)
+    checked = deeper_only = 0
+    # Seed 65 holds the corpus's only kill that needs the third ply.
+    for view, tracker in contact_positions([*range(16), 65], 6):
+        shallow = Searcher(view, tracker, P, Deadline(time.perf_counter(), P))
+        deep_searcher = Searcher(view, tracker, p3, Deadline(time.perf_counter(), p3))
+        m = deep_searcher.matrix()
+        viable = deep_searcher.viable(m)
+        two = shallow.deepen(shallow.matrix(), viable)
+        three = deep_searcher.deepen(m, viable)
+        assert two is not None and three is not None
+        for a in viable:
+            expected = two[a].kill or (
+                two[a].s_me > 0
+                and all(
+                    m.cells[(a, b)].alive
+                    if (child := m.children.get((a, b))) is None
+                    else naive_forced(deep_searcher, child, 2)
+                    for b in m.theirs
+                )
+            )
+            assert three[a].kill == expected, (view.pos, view.opp_pos, a)
+            assert three[a].s_me == two[a].s_me
+            assert three[a].kill or not two[a].kill
+            checked += 1
+            deeper_only += three[a].kill and not two[a].kill
+    assert checked >= 40
+    assert deeper_only > 0
+
+
+def test_deeper_proof_keeps_depth_two_result_at_deadline():
+    view, tracker = next(contact_positions(range(1), 1))
+    p4 = Params(soft_ms=10_000, kill_depth=4)
+    searcher = Searcher(view, tracker, p4, Deadline(time.perf_counter(), p4))
+    m = searcher.matrix()
+    out = Searcher(view, tracker, P, Deadline(time.perf_counter(), P)).deepen(m, searcher.viable(m))
+    assert out is not None
+    before = dict(out)
+    expired = Params(soft_ms=0.0)
+    searcher.deadline = Deadline(time.perf_counter() - 1, expired)
+    searcher._prove_deeper(m, out)
+    assert out == before

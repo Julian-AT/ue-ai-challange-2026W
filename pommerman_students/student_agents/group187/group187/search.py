@@ -282,6 +282,8 @@ class Searcher:
                 out[a] = Deep(worst, kill)
         except _DeadlineError:
             return None
+        if self.p.kill_depth > 2 and self.p.forced_kill_value > 0:
+            self._prove_deeper(m, out)
         return out
 
     def _reply(self, child: sim.State) -> Deep:
@@ -295,24 +297,10 @@ class Searcher:
         leaves: dict[tuple[int, int], tuple[int, Timeline | None, int]] = {}
 
         def leaf(a: int, b: int) -> tuple[int, Timeline | None, int]:
-            """(capped own survivability, timeline or None if opponent died, opp bit)."""
             found = leaves.get((a, b))
-            if found is not None:
-                return found
-            if self.deadline.soft():
-                raise _DeadlineError
-            state = sim.step(child, self._joint(a, b))
-            me_leaf, opp_leaf = state.agents[self.me], state.agents[self.opp]
-            if not me_leaf.alive:
-                found = (0, None, 0)
-            elif not opp_leaf.alive:
-                found = (p.theta, None, 0)
-            else:
-                tl = self.cache.get(state)
-                mine_bit, opp_bit = bits.bit(me_leaf.pos), bits.bit(opp_leaf.pos)
-                s = survivability(tl, mine_bit, opp_bit, p.k_defend)
-                found = (min(s, p.theta), tl, opp_bit)
-            leaves[(a, b)] = found
+            if found is None:
+                found = self._leaf(sim.step(child, self._joint(a, b)))
+                leaves[(a, b)] = found
             return found
 
         best = -1
@@ -333,6 +321,61 @@ class Searcher:
                     kill = True
                     break
         return Deep(max(best, 0), kill)
+
+    def _leaf(self, state: sim.State) -> tuple[int, Timeline | None, int]:
+        """(capped own survivability, timeline or None if opponent died, opp bit)."""
+        if self.deadline.soft():
+            raise _DeadlineError
+        p = self.p
+        me_leaf, opp_leaf = state.agents[self.me], state.agents[self.opp]
+        if not me_leaf.alive:
+            return (0, None, 0)
+        if not opp_leaf.alive:
+            return (p.theta, None, 0)
+        tl = self.cache.get(state)
+        mine_bit, opp_bit = bits.bit(me_leaf.pos), bits.bit(opp_leaf.pos)
+        s = survivability(tl, mine_bit, opp_bit, p.k_defend)
+        return (min(s, p.theta), tl, opp_bit)
+
+    def _prove_deeper(self, m: Matrix, out: dict[int, Deep]) -> None:
+        """Extend the forced-kill proof to `kill_depth` joint plies. Stops at the
+        deadline and keeps whatever was proven; a proof is never partial."""
+        plies = self.p.kill_depth - 1
+        try:
+            for a, deep in out.items():
+                if deep.kill or deep.s_me == 0:
+                    continue
+                if all(self._root_forced(m, a, b, plies) for b in m.theirs):
+                    out[a] = Deep(deep.s_me, True)
+        except _DeadlineError:
+            return
+
+    def _root_forced(self, m: Matrix, a: int, b: int, plies: int) -> bool:
+        child = m.children.get((a, b))
+        if child is None:
+            return m.cells[(a, b)].alive
+        return self._forced(child, plies)
+
+    def _forced(self, state: sim.State, plies: int) -> bool:
+        """The opponent is doomed in `state` while we keep full room, or we have a
+        move that forces this within `plies` more joint moves against every reply."""
+        found = self._leaf(state)
+        if _forces(found, self.p.theta):
+            return True
+        if plies == 0 or found[0] == 0:
+            return False
+        me_agent, opp_agent = state.agents[self.me], state.agents[self.opp]
+        bomb_cells = {b.pos for b in state.bombs}
+        mine = candidate_actions(
+            state.board, me_agent.pos, me_agent.ammo, me_agent.kick, bomb_cells
+        )
+        theirs = candidate_actions(
+            state.board, opp_agent.pos, opp_agent.ammo, opp_agent.kick, bomb_cells
+        )
+        return any(
+            all(self._forced(sim.step(state, self._joint(a, b)), plies - 1) for b in theirs)
+            for a in _kill_order(mine, me_agent.pos, bomb_cells)
+        )
 
     def deepen_to(self, m: Matrix, order: list[int], depth: int) -> dict[int, int] | None:
         """Capped paranoid value of each own action `depth` joint plies deep;

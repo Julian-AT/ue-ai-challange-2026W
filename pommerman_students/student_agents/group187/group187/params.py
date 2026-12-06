@@ -35,6 +35,7 @@ class Params:
     max_depth: int = 4
     depth_growth: float = 6.0
     forced_kill_value: float = 0.5207
+    kill_depth: int = 2
 
     trap_weight: float = 0.0416
     trap_cap: int = 600
