@@ -48,7 +48,7 @@ class Params:
 
     goal_scale_far: float = -1.0
     gamma_far: float = -1.0
-    bomb_spot_discount_far: float = -1.0
+    bomb_spot_discount_far: float = 0.8
 
     opp_stats: str = "expected"
     item_prior: float = -1.0

@@ -137,6 +137,7 @@ def test_notes_explain_the_chosen_action_without_changing_it():
 
 
 def test_far_weights_apply_only_when_set():
-    assert far(P) is P
+    unset = Params(goal_scale_far=-1.0, gamma_far=-1.0, bomb_spot_discount_far=-1.0)
+    assert far(unset) is unset
     tuned = far(Params(goal_scale_far=0.05, gamma_far=-1.0, bomb_spot_discount_far=0.7))
     assert (tuned.goal_scale, tuned.gamma, tuned.bomb_spot_discount) == (0.05, P.gamma, 0.7)
