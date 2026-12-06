@@ -230,7 +230,10 @@ Running, detached `screen` sessions outside the repo (scripts in
   generations, field `simple=3,frankfurt=2,snap:s7=2,vsa=1`, popsize 10,
   12 pairs per unit (1,920 games per generation). Checkpoints in
   `arena/results/tune/t3/`; rerunning resumes.
-- `g187c`: waits for `g187b`, then resumes the Docker round robin
+- `g187c`: waits for `g187b`, runs the S8 gate (`arena.suite`, seed base
+  3,500,000, held out from tuning: CMA-ES mean, x8 and x7 each against S7
+  100 pairs, frankfurt 50, simple 25, eisenach 25, into
+  `confirm/t3_{mean,x8,x7}.jsonl`), then resumes the Docker round robin
   (hakozaki, jasek; 25 pairs, 50 among hakozaki, jasek and S7). It was
   stopped at 249 of 1,600 games because hakozaki games ran at about 220
   per hour and would have pushed S8 past the Round 1 deadline. It resumes
