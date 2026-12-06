@@ -73,6 +73,13 @@ AGENTS = (
         "Runs single-threaded here and is adapted from team play, so it is weaker than in the "
         "competition.",
     ),
+    Agent(
+        "eisenach",
+        "Eisenach (Görög)",
+        "external",
+        "Second at the NeurIPS 2018 Pommerman team competition (C++, tree search to about "
+        "depth 2, 100 ms clock). Built from the source of its 2018 image; adapted from team play.",
+    ),
     Agent("snap:s1", "G187 S1", "ours", "Safe item farmer: survivability tiers, no attack."),
     Agent("snap:s3", "G187 S3", "ours", "Adds the joint 6x6 matrix and the depth-2 search."),
     Agent("snap:s4", "G187 S4", "ours", "Adds the hunt schedule and deadlock breaking."),
