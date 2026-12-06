@@ -8,6 +8,7 @@ experiments instead.
 """
 
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -115,6 +116,15 @@ def matrix_json(matrix: list[GameResult]) -> dict[str, Any]:
     return {"agents": specs, "cells": cells}
 
 
+def finished(files: tuple[str, ...]) -> str | None:
+    """Day the last result file of an experiment was written, e.g. "6 Dec"."""
+    times = [(RESULTS_DIR / f).stat().st_mtime for f in files if (RESULTS_DIR / f).exists()]
+    if not times:
+        return None
+    day = date.fromtimestamp(max(times))
+    return f"{day.day} {day:%b}"
+
+
 def experiment_json(e: Experiment) -> dict[str, Any]:
     everything = results_from(e.files, None)
     rows = []
@@ -138,6 +148,7 @@ def experiment_json(e: Experiment) -> dict[str, Any]:
         "question": e.question,
         "decision": e.decision,
         "finding": e.finding,
+        "date": finished(e.files),
         "variants": [
             {"label": v.label, "spec": v.spec, "timeScale": v.time_scale or e.time_scale}
             for v in e.variants

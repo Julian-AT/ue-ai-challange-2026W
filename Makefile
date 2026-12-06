@@ -40,4 +40,5 @@ web-bundle:
 	$(RUN) python -m arena.webbundle
 
 paper: export
+	@! grep -l NotAvailable paper/generated/*.tex || (echo "generated numbers still n/a"; exit 1)
 	cd paper && tectonic -X compile main.tex

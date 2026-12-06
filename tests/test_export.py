@@ -1,4 +1,6 @@
 import json
+import os
+from datetime import date
 
 from arena import export
 from arena.campaign import jobs_for
@@ -56,3 +58,17 @@ def test_agents_without_games_get_no_rating():
     rows = {a["spec"]: a for a in export.agents_json(games)}
     assert rows["frankfurt"]["rating"] is None and rows["frankfurt"]["games"] == 0
     assert rows["snap:s7"]["rating"] > rows["simple"]["rating"] == 1000
+
+
+def test_finished_reports_the_newest_result_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(export, "RESULTS_DIR", tmp_path)
+    old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
+    old.write_text("")
+    new.write_text("")
+    os.utime(old, (1_700_000_000, 1_700_000_000))
+    os.utime(new, (1_733_400_000, 1_733_400_000))
+    expected = date.fromtimestamp(1_733_400_000)
+    assert export.finished(("old.jsonl", "new.jsonl", "missing.jsonl")) == (
+        f"{expected.day} {expected:%b}"
+    )
+    assert export.finished(("missing.jsonl",)) is None
