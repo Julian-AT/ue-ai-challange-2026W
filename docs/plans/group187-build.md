@@ -202,15 +202,28 @@ More opponents (user request, 2026-12-06), past competition winners:
   in `LiveGame`): its search does fixed work and takes about 180 ms per
   move emulated. Not in B9 (memory is in the container). Docker Desktop
   must be running for its games.
+- jasek (`a36478c`; Paul Jasek, 2nd NeurIPS 2019 team radio): IMPALA +
+  PBT, TF 1.14. `arena/jasek_build.sh` builds local image `g187/jasek` from
+  the author's repo (3bfb69e, no licence: weights stay in gitignored
+  `build/`) with the LFS weights fetched by URL and 2019 deps pinned. Fits
+  the move limit under Rosetta (p99 about 4 ms), so not exempt.
+  Hakozaki and Jasek share `arena/docker_agent.py` (one container pool per
+  image per worker; a dead container is dropped). Exempt agents still count
+  overruns; only the Stop replacement is skipped.
 - Not available anywhere: dypm (IBM, 3rd 2018), navocado (learning 1st),
-  skynet955 (only its action filter is public, no weights).
+  skynet955 (only its action filter is public, no weights), Yifan Zhang
+  (3rd 2019, no code found). PommerLearn needs TensorRT (NVIDIA only).
+- After the Docker round robin: check its first results for hakozaki/jasek
+  errors, `docker stats` memory, and S7's overruns in games against Docker
+  agents vs native games (VM load could cost S7 moves).
 
 Running (results in `arena/results/`, not in git), one after another:
 B1 round robin (done) -> B2 ablations -> B4 far farming -> B3 CPU speed ->
 round robin with frankfurt -> B5 kill depth -> B9 resources -> B6 depth 5
--> round robin with eisenach -> round robin with hakozaki (25 pairs, 50
-for S7, 4 workers). Background shells: bk2qdvik7, b587s2phh, b599lt7rm,
-bm1nxmrtl, b5u0ukiby, bgnax701x, bqjodfg5n. Do not run other heavy jobs meanwhile (emulated time limit).
+-> round robin with eisenach -> round robin with hakozaki and jasek (25
+pairs, 50 among hakozaki, jasek and S7; 4 workers). Background shells:
+bk2qdvik7, b587s2phh, b599lt7rm, bm1nxmrtl, b5u0ukiby, bgnax701x,
+bwd1c0qsq. Do not run other heavy jobs meanwhile (emulated time limit).
 The web build (17 s, niced) overlapped B1 once.
 
 Next:
