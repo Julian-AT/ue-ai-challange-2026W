@@ -27,7 +27,7 @@ export function HomeHighlights() {
   );
   return (
     <>
-      <div className="sticky top-[72px] z-40 mb-10 flex h-11 items-center">
+      <div className="mb-10 flex h-11 items-center">
         <div className="container overflow-x-auto">
           <Segmented options={GROUPS} value={group} onChange={setGroup} />
         </div>

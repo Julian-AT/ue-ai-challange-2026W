@@ -57,8 +57,26 @@ export function MatrixTable() {
                 </Link>
               </th>
               {order.map((c) => {
-                const s = r.spec === c.spec ? null : cell(r.spec, c.spec);
-                if (!s || s.games === 0) return <td key={c.spec} className="bg-neutral-50" />;
+                if (r.spec === c.spec) {
+                  return (
+                    <td key={c.spec} className="bg-neutral-50 text-center text-neutral-400">
+                      –
+                    </td>
+                  );
+                }
+                const s = cell(r.spec, c.spec);
+                if (!s || s.games === 0) {
+                  return (
+                    <td key={c.spec} className="p-0 text-center text-neutral-400">
+                      <Tooltip>
+                        <TooltipTrigger className="block h-full w-full cursor-default py-2.5">
+                          –
+                        </TooltipTrigger>
+                        <TooltipContent className="text-xs">Not played yet</TooltipContent>
+                      </Tooltip>
+                    </td>
+                  );
+                }
                 return (
                   <td key={c.spec} className="p-0" style={{ background: tone(s.win - s.loss) }}>
                     <Tooltip>
