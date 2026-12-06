@@ -13,10 +13,21 @@ import numpy as np
 import pommerman
 from pommerman import agents
 
-from arena.live import frame
+from arena.live import frame, start_state
 from arena.match import GameResult
 
 Frame = dict[str, Any]
+
+
+def start(seed: int) -> dict[str, Any]:
+    """The board and hidden items of a seed's game as CPython generates them."""
+    random.seed(seed)
+    np.random.seed(seed % 2**32)
+    env = pommerman.make("PommeFFACompetition-v0", [agents.BaseAgent(), agents.BaseAgent()])
+    env.reset(seed=seed)
+    state = start_state(env)
+    env.close()
+    return state
 
 
 def frames(seed: int, actions: tuple[str, str]) -> Iterator[Frame]:

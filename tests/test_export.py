@@ -47,3 +47,12 @@ def test_campaign_plays_each_variant_at_its_own_time_scale():
     scales = {job[2] for job in jobs_for(e)}
     assert scales == {2.0, 3.4, 5.0, 8.0}
     assert all(job[3] for job in jobs_for(e))
+
+
+def test_agents_without_games_get_no_rating():
+    games = [game(("snap:s7", "simple"), (True, False))] * 3 + [
+        game(("simple", "vsa"), (True, True))
+    ]
+    rows = {a["spec"]: a for a in export.agents_json(games)}
+    assert rows["frankfurt"]["rating"] is None and rows["frankfurt"]["games"] == 0
+    assert rows["snap:s7"]["rating"] > rows["simple"]["rating"] == 1000

@@ -65,6 +65,14 @@ AGENTS = (
         "Course learning agent: a small convolutional Q-network. The shipped weights "
         "barely move, so most of its games end in draws.",
     ),
+    Agent(
+        "frankfurt",
+        "Frankfurt (Görög)",
+        "external",
+        "Winner of the NeurIPS 2019 Pommerman competition (C++, depth-limited joint search). "
+        "Runs single-threaded here and is adapted from team play, so it is weaker than in the "
+        "competition.",
+    ),
     Agent("snap:s1", "G187 S1", "ours", "Safe item farmer: survivability tiers, no attack."),
     Agent("snap:s3", "G187 S3", "ours", "Adds the joint 6x6 matrix and the depth-2 search."),
     Agent("snap:s4", "G187 S4", "ours", "Adds the hunt schedule and deadlock breaking."),

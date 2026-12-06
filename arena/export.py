@@ -13,6 +13,7 @@ from typing import Any
 from arena.experiments import AGENTS, EXPERIMENTS, Experiment
 from arena.match import GameResult
 from arena.ratings import ratings
+from arena.replay import start
 from arena.runner import RESULTS_DIR, load
 from arena.stats import Summary, summarize, wilson
 
@@ -61,7 +62,8 @@ def p99_of(results: list[GameResult], spec: str) -> float:
 
 def agents_json(matrix: list[GameResult]) -> list[dict[str, Any]]:
     specs = [a.spec for a in AGENTS]
-    rated = ratings(matrix, specs, ANCHOR) if matrix else {}
+    played = [s for s in specs if any(s in r.specs for r in matrix)]
+    rated = ratings(matrix, played, ANCHOR) if ANCHOR in played else {}
     out = []
     for a in AGENTS:
         mine = [r for r in matrix if a.spec in r.specs]
@@ -129,9 +131,36 @@ def experiment_json(e: Experiment) -> dict[str, Any]:
     }
 
 
+def replays_json(matrix: list[GameResult]) -> dict[str, list[dict[str, Any]]]:
+    """Recorded games grouped by pairing: start state, actions and result."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in matrix:
+        if r.actions is None:
+            continue
+        key = "__".join(sorted(r.specs)).replace(":", "-")
+        out.setdefault(key, []).append(
+            {
+                "specs": list(r.specs),
+                "seed": r.seed,
+                "steps": r.steps,
+                "alive": list(r.alive),
+                "items": list(r.items),
+                "actions": list(r.actions),
+                **start(r.seed),
+            }
+        )
+    for games in out.values():
+        games.sort(key=lambda g: (g["seed"], g["specs"]))
+    return out
+
+
 def write(name: str, data: Any) -> None:
-    WEB_DATA.mkdir(parents=True, exist_ok=True)
-    (WEB_DATA / name).write_text(json.dumps(data, indent=1) + "\n")
+    path = WEB_DATA / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    compact = name.startswith("replays/")
+    path.write_text(
+        json.dumps(data, separators=(",", ":")) if compact else json.dumps(data, indent=1) + "\n"
+    )
 
 
 def main() -> None:
@@ -139,6 +168,16 @@ def main() -> None:
     write("agents.json", agents_json(matrix))
     write("matrix.json", matrix_json(matrix))
     write("experiments.json", [experiment_json(e) for e in EXPERIMENTS])
+    replays = replays_json(matrix)
+    for key, games in replays.items():
+        write(f"replays/{key}.json", games)
+    write(
+        "replays/index.json",
+        [
+            {"key": key, "agents": sorted(games[0]["specs"]), "games": len(games)}
+            for key, games in sorted(replays.items())
+        ],
+    )
     print(f"wrote {WEB_DATA} from {len(matrix)} matrix games")
 
 

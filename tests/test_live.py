@@ -1,12 +1,15 @@
+import json
 from pathlib import Path
 
+import pommerman
 from learning_agent import net_input
+from pommerman import agents
 
 from arena import live
 from arena.dqn_numpy import export_weights
-from arena.live import LiveGame
+from arena.live import LiveGame, set_start, start_state
 from arena.match import play_game
-from arena.replay import frames
+from arena.replay import frames, start
 
 
 def test_live_game_equals_the_arena_game_and_its_replay():
@@ -34,4 +37,23 @@ def test_numpy_dqn_plays_in_the_browser_factory(tmp_path, monkeypatch):
         actions = game.step()
         assert 0 <= actions[0] < 6
     assert game.errors == [None, None]
+    game.close()
+
+
+def test_set_start_restores_a_recorded_board():
+    recorded = start(5)
+    env = pommerman.make("PommeFFACompetition-v0", [agents.BaseAgent(), agents.BaseAgent()])
+    env.reset(seed=6)
+    assert start_state(env) != recorded
+    set_start(env, recorded)
+    assert start_state(env) == recorded
+    env.close()
+
+
+def test_frames_are_plain_json():
+    game = LiveGame(("simple", "simple"), 4)
+    while not game.done and game.steps < 60:
+        game.step()
+    text = json.dumps(game.frame())
+    assert json.loads(text) == game.frame()
     game.close()

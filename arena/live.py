@@ -21,8 +21,13 @@ from arena.zoo import make_agent
 MOVE_LIMIT_S = 0.5
 STOP = 0
 DQN_WEIGHTS = Path(__file__).parent / "dqn.npz"
+CELL = "0123456789abcd"
 
 Factory = Callable[[str, float], agents.BaseAgent]
+
+
+def _pos(position: Any) -> list[int]:
+    return [int(position[0]), int(position[1])]
 
 
 def frame(wrapped: Any) -> dict[str, Any]:
@@ -33,7 +38,7 @@ def frame(wrapped: Any) -> dict[str, Any]:
         "board": env._board.astype(int).tolist(),
         "agents": [
             {
-                "pos": list(a.position),
+                "pos": _pos(a.position),
                 "alive": bool(a.is_alive),
                 "ammo": int(a.ammo),
                 "strength": int(a.blast_strength),
@@ -43,16 +48,38 @@ def frame(wrapped: Any) -> dict[str, Any]:
         ],
         "bombs": [
             {
-                "pos": list(b.position),
+                "pos": _pos(b.position),
                 "life": int(b.life),
                 "strength": int(b.blast_strength),
                 "owner": int(b.bomber.agent_id),
-                "moving": b.moving_direction.value if b.moving_direction is not None else 0,
+                "moving": int(b.moving_direction.value) if b.moving_direction is not None else 0,
             }
             for b in env._bombs
         ],
-        "flames": [{"pos": list(f.position), "life": int(f.life)} for f in env._flames],
+        "flames": [{"pos": _pos(f.position), "life": int(f.life)} for f in env._flames],
     }
+
+
+def start_state(wrapped: Any) -> dict[str, Any]:
+    """Board (one character per cell) and hidden items right after reset."""
+    env = wrapped.unwrapped
+    return {
+        "board": "".join(CELL[int(v)] for v in env._board.ravel()),
+        "items": [[int(r), int(c), int(v)] for (r, c), v in sorted(env._items.items())],
+    }
+
+
+def set_start(wrapped: Any, state: dict[str, Any]) -> None:
+    """Overwrite the generated board and items with a recorded start state.
+
+    Needed in the browser: pommerman samples board cells from a set, and wasm
+    CPython orders sets differently (32-bit hashes), so the same seed gives
+    a different board there.
+    """
+    env = wrapped.unwrapped
+    cells = [CELL.index(ch) for ch in state["board"]]
+    env._board = np.array(cells, dtype=env._board.dtype).reshape(env._board.shape)
+    env._items = {(r, c): v for r, c, v in state["items"]}
 
 
 def browser_agent(spec: str, time_scale: float) -> agents.BaseAgent:

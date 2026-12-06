@@ -2,8 +2,9 @@
 
 import pytest
 
+from arena.live import CELL
 from arena.match import play_game
-from arena.replay import replay
+from arena.replay import replay, start
 
 
 @pytest.mark.parametrize(
@@ -26,3 +27,11 @@ def test_unrecorded_game_cannot_replay():
     result = play_game(("simple", "simple"), 1, record=False)
     with pytest.raises(ValueError):
         replay(result)
+
+
+def test_start_state_is_the_replayed_first_frame():
+    result = play_game(("simple", "vsa"), 21, record=True)
+    first = replay(result)[0]
+    state = start(21)
+    assert state["board"] == "".join(CELL[v] for row in first["board"] for v in row)
+    assert all(0 <= r < 11 and 0 <= c < 11 and 6 <= v <= 8 for r, c, v in state["items"])
