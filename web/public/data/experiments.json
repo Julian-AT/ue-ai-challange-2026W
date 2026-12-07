@@ -5,6 +5,7 @@
   "question": "Against an agent that never moves, how often do the course agents kill themselves?",
   "decision": "reference",
   "finding": "The course agents lose most of their deaths to their own bombs. A safe agent that never dies already beats them often, so safety comes first in our design.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "Very simple agent",
@@ -140,6 +141,7 @@
   "question": "Does a farmer that only avoids death, using survivability over a bomb timeline, stay alive against every course agent?",
   "decision": "adopted",
   "finding": "S1 almost never dies, but it wins only when opponents blow themselves up. Safety is solved; attacking is the next step.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "S1",
@@ -312,6 +314,7 @@
   "question": "Does a depth-2 joint search with a kill certificate add wins and avoid deaths compared with the one-step matrix alone?",
   "decision": "adopted",
   "finding": "With depth 2 the agent kills SimpleAgent more often and dies in fewer double-death trades, so depth 2 runs whenever the opponent is within five cells. Against the careful S1 it changes little: nearly every game is a draw.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "S3 with depth 2",
@@ -437,6 +440,7 @@
   "question": "Do approach goals late in the game and bounce detection turn draws into wins without new losses?",
   "decision": "adopted",
   "finding": "Wins against our own earlier versions went up, but so did losses against S3: replays showed the depth-2 search missing traps that closed three to four moves later.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "S4",
@@ -583,6 +587,7 @@
   "question": "Does a faster exact simulator, used for iterative deepening to depth 4, fix the late traps?",
   "decision": "adopted",
   "finding": "The lean simulator is 4.5x faster than the framework's forward model and identical on more than 100,000 fuzzed transitions. The time saved buys depth 4, which removed most of the trap losses.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "S5",
@@ -729,6 +734,7 @@
   "question": "Does starting a deeper iteration only when it is likely to finish keep every move under the limit at no cost in strength?",
   "decision": "adopted",
   "finding": "Same strength as S5 with a safety margin on move time.",
+  "date": "5 Dec",
   "variants": [
    {
     "label": "S6",
@@ -875,6 +881,7 @@
   "question": "Do the weights found by 13 generations of CMA-ES beat the hand-set weights on seeds the tuner never saw?",
   "decision": "adopted",
   "finding": "The distribution mean beat S6 head to head and lost nothing against the course agents, so it became S7. The single best candidate collected far more items but lost to S6: chasing items costs safety.",
+  "date": "6 Dec",
   "variants": [
    {
     "label": "CMA-ES mean",
@@ -1208,6 +1215,7 @@
   "question": "How do all agents rank when every pair plays the same seeds?",
   "decision": "reference",
   "finding": "The leaderboard's ratings come from this round robin.",
+  "date": "7 Dec",
   "variants": [
    {
     "label": "Statue",
@@ -1245,6 +1253,21 @@
     "timeScale": 3.4
    },
    {
+    "label": "Eisenach (G\u00f6r\u00f6g)",
+    "spec": "eisenach",
+    "timeScale": 3.4
+   },
+   {
+    "label": "Hakozaki (IBM)",
+    "spec": "hakozaki",
+    "timeScale": 3.4
+   },
+   {
+    "label": "Jasek",
+    "spec": "jasek",
+    "timeScale": 3.4
+   },
+   {
     "label": "G187 S1",
     "spec": "snap:s1",
     "timeScale": 3.4
@@ -1272,6 +1295,11 @@
    {
     "label": "G187 S7",
     "spec": "snap:s7",
+    "timeScale": 3.4
+   },
+   {
+    "label": "G187 S8",
+    "spec": "snap:s8",
     "timeScale": 3.4
    }
   ],
@@ -1403,6 +1431,110 @@
     "items": 0.0,
     "opponentItems": 0.0,
     "maxMoveMs": 0.36,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Statue",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 1,
+    "losses": 79,
+    "draws": 20,
+    "bothDead": 0,
+    "win": 0.01,
+    "loss": 0.79,
+    "draw": 0.2,
+    "winCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "lossCi": [
+     0.7001985069803768,
+     0.8583445046835422
+    ],
+    "items": 0.0,
+    "opponentItems": 8.85,
+    "maxMoveMs": 0.17,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Statue",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 84,
+    "draws": 12,
+    "bothDead": 1,
+    "win": 0.04,
+    "loss": 0.84,
+    "draw": 0.12,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "items": 0.0,
+    "opponentItems": 9.06,
+    "maxMoveMs": 0.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Statue",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 32,
+    "draws": 18,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.64,
+    "draw": 0.36,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.5014076201030195,
+     0.7586143703281711
+    ],
+    "items": 0.0,
+    "opponentItems": 10.34,
+    "maxMoveMs": 0.04,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Statue",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 2,
+    "draws": 48,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.04,
+    "draw": 0.96,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 0.0,
+    "opponentItems": 0.92,
+    "maxMoveMs": 0.13,
     "overruns": 0,
     "errors": 0
    },
@@ -1563,6 +1695,32 @@
     "errors": 0
    },
    {
+    "variant": "Statue",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 81,
+    "draws": 19,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.81,
+    "draw": 0.19,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7222097592919214,
+     0.8748534600729574
+    ],
+    "items": 0.0,
+    "opponentItems": 11.59,
+    "maxMoveMs": 1.06,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
     "variant": "Random",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -1689,6 +1847,110 @@
     "items": 0.05,
     "opponentItems": 0.0,
     "maxMoveMs": 1.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Random",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.03,
+    "opponentItems": 1.01,
+    "maxMoveMs": 0.1,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Random",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.01,
+    "opponentItems": 0.68,
+    "maxMoveMs": 0.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Random",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 50,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "items": 0.0,
+    "opponentItems": 0.48,
+    "maxMoveMs": 0.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Random",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 50,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "items": 0.02,
+    "opponentItems": 0.14,
+    "maxMoveMs": 0.17,
     "overruns": 0,
     "errors": 0
    },
@@ -1849,6 +2111,32 @@
     "errors": 0
    },
    {
+    "variant": "Random",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 0.06,
+    "opponentItems": 1.23,
+    "maxMoveMs": 0.12,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
     "variant": "Very simple agent",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -1975,6 +2263,110 @@
     "items": 7.48,
     "opponentItems": 0.0,
     "maxMoveMs": 7.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Very simple agent",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 95,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.04,
+    "loss": 0.95,
+    "draw": 0.01,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "items": 4.54,
+    "opponentItems": 5.53,
+    "maxMoveMs": 22.42,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Very simple agent",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 95,
+    "draws": 2,
+    "bothDead": 2,
+    "win": 0.03,
+    "loss": 0.95,
+    "draw": 0.02,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "items": 4.74,
+    "opponentItems": 5.61,
+    "maxMoveMs": 18.71,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Very simple agent",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 50,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "items": 5.44,
+    "opponentItems": 5.6,
+    "maxMoveMs": 17.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Very simple agent",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 1,
+    "losses": 48,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.02,
+    "loss": 0.96,
+    "draw": 0.02,
+    "winCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "lossCi": [
+     0.8653966212204534,
+     0.9889613473391734
+    ],
+    "items": 7.36,
+    "opponentItems": 0.78,
+    "maxMoveMs": 9.2,
     "overruns": 0,
     "errors": 0
    },
@@ -2135,6 +2527,32 @@
     "errors": 0
    },
    {
+    "variant": "Very simple agent",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 4.79,
+    "opponentItems": 7.47,
+    "maxMoveMs": 6.23,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
     "variant": "SimpleAgent",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -2261,6 +2679,110 @@
     "items": 8.64,
     "opponentItems": 0.0,
     "maxMoveMs": 6.14,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "SimpleAgent",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 91,
+    "draws": 5,
+    "bothDead": 3,
+    "win": 0.04,
+    "loss": 0.91,
+    "draw": 0.05,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.8377362530335634,
+     0.9519280048361151
+    ],
+    "items": 3.92,
+    "opponentItems": 6.83,
+    "maxMoveMs": 19.1,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "SimpleAgent",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 5,
+    "losses": 92,
+    "draws": 3,
+    "bothDead": 3,
+    "win": 0.05,
+    "loss": 0.92,
+    "draw": 0.03,
+    "winCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "lossCi": [
+     0.8500173312059693,
+     0.9589070305141891
+    ],
+    "items": 3.91,
+    "opponentItems": 6.81,
+    "maxMoveMs": 6.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "SimpleAgent",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 43,
+    "draws": 7,
+    "bothDead": 2,
+    "win": 0.0,
+    "loss": 0.86,
+    "draw": 0.14,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.738135428014719,
+     0.9304925473797714
+    ],
+    "items": 4.7,
+    "opponentItems": 9.24,
+    "maxMoveMs": 7.73,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "SimpleAgent",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 42,
+    "draws": 8,
+    "bothDead": 3,
+    "win": 0.0,
+    "loss": 0.84,
+    "draw": 0.16,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.7148551903823401,
+     0.9166267863791231
+    ],
+    "items": 8.58,
+    "opponentItems": 1.1,
+    "maxMoveMs": 7.61,
     "overruns": 0,
     "errors": 0
    },
@@ -2421,6 +2943,32 @@
     "errors": 0
    },
    {
+    "variant": "SimpleAgent",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 3.86,
+    "opponentItems": 9.57,
+    "maxMoveMs": 9.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
     "variant": "Course MCTS",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -2548,6 +3096,110 @@
     "opponentItems": 0.0,
     "maxMoveMs": 182.24,
     "overruns": 2839,
+    "errors": 0
+   },
+   {
+    "variant": "Course MCTS",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 87,
+    "draws": 9,
+    "bothDead": 8,
+    "win": 0.04,
+    "loss": 0.87,
+    "draw": 0.09,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.7901947810519012,
+     0.9224290614158575
+    ],
+    "items": 3.1,
+    "opponentItems": 6.87,
+    "maxMoveMs": 173.71,
+    "overruns": 112,
+    "errors": 0
+   },
+   {
+    "variant": "Course MCTS",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 2,
+    "losses": 96,
+    "draws": 2,
+    "bothDead": 2,
+    "win": 0.02,
+    "loss": 0.96,
+    "draw": 0.02,
+    "winCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "lossCi": [
+     0.9016278276739262,
+     0.984336949448152
+    ],
+    "items": 3.15,
+    "opponentItems": 7.45,
+    "maxMoveMs": 161.38,
+    "overruns": 77,
+    "errors": 0
+   },
+   {
+    "variant": "Course MCTS",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 1,
+    "losses": 45,
+    "draws": 4,
+    "bothDead": 1,
+    "win": 0.02,
+    "loss": 0.9,
+    "draw": 0.08,
+    "winCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "lossCi": [
+     0.7863950966521162,
+     0.956524876008429
+    ],
+    "items": 3.68,
+    "opponentItems": 8.04,
+    "maxMoveMs": 221.22,
+    "overruns": 16,
+    "errors": 0
+   },
+   {
+    "variant": "Course MCTS",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 4,
+    "losses": 28,
+    "draws": 18,
+    "bothDead": 2,
+    "win": 0.08,
+    "loss": 0.56,
+    "draw": 0.36,
+    "winCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "lossCi": [
+     0.4230578680014353,
+     0.6883801278976466
+    ],
+    "items": 5.68,
+    "opponentItems": 1.08,
+    "maxMoveMs": 149.69,
+    "overruns": 26,
     "errors": 0
    },
    {
@@ -2707,6 +3359,32 @@
     "errors": 0
    },
    {
+    "variant": "Course MCTS",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 100,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 1.0,
+    "draw": 0.0,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "items": 2.78,
+    "opponentItems": 9.54,
+    "maxMoveMs": 163.68,
+    "overruns": 59,
+    "errors": 0
+   },
+   {
     "variant": "Course DQN",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -2833,6 +3511,110 @@
     "items": 0.0,
     "opponentItems": 6.42,
     "maxMoveMs": 5.23,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Course DQN",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 1,
+    "losses": 85,
+    "draws": 14,
+    "bothDead": 0,
+    "win": 0.01,
+    "loss": 0.85,
+    "draw": 0.14,
+    "winCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "lossCi": [
+     0.7671626666784216,
+     0.906940968088377
+    ],
+    "items": 0.0,
+    "opponentItems": 8.39,
+    "maxMoveMs": 34.65,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Course DQN",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 86,
+    "draws": 11,
+    "bothDead": 1,
+    "win": 0.03,
+    "loss": 0.86,
+    "draw": 0.11,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.7786263961619276,
+     0.914737342455351
+    ],
+    "items": 0.01,
+    "opponentItems": 8.83,
+    "maxMoveMs": 32.72,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Course DQN",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 35,
+    "draws": 15,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.7,
+    "draw": 0.3,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.562493877226366,
+     0.8089661091039063
+    ],
+    "items": 0.0,
+    "opponentItems": 10.26,
+    "maxMoveMs": 16.33,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Course DQN",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 1,
+    "draws": 49,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.02,
+    "draw": 0.98,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 0.0,
+    "opponentItems": 0.86,
+    "maxMoveMs": 4.33,
     "overruns": 0,
     "errors": 0
    },
@@ -2993,6 +3775,1696 @@
     "errors": 0
    },
    {
+    "variant": "Course DQN",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 81,
+    "draws": 19,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.81,
+    "draw": 0.19,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7222097592919214,
+     0.8748534600729574
+    ],
+    "items": 0.01,
+    "opponentItems": 11.13,
+    "maxMoveMs": 31.12,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "statue",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 79,
+    "losses": 1,
+    "draws": 20,
+    "bothDead": 0,
+    "win": 0.79,
+    "loss": 0.01,
+    "draw": 0.2,
+    "winCi": [
+     0.7001985069803768,
+     0.8583445046835422
+    ],
+    "lossCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "items": 8.85,
+    "opponentItems": 0.0,
+    "maxMoveMs": 120.13,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "random",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 1.01,
+    "opponentItems": 0.03,
+    "maxMoveMs": 12.99,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "vsa",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 95,
+    "losses": 4,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.95,
+    "loss": 0.04,
+    "draw": 0.01,
+    "winCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 5.53,
+    "opponentItems": 4.54,
+    "maxMoveMs": 141.16,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 91,
+    "losses": 4,
+    "draws": 5,
+    "bothDead": 3,
+    "win": 0.91,
+    "loss": 0.04,
+    "draw": 0.05,
+    "winCi": [
+     0.8377362530335634,
+     0.9519280048361151
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 6.83,
+    "opponentItems": 3.92,
+    "maxMoveMs": 132.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "mcts",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 87,
+    "losses": 4,
+    "draws": 9,
+    "bothDead": 8,
+    "win": 0.87,
+    "loss": 0.04,
+    "draw": 0.09,
+    "winCi": [
+     0.7901947810519012,
+     0.9224290614158575
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 6.87,
+    "opponentItems": 3.1,
+    "maxMoveMs": 138.94,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "dqn",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 85,
+    "losses": 1,
+    "draws": 14,
+    "bothDead": 0,
+    "win": 0.85,
+    "loss": 0.01,
+    "draw": 0.14,
+    "winCi": [
+     0.7671626666784216,
+     0.906940968088377
+    ],
+    "lossCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "items": 8.39,
+    "opponentItems": 0.0,
+    "maxMoveMs": 101.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 27,
+    "losses": 6,
+    "draws": 67,
+    "bothDead": 12,
+    "win": 0.27,
+    "loss": 0.06,
+    "draw": 0.67,
+    "winCi": [
+     0.1926946091766482,
+     0.3643230022623127
+    ],
+    "lossCi": [
+     0.02778574526665662,
+     0.12476968531222507
+    ],
+    "items": 5.57,
+    "opponentItems": 5.69,
+    "maxMoveMs": 144.25,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 5,
+    "losses": 7,
+    "draws": 38,
+    "bothDead": 11,
+    "win": 0.1,
+    "loss": 0.14,
+    "draw": 0.76,
+    "winCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "lossCi": [
+     0.06950745262022862,
+     0.2618645719852809
+    ],
+    "items": 7.1,
+    "opponentItems": 7.32,
+    "maxMoveMs": 135.27,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 40,
+    "losses": 0,
+    "draws": 10,
+    "bothDead": 1,
+    "win": 0.8,
+    "loss": 0.0,
+    "draw": 0.2,
+    "winCi": [
+     0.6696262789551477,
+     0.8875637005402612
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.82,
+    "opponentItems": 1.12,
+    "maxMoveMs": 94.76,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 17,
+    "losses": 4,
+    "draws": 79,
+    "bothDead": 5,
+    "win": 0.17,
+    "loss": 0.04,
+    "draw": 0.79,
+    "winCi": [
+     0.10893476059773155,
+     0.25548181233642975
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 5.17,
+    "opponentItems": 8.69,
+    "maxMoveMs": 140.65,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 6,
+    "losses": 22,
+    "draws": 72,
+    "bothDead": 3,
+    "win": 0.06,
+    "loss": 0.22,
+    "draw": 0.72,
+    "winCi": [
+     0.02778574526665662,
+     0.12476968531222507
+    ],
+    "lossCi": [
+     0.15001174503655804,
+     0.3107053471500031
+    ],
+    "items": 5.11,
+    "opponentItems": 8.32,
+    "maxMoveMs": 140.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 7,
+    "losses": 42,
+    "draws": 51,
+    "bothDead": 11,
+    "win": 0.07,
+    "loss": 0.42,
+    "draw": 0.51,
+    "winCi": [
+     0.034318824364064096,
+     0.13749671006529757
+    ],
+    "lossCi": [
+     0.327982249185113,
+     0.5179369200110473
+    ],
+    "items": 6.01,
+    "opponentItems": 7.47,
+    "maxMoveMs": 145.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 48,
+    "draws": 49,
+    "bothDead": 1,
+    "win": 0.03,
+    "loss": 0.48,
+    "draw": 0.49,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.38464384320080547,
+     0.5768359490982345
+    ],
+    "items": 6.05,
+    "opponentItems": 7.5,
+    "maxMoveMs": 144.77,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 5,
+    "losses": 46,
+    "draws": 49,
+    "bothDead": 3,
+    "win": 0.05,
+    "loss": 0.46,
+    "draw": 0.49,
+    "winCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "lossCi": [
+     0.36560643853331865,
+     0.5573531460647615
+    ],
+    "items": 5.98,
+    "opponentItems": 7.57,
+    "maxMoveMs": 144.7,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 52,
+    "draws": 44,
+    "bothDead": 4,
+    "win": 0.04,
+    "loss": 0.52,
+    "draw": 0.44,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.4231640509017654,
+     0.6153561567991945
+    ],
+    "items": 5.75,
+    "opponentItems": 8.25,
+    "maxMoveMs": 142.4,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Frankfurt (G\u00f6r\u00f6g)",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 44,
+    "draws": 52,
+    "bothDead": 5,
+    "win": 0.04,
+    "loss": 0.44,
+    "draw": 0.52,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.34671865400968327,
+     0.537720722887437
+    ],
+    "items": 5.75,
+    "opponentItems": 8.26,
+    "maxMoveMs": 142.09,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "statue",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 84,
+    "losses": 4,
+    "draws": 12,
+    "bothDead": 1,
+    "win": 0.84,
+    "loss": 0.04,
+    "draw": 0.12,
+    "winCi": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 9.06,
+    "opponentItems": 0.0,
+    "maxMoveMs": 90.23,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "random",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 0.68,
+    "opponentItems": 0.01,
+    "maxMoveMs": 7.78,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "vsa",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 95,
+    "losses": 3,
+    "draws": 2,
+    "bothDead": 2,
+    "win": 0.95,
+    "loss": 0.03,
+    "draw": 0.02,
+    "winCi": [
+     0.8882480347279118,
+     0.9784566385436864
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 5.61,
+    "opponentItems": 4.74,
+    "maxMoveMs": 89.04,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 92,
+    "losses": 5,
+    "draws": 3,
+    "bothDead": 3,
+    "win": 0.92,
+    "loss": 0.05,
+    "draw": 0.03,
+    "winCi": [
+     0.8500173312059693,
+     0.9589070305141891
+    ],
+    "lossCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "items": 6.81,
+    "opponentItems": 3.91,
+    "maxMoveMs": 90.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "mcts",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 96,
+    "losses": 2,
+    "draws": 2,
+    "bothDead": 2,
+    "win": 0.96,
+    "loss": 0.02,
+    "draw": 0.02,
+    "winCi": [
+     0.9016278276739262,
+     0.984336949448152
+    ],
+    "lossCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "items": 7.45,
+    "opponentItems": 3.15,
+    "maxMoveMs": 90.84,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "dqn",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 86,
+    "losses": 3,
+    "draws": 11,
+    "bothDead": 1,
+    "win": 0.86,
+    "loss": 0.03,
+    "draw": 0.11,
+    "winCi": [
+     0.7786263961619276,
+     0.914737342455351
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 8.83,
+    "opponentItems": 0.01,
+    "maxMoveMs": 64.25,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 6,
+    "losses": 27,
+    "draws": 67,
+    "bothDead": 12,
+    "win": 0.06,
+    "loss": 0.27,
+    "draw": 0.67,
+    "winCi": [
+     0.02778574526665662,
+     0.12476968531222507
+    ],
+    "lossCi": [
+     0.1926946091766482,
+     0.3643230022623127
+    ],
+    "items": 5.69,
+    "opponentItems": 5.57,
+    "maxMoveMs": 95.27,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 8,
+    "losses": 10,
+    "draws": 32,
+    "bothDead": 10,
+    "win": 0.16,
+    "loss": 0.2,
+    "draw": 0.64,
+    "winCi": [
+     0.08337321362087696,
+     0.2851448096176598
+    ],
+    "lossCi": [
+     0.11243629945973886,
+     0.3303737210448524
+    ],
+    "items": 6.88,
+    "opponentItems": 6.32,
+    "maxMoveMs": 93.75,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 30,
+    "losses": 4,
+    "draws": 16,
+    "bothDead": 2,
+    "win": 0.6,
+    "loss": 0.08,
+    "draw": 0.32,
+    "winCi": [
+     0.4618118910275937,
+     0.7239181021375425
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 8.2,
+    "opponentItems": 1.3,
+    "maxMoveMs": 97.57,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 11,
+    "losses": 12,
+    "draws": 77,
+    "bothDead": 8,
+    "win": 0.11,
+    "loss": 0.12,
+    "draw": 0.77,
+    "winCi": [
+     0.06254131955225126,
+     0.18631463027903022
+    ],
+    "lossCi": [
+     0.06999337365267776,
+     0.19812268002908368
+    ],
+    "items": 5.28,
+    "opponentItems": 8.91,
+    "maxMoveMs": 100.09,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 25,
+    "draws": 72,
+    "bothDead": 3,
+    "win": 0.03,
+    "loss": 0.25,
+    "draw": 0.72,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.1754509400372426,
+     0.3430464637007583
+    ],
+    "items": 5.29,
+    "opponentItems": 8.42,
+    "maxMoveMs": 98.58,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 5,
+    "losses": 52,
+    "draws": 43,
+    "bothDead": 8,
+    "win": 0.05,
+    "loss": 0.52,
+    "draw": 0.43,
+    "winCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "lossCi": [
+     0.4231640509017654,
+     0.6153561567991945
+    ],
+    "items": 5.87,
+    "opponentItems": 8.04,
+    "maxMoveMs": 97.8,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 49,
+    "draws": 48,
+    "bothDead": 3,
+    "win": 0.03,
+    "loss": 0.49,
+    "draw": 0.48,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.3942183009238615,
+     0.5865215952256586
+    ],
+    "items": 5.85,
+    "opponentItems": 7.86,
+    "maxMoveMs": 98.9,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 2,
+    "losses": 54,
+    "draws": 44,
+    "bothDead": 6,
+    "win": 0.02,
+    "loss": 0.54,
+    "draw": 0.44,
+    "winCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "lossCi": [
+     0.44264685393523856,
+     0.6343935614666815
+    ],
+    "items": 5.96,
+    "opponentItems": 8.2,
+    "maxMoveMs": 94.91,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 58,
+    "draws": 42,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.58,
+    "draw": 0.42,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.4820630799889527,
+     0.672017750814887
+    ],
+    "items": 5.98,
+    "opponentItems": 8.44,
+    "maxMoveMs": 97.19,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Eisenach (G\u00f6r\u00f6g)",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 40,
+    "draws": 56,
+    "bothDead": 6,
+    "win": 0.04,
+    "loss": 0.4,
+    "draw": 0.56,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.3093997461136028,
+     0.4979992153815976
+    ],
+    "items": 5.98,
+    "opponentItems": 8.64,
+    "maxMoveMs": 96.4,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "statue",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 32,
+    "losses": 0,
+    "draws": 18,
+    "bothDead": 1,
+    "win": 0.64,
+    "loss": 0.0,
+    "draw": 0.36,
+    "winCi": [
+     0.5014076201030195,
+     0.7586143703281711
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.34,
+    "opponentItems": 0.0,
+    "maxMoveMs": 288.05,
+    "overruns": 513,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "random",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 0.48,
+    "opponentItems": 0.0,
+    "maxMoveMs": 388.76,
+    "overruns": 40,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "vsa",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 5.6,
+    "opponentItems": 5.44,
+    "maxMoveMs": 202.35,
+    "overruns": 295,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 43,
+    "losses": 0,
+    "draws": 7,
+    "bothDead": 2,
+    "win": 0.86,
+    "loss": 0.0,
+    "draw": 0.14,
+    "winCi": [
+     0.738135428014719,
+     0.9304925473797714
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.24,
+    "opponentItems": 4.7,
+    "maxMoveMs": 334.23,
+    "overruns": 927,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "mcts",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 45,
+    "losses": 1,
+    "draws": 4,
+    "bothDead": 1,
+    "win": 0.9,
+    "loss": 0.02,
+    "draw": 0.08,
+    "winCi": [
+     0.7863950966521162,
+     0.956524876008429
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.04,
+    "opponentItems": 3.68,
+    "maxMoveMs": 863.29,
+    "overruns": 3614,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "dqn",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 35,
+    "losses": 0,
+    "draws": 15,
+    "bothDead": 1,
+    "win": 0.7,
+    "loss": 0.0,
+    "draw": 0.3,
+    "winCi": [
+     0.562493877226366,
+     0.8089661091039063
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.26,
+    "opponentItems": 0.0,
+    "maxMoveMs": 264.84,
+    "overruns": 588,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 7,
+    "losses": 5,
+    "draws": 38,
+    "bothDead": 11,
+    "win": 0.14,
+    "loss": 0.1,
+    "draw": 0.76,
+    "winCi": [
+     0.06950745262022862,
+     0.2618645719852809
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 7.32,
+    "opponentItems": 7.1,
+    "maxMoveMs": 437.45,
+    "overruns": 454,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 10,
+    "losses": 8,
+    "draws": 32,
+    "bothDead": 10,
+    "win": 0.2,
+    "loss": 0.16,
+    "draw": 0.64,
+    "winCi": [
+     0.11243629945973886,
+     0.3303737210448524
+    ],
+    "lossCi": [
+     0.08337321362087696,
+     0.2851448096176598
+    ],
+    "items": 6.32,
+    "opponentItems": 6.88,
+    "maxMoveMs": 414.12,
+    "overruns": 728,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 29,
+    "losses": 1,
+    "draws": 70,
+    "bothDead": 1,
+    "win": 0.29,
+    "loss": 0.01,
+    "draw": 0.7,
+    "winCi": [
+     0.21014706973984146,
+     0.38539074940007934
+    ],
+    "lossCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "items": 11.63,
+    "opponentItems": 1.32,
+    "maxMoveMs": 840.93,
+    "overruns": 666,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 2,
+    "losses": 3,
+    "draws": 45,
+    "bothDead": 4,
+    "win": 0.04,
+    "loss": 0.06,
+    "draw": 0.9,
+    "winCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 5.98,
+    "opponentItems": 10.66,
+    "maxMoveMs": 320.41,
+    "overruns": 2640,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 2,
+    "draws": 48,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.04,
+    "draw": 0.96,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 5.84,
+    "opponentItems": 9.92,
+    "maxMoveMs": 843.9,
+    "overruns": 2775,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 2,
+    "losses": 7,
+    "draws": 41,
+    "bothDead": 3,
+    "win": 0.04,
+    "loss": 0.14,
+    "draw": 0.82,
+    "winCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "lossCi": [
+     0.06950745262022862,
+     0.2618645719852809
+    ],
+    "items": 5.78,
+    "opponentItems": 9.3,
+    "maxMoveMs": 1802.32,
+    "overruns": 2905,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 5,
+    "draws": 45,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.1,
+    "draw": 0.9,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 5.94,
+    "opponentItems": 9.38,
+    "maxMoveMs": 356.71,
+    "overruns": 3055,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 1,
+    "losses": 5,
+    "draws": 44,
+    "bothDead": 2,
+    "win": 0.02,
+    "loss": 0.1,
+    "draw": 0.88,
+    "winCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 6.18,
+    "opponentItems": 8.68,
+    "maxMoveMs": 402.92,
+    "overruns": 1779,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 3,
+    "losses": 13,
+    "draws": 84,
+    "bothDead": 4,
+    "win": 0.03,
+    "loss": 0.13,
+    "draw": 0.84,
+    "winCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "lossCi": [
+     0.07757093858414264,
+     0.20980521894809878
+    ],
+    "items": 6.3,
+    "opponentItems": 9.81,
+    "maxMoveMs": 694.17,
+    "overruns": 624,
+    "errors": 0
+   },
+   {
+    "variant": "Hakozaki (IBM)",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 2,
+    "losses": 14,
+    "draws": 84,
+    "bothDead": 1,
+    "win": 0.02,
+    "loss": 0.14,
+    "draw": 0.84,
+    "winCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "lossCi": [
+     0.08526265754464905,
+     0.22137360383807236
+    ],
+    "items": 5.95,
+    "opponentItems": 10.48,
+    "maxMoveMs": 579.73,
+    "overruns": 720,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "statue",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 2,
+    "losses": 0,
+    "draws": 48,
+    "bothDead": 0,
+    "win": 0.04,
+    "loss": 0.0,
+    "draw": 0.96,
+    "winCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 0.92,
+    "opponentItems": 0.0,
+    "maxMoveMs": 103.6,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "random",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 0.14,
+    "opponentItems": 0.02,
+    "maxMoveMs": 87.73,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "vsa",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 48,
+    "losses": 1,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.96,
+    "loss": 0.02,
+    "draw": 0.02,
+    "winCi": [
+     0.8653966212204534,
+     0.9889613473391734
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 0.78,
+    "opponentItems": 7.36,
+    "maxMoveMs": 185.87,
+    "overruns": 1,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 42,
+    "losses": 0,
+    "draws": 8,
+    "bothDead": 3,
+    "win": 0.84,
+    "loss": 0.0,
+    "draw": 0.16,
+    "winCi": [
+     0.7148551903823401,
+     0.9166267863791231
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 1.1,
+    "opponentItems": 8.58,
+    "maxMoveMs": 100.46,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "mcts",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 28,
+    "losses": 4,
+    "draws": 18,
+    "bothDead": 2,
+    "win": 0.56,
+    "loss": 0.08,
+    "draw": 0.36,
+    "winCi": [
+     0.4230578680014353,
+     0.6883801278976466
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 1.08,
+    "opponentItems": 5.68,
+    "maxMoveMs": 103.13,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "dqn",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 1,
+    "losses": 0,
+    "draws": 49,
+    "bothDead": 0,
+    "win": 0.02,
+    "loss": 0.0,
+    "draw": 0.98,
+    "winCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 0.86,
+    "opponentItems": 0.0,
+    "maxMoveMs": 28.13,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 40,
+    "draws": 10,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.8,
+    "draw": 0.2,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.6696262789551477,
+     0.8875637005402612
+    ],
+    "items": 1.12,
+    "opponentItems": 8.82,
+    "maxMoveMs": 90.86,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 4,
+    "losses": 30,
+    "draws": 16,
+    "bothDead": 2,
+    "win": 0.08,
+    "loss": 0.6,
+    "draw": 0.32,
+    "winCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "lossCi": [
+     0.4618118910275937,
+     0.7239181021375425
+    ],
+    "items": 1.3,
+    "opponentItems": 8.2,
+    "maxMoveMs": 327.34,
+    "overruns": 9,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 1,
+    "losses": 29,
+    "draws": 70,
+    "bothDead": 1,
+    "win": 0.01,
+    "loss": 0.29,
+    "draw": 0.7,
+    "winCi": [
+     0.0017673865655472645,
+     0.0544875247609346
+    ],
+    "lossCi": [
+     0.21014706973984146,
+     0.38539074940007934
+    ],
+    "items": 1.32,
+    "opponentItems": 11.63,
+    "maxMoveMs": 147.53,
+    "overruns": 1,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 9,
+    "draws": 41,
+    "bothDead": 1,
+    "win": 0.0,
+    "loss": 0.18,
+    "draw": 0.82,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.0977008273245379,
+     0.3079631945470261
+    ],
+    "items": 1.04,
+    "opponentItems": 14.38,
+    "maxMoveMs": 102.82,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 14,
+    "draws": 36,
+    "bothDead": 2,
+    "win": 0.0,
+    "loss": 0.28,
+    "draw": 0.72,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.17474014357680362,
+     0.4166538714598967
+    ],
+    "items": 1.14,
+    "opponentItems": 13.62,
+    "maxMoveMs": 88.57,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 35,
+    "draws": 15,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.7,
+    "draw": 0.3,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.562493877226366,
+     0.8089661091039063
+    ],
+    "items": 1.26,
+    "opponentItems": 9.66,
+    "maxMoveMs": 84.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 38,
+    "draws": 12,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.76,
+    "draw": 0.24,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.6258705062480763,
+     0.8570274759812779
+    ],
+    "items": 1.16,
+    "opponentItems": 10.7,
+    "maxMoveMs": 87.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 0,
+    "losses": 36,
+    "draws": 14,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.72,
+    "draw": 0.28,
+    "winCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "lossCi": [
+     0.5833461285401034,
+     0.8252598564231963
+    ],
+    "items": 1.14,
+    "opponentItems": 10.46,
+    "maxMoveMs": 98.64,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 80,
+    "draws": 20,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.8,
+    "draw": 0.2,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7111690380734977,
+     0.8666340774409013
+    ],
+    "items": 1.01,
+    "opponentItems": 12.4,
+    "maxMoveMs": 84.56,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Jasek",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 0,
+    "losses": 82,
+    "draws": 18,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.82,
+    "draw": 0.18,
+    "winCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "lossCi": [
+     0.7333246397578691,
+     0.8829986834574896
+    ],
+    "items": 1.18,
+    "opponentItems": 12.85,
+    "maxMoveMs": 212.46,
+    "overruns": 2,
+    "errors": 0
+   },
+   {
     "variant": "G187 S1",
     "opponent": "statue",
     "timeScale": 3.4,
@@ -3150,6 +5622,110 @@
    },
    {
     "variant": "G187 S1",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 4,
+    "losses": 17,
+    "draws": 79,
+    "bothDead": 5,
+    "win": 0.04,
+    "loss": 0.17,
+    "draw": 0.79,
+    "winCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "lossCi": [
+     0.10893476059773155,
+     0.25548181233642975
+    ],
+    "items": 8.69,
+    "opponentItems": 5.17,
+    "maxMoveMs": 15.07,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 12,
+    "losses": 11,
+    "draws": 77,
+    "bothDead": 8,
+    "win": 0.12,
+    "loss": 0.11,
+    "draw": 0.77,
+    "winCi": [
+     0.06999337365267776,
+     0.19812268002908368
+    ],
+    "lossCi": [
+     0.06254131955225126,
+     0.18631463027903022
+    ],
+    "items": 8.91,
+    "opponentItems": 5.28,
+    "maxMoveMs": 24.73,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 3,
+    "losses": 2,
+    "draws": 45,
+    "bothDead": 4,
+    "win": 0.06,
+    "loss": 0.04,
+    "draw": 0.9,
+    "winCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 10.66,
+    "opponentItems": 5.98,
+    "maxMoveMs": 26.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 9,
+    "losses": 0,
+    "draws": 41,
+    "bothDead": 1,
+    "win": 0.18,
+    "loss": 0.0,
+    "draw": 0.82,
+    "winCi": [
+     0.0977008273245379,
+     0.3079631945470261
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 14.38,
+    "opponentItems": 1.04,
+    "maxMoveMs": 9.02,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
     "opponent": "snap:s3",
     "timeScale": 3.4,
     "games": 200,
@@ -3230,25 +5806,77 @@
     "variant": "G187 S1",
     "opponent": "snap:s6",
     "timeScale": 3.4,
-    "games": 130,
+    "games": 200,
     "wins": 0,
-    "losses": 32,
-    "draws": 98,
-    "bothDead": 1,
+    "losses": 47,
+    "draws": 153,
+    "bothDead": 2,
     "win": 0.0,
-    "loss": 0.24615384615384617,
-    "draw": 0.7538461538461538,
+    "loss": 0.235,
+    "draw": 0.765,
     "winCi": [
      0.0,
-     0.02870258574314712
+     0.018846005918320894
     ],
     "lossCi": [
-     0.18009686195009064,
-     0.32678291235027634
+     0.18157345326946356,
+     0.29841492986724655
     ],
-    "items": 8.985,
-    "opponentItems": 6.638,
+    "items": 9.055,
+    "opponentItems": 6.66,
     "maxMoveMs": 28.52,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 1,
+    "losses": 32,
+    "draws": 167,
+    "bothDead": 0,
+    "win": 0.005,
+    "loss": 0.16,
+    "draw": 0.835,
+    "winCi": [
+     0.0008831459893662054,
+     0.02777439986977148
+    ],
+    "lossCi": [
+     0.11567342208544587,
+     0.2171418619390124
+    ],
+    "items": 9.245,
+    "opponentItems": 6.96,
+    "maxMoveMs": 25.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S1",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 0,
+    "losses": 33,
+    "draws": 167,
+    "bothDead": 0,
+    "win": 0.0,
+    "loss": 0.165,
+    "draw": 0.835,
+    "winCi": [
+     0.0,
+     0.018846005918320894
+    ],
+    "lossCi": [
+     0.11996784122663977,
+     0.22265898273863527
+    ],
+    "items": 9.03,
+    "opponentItems": 7.855,
+    "maxMoveMs": 18.48,
     "overruns": 0,
     "errors": 0
    },
@@ -3410,6 +6038,110 @@
    },
    {
     "variant": "G187 S3",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 22,
+    "losses": 6,
+    "draws": 72,
+    "bothDead": 3,
+    "win": 0.22,
+    "loss": 0.06,
+    "draw": 0.72,
+    "winCi": [
+     0.15001174503655804,
+     0.3107053471500031
+    ],
+    "lossCi": [
+     0.02778574526665662,
+     0.12476968531222507
+    ],
+    "items": 8.32,
+    "opponentItems": 5.11,
+    "maxMoveMs": 73.63,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 25,
+    "losses": 3,
+    "draws": 72,
+    "bothDead": 3,
+    "win": 0.25,
+    "loss": 0.03,
+    "draw": 0.72,
+    "winCi": [
+     0.1754509400372426,
+     0.3430464637007583
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 8.42,
+    "opponentItems": 5.29,
+    "maxMoveMs": 59.1,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 2,
+    "losses": 0,
+    "draws": 48,
+    "bothDead": 1,
+    "win": 0.04,
+    "loss": 0.0,
+    "draw": 0.96,
+    "winCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.92,
+    "opponentItems": 5.84,
+    "maxMoveMs": 54.49,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 14,
+    "losses": 0,
+    "draws": 36,
+    "bothDead": 2,
+    "win": 0.28,
+    "loss": 0.0,
+    "draw": 0.72,
+    "winCi": [
+     0.17474014357680362,
+     0.4166538714598967
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 13.62,
+    "opponentItems": 1.14,
+    "maxMoveMs": 37.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
     "opponent": "snap:s1",
     "timeScale": 3.4,
     "games": 200,
@@ -3431,6 +6163,136 @@
     "items": 7.64,
     "opponentItems": 7.845,
     "maxMoveMs": 73.77,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 13,
+    "losses": 17,
+    "draws": 170,
+    "bothDead": 7,
+    "win": 0.065,
+    "loss": 0.085,
+    "draw": 0.85,
+    "winCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "lossCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "items": 8.635,
+    "opponentItems": 6.77,
+    "maxMoveMs": 70.27,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 10,
+    "losses": 15,
+    "draws": 175,
+    "bothDead": 1,
+    "win": 0.05,
+    "loss": 0.075,
+    "draw": 0.875,
+    "winCi": [
+     0.027382349028644986,
+     0.08957905629784384
+    ],
+    "lossCi": [
+     0.045974507057252416,
+     0.12004459797332034
+    ],
+    "items": 8.645,
+    "opponentItems": 6.765,
+    "maxMoveMs": 70.39,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 10,
+    "losses": 20,
+    "draws": 170,
+    "bothDead": 1,
+    "win": 0.05,
+    "loss": 0.1,
+    "draw": 0.85,
+    "winCi": [
+     0.027382349028644986,
+     0.08957905629784384
+    ],
+    "lossCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "items": 8.76,
+    "opponentItems": 6.825,
+    "maxMoveMs": 68.19,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 4,
+    "losses": 17,
+    "draws": 179,
+    "bothDead": 0,
+    "win": 0.02,
+    "loss": 0.085,
+    "draw": 0.895,
+    "winCi": [
+     0.007804300176394188,
+     0.050287865505193874
+    ],
+    "lossCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "items": 8.92,
+    "opponentItems": 6.965,
+    "maxMoveMs": 74.58,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S3",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 4,
+    "losses": 13,
+    "draws": 183,
+    "bothDead": 1,
+    "win": 0.02,
+    "loss": 0.065,
+    "draw": 0.915,
+    "winCi": [
+     0.007804300176394188,
+     0.050287865505193874
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 8.65,
+    "opponentItems": 7.865,
+    "maxMoveMs": 72.05,
     "overruns": 0,
     "errors": 0
    },
@@ -3592,6 +6454,110 @@
    },
    {
     "variant": "G187 S4",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 42,
+    "losses": 7,
+    "draws": 51,
+    "bothDead": 11,
+    "win": 0.42,
+    "loss": 0.07,
+    "draw": 0.51,
+    "winCi": [
+     0.327982249185113,
+     0.5179369200110473
+    ],
+    "lossCi": [
+     0.034318824364064096,
+     0.13749671006529757
+    ],
+    "items": 7.47,
+    "opponentItems": 6.01,
+    "maxMoveMs": 74.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 52,
+    "losses": 5,
+    "draws": 43,
+    "bothDead": 8,
+    "win": 0.52,
+    "loss": 0.05,
+    "draw": 0.43,
+    "winCi": [
+     0.4231640509017654,
+     0.6153561567991945
+    ],
+    "lossCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "items": 8.04,
+    "opponentItems": 5.87,
+    "maxMoveMs": 75.7,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 7,
+    "losses": 2,
+    "draws": 41,
+    "bothDead": 3,
+    "win": 0.14,
+    "loss": 0.04,
+    "draw": 0.82,
+    "winCi": [
+     0.06950745262022862,
+     0.2618645719852809
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 9.3,
+    "opponentItems": 5.78,
+    "maxMoveMs": 70.34,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 35,
+    "losses": 0,
+    "draws": 15,
+    "bothDead": 0,
+    "win": 0.7,
+    "loss": 0.0,
+    "draw": 0.3,
+    "winCi": [
+     0.562493877226366,
+     0.8089661091039063
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.66,
+    "opponentItems": 1.26,
+    "maxMoveMs": 39.41,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
     "opponent": "snap:s1",
     "timeScale": 3.4,
     "games": 200,
@@ -3613,6 +6579,136 @@
     "items": 6.63,
     "opponentItems": 9.23,
     "maxMoveMs": 73.95,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 17,
+    "losses": 13,
+    "draws": 170,
+    "bothDead": 7,
+    "win": 0.085,
+    "loss": 0.065,
+    "draw": 0.85,
+    "winCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 6.77,
+    "opponentItems": 8.635,
+    "maxMoveMs": 68.26,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 18,
+    "losses": 29,
+    "draws": 153,
+    "bothDead": 6,
+    "win": 0.09,
+    "loss": 0.145,
+    "draw": 0.765,
+    "winCi": [
+     0.05768697871453362,
+     0.13776674613848952
+    ],
+    "lossCi": [
+     0.1028928513530641,
+     0.20048781284894374
+    ],
+    "items": 7.66,
+    "opponentItems": 7.49,
+    "maxMoveMs": 74.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 20,
+    "losses": 28,
+    "draws": 152,
+    "bothDead": 3,
+    "win": 0.1,
+    "loss": 0.14,
+    "draw": 0.76,
+    "winCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "lossCi": [
+     0.09866918625271481,
+     0.19489993800847627
+    ],
+    "items": 7.745,
+    "opponentItems": 7.48,
+    "maxMoveMs": 74.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 7,
+    "losses": 35,
+    "draws": 158,
+    "bothDead": 2,
+    "win": 0.035,
+    "loss": 0.175,
+    "draw": 0.79,
+    "winCi": [
+     0.017055324637357105,
+     0.07047146086668134
+    ],
+    "lossCi": [
+     0.12860441174608936,
+     0.23364549210081922
+    ],
+    "items": 7.66,
+    "opponentItems": 7.865,
+    "maxMoveMs": 73.97,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S4",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 13,
+    "losses": 41,
+    "draws": 146,
+    "bothDead": 2,
+    "win": 0.065,
+    "loss": 0.205,
+    "draw": 0.73,
+    "winCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "lossCi": [
+     0.15486094831106376,
+     0.26625819518074556
+    ],
+    "items": 7.7,
+    "opponentItems": 8.48,
+    "maxMoveMs": 73.9,
     "overruns": 0,
     "errors": 0
    },
@@ -3774,6 +6870,110 @@
    },
    {
     "variant": "G187 S5",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 48,
+    "losses": 3,
+    "draws": 49,
+    "bothDead": 1,
+    "win": 0.48,
+    "loss": 0.03,
+    "draw": 0.49,
+    "winCi": [
+     0.38464384320080547,
+     0.5768359490982345
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 7.5,
+    "opponentItems": 6.05,
+    "maxMoveMs": 97.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 49,
+    "losses": 3,
+    "draws": 48,
+    "bothDead": 3,
+    "win": 0.49,
+    "loss": 0.03,
+    "draw": 0.48,
+    "winCi": [
+     0.3942183009238615,
+     0.5865215952256586
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 7.86,
+    "opponentItems": 5.85,
+    "maxMoveMs": 85.23,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 5,
+    "losses": 0,
+    "draws": 45,
+    "bothDead": 0,
+    "win": 0.1,
+    "loss": 0.0,
+    "draw": 0.9,
+    "winCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.38,
+    "opponentItems": 5.94,
+    "maxMoveMs": 75.68,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 38,
+    "losses": 0,
+    "draws": 12,
+    "bothDead": 0,
+    "win": 0.76,
+    "loss": 0.0,
+    "draw": 0.24,
+    "winCi": [
+     0.6258705062480763,
+     0.8570274759812779
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.7,
+    "opponentItems": 1.16,
+    "maxMoveMs": 74.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
     "opponent": "snap:s1",
     "timeScale": 3.4,
     "games": 200,
@@ -3795,6 +6995,136 @@
     "items": 6.655,
     "opponentItems": 9.035,
     "maxMoveMs": 83.26,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 15,
+    "losses": 10,
+    "draws": 175,
+    "bothDead": 1,
+    "win": 0.075,
+    "loss": 0.05,
+    "draw": 0.875,
+    "winCi": [
+     0.045974507057252416,
+     0.12004459797332034
+    ],
+    "lossCi": [
+     0.027382349028644986,
+     0.08957905629784384
+    ],
+    "items": 6.765,
+    "opponentItems": 8.645,
+    "maxMoveMs": 97.68,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 29,
+    "losses": 18,
+    "draws": 153,
+    "bothDead": 6,
+    "win": 0.145,
+    "loss": 0.09,
+    "draw": 0.765,
+    "winCi": [
+     0.1028928513530641,
+     0.20048781284894374
+    ],
+    "lossCi": [
+     0.05768697871453362,
+     0.13776674613848952
+    ],
+    "items": 7.49,
+    "opponentItems": 7.66,
+    "maxMoveMs": 101.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 15,
+    "losses": 20,
+    "draws": 165,
+    "bothDead": 2,
+    "win": 0.075,
+    "loss": 0.1,
+    "draw": 0.825,
+    "winCi": [
+     0.045974507057252416,
+     0.12004459797332034
+    ],
+    "lossCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "items": 7.44,
+    "opponentItems": 7.68,
+    "maxMoveMs": 126.3,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 12,
+    "losses": 16,
+    "draws": 172,
+    "bothDead": 1,
+    "win": 0.06,
+    "loss": 0.08,
+    "draw": 0.86,
+    "winCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "lossCi": [
+     0.04984015517626642,
+     0.12599048979512317
+    ],
+    "items": 7.535,
+    "opponentItems": 7.88,
+    "maxMoveMs": 90.93,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S5",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 11,
+    "losses": 17,
+    "draws": 172,
+    "bothDead": 1,
+    "win": 0.055,
+    "loss": 0.085,
+    "draw": 0.86,
+    "winCi": [
+     0.030985020801370097,
+     0.0957879244659355
+    ],
+    "lossCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "items": 7.735,
+    "opponentItems": 8.56,
+    "maxMoveMs": 92.4,
     "overruns": 0,
     "errors": 0
    },
@@ -3956,27 +7286,261 @@
    },
    {
     "variant": "G187 S6",
-    "opponent": "snap:s1",
+    "opponent": "frankfurt",
     "timeScale": 3.4,
-    "games": 130,
-    "wins": 32,
-    "losses": 0,
-    "draws": 98,
-    "bothDead": 1,
-    "win": 0.24615384615384617,
-    "loss": 0.0,
-    "draw": 0.7538461538461538,
+    "games": 100,
+    "wins": 46,
+    "losses": 5,
+    "draws": 49,
+    "bothDead": 3,
+    "win": 0.46,
+    "loss": 0.05,
+    "draw": 0.49,
     "winCi": [
-     0.18009686195009064,
-     0.32678291235027634
+     0.36560643853331865,
+     0.5573531460647615
+    ],
+    "lossCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "items": 7.57,
+    "opponentItems": 5.98,
+    "maxMoveMs": 76.78,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 54,
+    "losses": 2,
+    "draws": 44,
+    "bothDead": 6,
+    "win": 0.54,
+    "loss": 0.02,
+    "draw": 0.44,
+    "winCi": [
+     0.44264685393523856,
+     0.6343935614666815
+    ],
+    "lossCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "items": 8.2,
+    "opponentItems": 5.96,
+    "maxMoveMs": 78.46,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 5,
+    "losses": 1,
+    "draws": 44,
+    "bothDead": 2,
+    "win": 0.1,
+    "loss": 0.02,
+    "draw": 0.88,
+    "winCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.68,
+    "opponentItems": 6.18,
+    "maxMoveMs": 74.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 36,
+    "losses": 0,
+    "draws": 14,
+    "bothDead": 0,
+    "win": 0.72,
+    "loss": 0.0,
+    "draw": 0.28,
+    "winCi": [
+     0.5833461285401034,
+     0.8252598564231963
     ],
     "lossCi": [
      0.0,
-     0.02870258574314712
+     0.07135003417431873
     ],
-    "items": 6.638,
-    "opponentItems": 8.985,
+    "items": 10.46,
+    "opponentItems": 1.14,
+    "maxMoveMs": 73.76,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 47,
+    "losses": 0,
+    "draws": 153,
+    "bothDead": 2,
+    "win": 0.235,
+    "loss": 0.0,
+    "draw": 0.765,
+    "winCi": [
+     0.18157345326946356,
+     0.29841492986724655
+    ],
+    "lossCi": [
+     0.0,
+     0.018846005918320894
+    ],
+    "items": 6.66,
+    "opponentItems": 9.055,
     "maxMoveMs": 75.43,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 20,
+    "losses": 10,
+    "draws": 170,
+    "bothDead": 1,
+    "win": 0.1,
+    "loss": 0.05,
+    "draw": 0.85,
+    "winCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "lossCi": [
+     0.027382349028644986,
+     0.08957905629784384
+    ],
+    "items": 6.825,
+    "opponentItems": 8.76,
+    "maxMoveMs": 78.65,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 28,
+    "losses": 20,
+    "draws": 152,
+    "bothDead": 3,
+    "win": 0.14,
+    "loss": 0.1,
+    "draw": 0.76,
+    "winCi": [
+     0.09866918625271481,
+     0.19489993800847627
+    ],
+    "lossCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "items": 7.48,
+    "opponentItems": 7.745,
+    "maxMoveMs": 79.56,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 20,
+    "losses": 15,
+    "draws": 165,
+    "bothDead": 2,
+    "win": 0.1,
+    "loss": 0.075,
+    "draw": 0.825,
+    "winCi": [
+     0.06566994117157123,
+     0.14940686356308552
+    ],
+    "lossCi": [
+     0.045974507057252416,
+     0.12004459797332034
+    ],
+    "items": 7.68,
+    "opponentItems": 7.44,
+    "maxMoveMs": 79.47,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 13,
+    "losses": 18,
+    "draws": 169,
+    "bothDead": 2,
+    "win": 0.065,
+    "loss": 0.09,
+    "draw": 0.845,
+    "winCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "lossCi": [
+     0.05768697871453362,
+     0.13776674613848952
+    ],
+    "items": 7.67,
+    "opponentItems": 7.785,
+    "maxMoveMs": 90.35,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S6",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 12,
+    "losses": 12,
+    "draws": 176,
+    "bothDead": 1,
+    "win": 0.06,
+    "loss": 0.06,
+    "draw": 0.88,
+    "winCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "lossCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "items": 7.86,
+    "opponentItems": 8.595,
+    "maxMoveMs": 83.82,
     "overruns": 0,
     "errors": 0
    },
@@ -4135,6 +7699,682 @@
     "maxMoveMs": 77.8,
     "overruns": 0,
     "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 52,
+    "losses": 4,
+    "draws": 44,
+    "bothDead": 4,
+    "win": 0.52,
+    "loss": 0.04,
+    "draw": 0.44,
+    "winCi": [
+     0.4231640509017654,
+     0.6153561567991945
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 8.25,
+    "opponentItems": 5.75,
+    "maxMoveMs": 102.43,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 58,
+    "losses": 0,
+    "draws": 42,
+    "bothDead": 1,
+    "win": 0.58,
+    "loss": 0.0,
+    "draw": 0.42,
+    "winCi": [
+     0.4820630799889527,
+     0.672017750814887
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 8.44,
+    "opponentItems": 5.98,
+    "maxMoveMs": 76.24,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 13,
+    "losses": 3,
+    "draws": 84,
+    "bothDead": 4,
+    "win": 0.13,
+    "loss": 0.03,
+    "draw": 0.84,
+    "winCi": [
+     0.07757093858414264,
+     0.20980521894809878
+    ],
+    "lossCi": [
+     0.010254338223414816,
+     0.08452078080402699
+    ],
+    "items": 9.81,
+    "opponentItems": 6.3,
+    "maxMoveMs": 76.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 80,
+    "losses": 0,
+    "draws": 20,
+    "bothDead": 0,
+    "win": 0.8,
+    "loss": 0.0,
+    "draw": 0.2,
+    "winCi": [
+     0.7111690380734977,
+     0.8666340774409013
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 12.4,
+    "opponentItems": 1.01,
+    "maxMoveMs": 73.97,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 32,
+    "losses": 1,
+    "draws": 167,
+    "bothDead": 0,
+    "win": 0.16,
+    "loss": 0.005,
+    "draw": 0.835,
+    "winCi": [
+     0.11567342208544587,
+     0.2171418619390124
+    ],
+    "lossCi": [
+     0.0008831459893662054,
+     0.02777439986977148
+    ],
+    "items": 6.96,
+    "opponentItems": 9.245,
+    "maxMoveMs": 78.83,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 17,
+    "losses": 4,
+    "draws": 179,
+    "bothDead": 0,
+    "win": 0.085,
+    "loss": 0.02,
+    "draw": 0.895,
+    "winCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "lossCi": [
+     0.007804300176394188,
+     0.050287865505193874
+    ],
+    "items": 6.965,
+    "opponentItems": 8.92,
+    "maxMoveMs": 76.81,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 35,
+    "losses": 7,
+    "draws": 158,
+    "bothDead": 2,
+    "win": 0.175,
+    "loss": 0.035,
+    "draw": 0.79,
+    "winCi": [
+     0.12860441174608936,
+     0.23364549210081922
+    ],
+    "lossCi": [
+     0.017055324637357105,
+     0.07047146086668134
+    ],
+    "items": 7.865,
+    "opponentItems": 7.66,
+    "maxMoveMs": 75.21,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 16,
+    "losses": 12,
+    "draws": 172,
+    "bothDead": 1,
+    "win": 0.08,
+    "loss": 0.06,
+    "draw": 0.86,
+    "winCi": [
+     0.04984015517626642,
+     0.12599048979512317
+    ],
+    "lossCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "items": 7.88,
+    "opponentItems": 7.535,
+    "maxMoveMs": 76.43,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 18,
+    "losses": 13,
+    "draws": 169,
+    "bothDead": 2,
+    "win": 0.09,
+    "loss": 0.065,
+    "draw": 0.845,
+    "winCi": [
+     0.05768697871453362,
+     0.13776674613848952
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 7.785,
+    "opponentItems": 7.67,
+    "maxMoveMs": 78.68,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S7",
+    "opponent": "snap:s8",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 14,
+    "losses": 12,
+    "draws": 174,
+    "bothDead": 1,
+    "win": 0.07,
+    "loss": 0.06,
+    "draw": 0.87,
+    "winCi": [
+     0.04215178292291873,
+     0.11405578216683726
+    ],
+    "lossCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "items": 7.905,
+    "opponentItems": 8.505,
+    "maxMoveMs": 80.46,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "statue",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 81,
+    "losses": 0,
+    "draws": 19,
+    "bothDead": 0,
+    "win": 0.81,
+    "loss": 0.0,
+    "draw": 0.19,
+    "winCi": [
+     0.7222097592919214,
+     0.8748534600729574
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.59,
+    "opponentItems": 0.0,
+    "maxMoveMs": 73.96,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "random",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 1.23,
+    "opponentItems": 0.06,
+    "maxMoveMs": 55.77,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "vsa",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 7.47,
+    "opponentItems": 4.79,
+    "maxMoveMs": 73.82,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 9.57,
+    "opponentItems": 3.86,
+    "maxMoveMs": 76.07,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "mcts",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 100,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9630051925239981,
+     0.9999999999999999
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 9.54,
+    "opponentItems": 2.78,
+    "maxMoveMs": 74.38,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "dqn",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 81,
+    "losses": 0,
+    "draws": 19,
+    "bothDead": 0,
+    "win": 0.81,
+    "loss": 0.0,
+    "draw": 0.19,
+    "winCi": [
+     0.7222097592919214,
+     0.8748534600729574
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 11.13,
+    "opponentItems": 0.01,
+    "maxMoveMs": 74.36,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 44,
+    "losses": 4,
+    "draws": 52,
+    "bothDead": 5,
+    "win": 0.44,
+    "loss": 0.04,
+    "draw": 0.52,
+    "winCi": [
+     0.34671865400968327,
+     0.537720722887437
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 8.26,
+    "opponentItems": 5.75,
+    "maxMoveMs": 76.03,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 40,
+    "losses": 4,
+    "draws": 56,
+    "bothDead": 6,
+    "win": 0.4,
+    "loss": 0.04,
+    "draw": 0.56,
+    "winCi": [
+     0.3093997461136028,
+     0.4979992153815976
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 8.64,
+    "opponentItems": 5.98,
+    "maxMoveMs": 75.58,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "hakozaki",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 14,
+    "losses": 2,
+    "draws": 84,
+    "bothDead": 1,
+    "win": 0.14,
+    "loss": 0.02,
+    "draw": 0.84,
+    "winCi": [
+     0.08526265754464905,
+     0.22137360383807236
+    ],
+    "lossCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "items": 10.48,
+    "opponentItems": 5.95,
+    "maxMoveMs": 74.37,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "jasek",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 82,
+    "losses": 0,
+    "draws": 18,
+    "bothDead": 0,
+    "win": 0.82,
+    "loss": 0.0,
+    "draw": 0.18,
+    "winCi": [
+     0.7333246397578691,
+     0.8829986834574896
+    ],
+    "lossCi": [
+     0.0,
+     0.03699480747600191
+    ],
+    "items": 12.85,
+    "opponentItems": 1.18,
+    "maxMoveMs": 73.85,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s1",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 33,
+    "losses": 0,
+    "draws": 167,
+    "bothDead": 0,
+    "win": 0.165,
+    "loss": 0.0,
+    "draw": 0.835,
+    "winCi": [
+     0.11996784122663977,
+     0.22265898273863527
+    ],
+    "lossCi": [
+     0.0,
+     0.018846005918320894
+    ],
+    "items": 7.855,
+    "opponentItems": 9.03,
+    "maxMoveMs": 75.85,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s3",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 13,
+    "losses": 4,
+    "draws": 183,
+    "bothDead": 1,
+    "win": 0.065,
+    "loss": 0.02,
+    "draw": 0.915,
+    "winCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "lossCi": [
+     0.007804300176394188,
+     0.050287865505193874
+    ],
+    "items": 7.865,
+    "opponentItems": 8.65,
+    "maxMoveMs": 74.98,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s4",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 41,
+    "losses": 13,
+    "draws": 146,
+    "bothDead": 2,
+    "win": 0.205,
+    "loss": 0.065,
+    "draw": 0.73,
+    "winCi": [
+     0.15486094831106376,
+     0.26625819518074556
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 8.48,
+    "opponentItems": 7.7,
+    "maxMoveMs": 76.35,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s5",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 17,
+    "losses": 11,
+    "draws": 172,
+    "bothDead": 1,
+    "win": 0.085,
+    "loss": 0.055,
+    "draw": 0.86,
+    "winCi": [
+     0.05374529946985246,
+     0.13189688544235392
+    ],
+    "lossCi": [
+     0.030985020801370097,
+     0.0957879244659355
+    ],
+    "items": 8.56,
+    "opponentItems": 7.735,
+    "maxMoveMs": 77.67,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 12,
+    "losses": 12,
+    "draws": 176,
+    "bothDead": 1,
+    "win": 0.06,
+    "loss": 0.06,
+    "draw": 0.88,
+    "winCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "lossCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "items": 8.595,
+    "opponentItems": 7.86,
+    "maxMoveMs": 80.62,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "G187 S8",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 12,
+    "losses": 14,
+    "draws": 174,
+    "bothDead": 1,
+    "win": 0.06,
+    "loss": 0.07,
+    "draw": 0.87,
+    "winCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "lossCi": [
+     0.04215178292291873,
+     0.11405578216683726
+    ],
+    "items": 8.505,
+    "opponentItems": 7.905,
+    "maxMoveMs": 75.86,
+    "overruns": 0,
+    "errors": 0
    }
   ]
  },
@@ -4142,8 +8382,9 @@
   "id": "b2-ablations",
   "title": "What each component buys",
   "question": "Switch off one part of the agent at a time: how much head-to-head strength, safety and items does each part contribute?",
-  "decision": "running",
-  "finding": "",
+  "decision": "reference",
+  "finding": "Only the joint search clearly pays: without it wins minus losses per game drop by about 0.2, mostly against S7 and frankfurt. Search beyond depth 2 adds nothing measurable, and every other switch stays within noise on the pooled net result. Item goals are what collect the items (8 to 9 per game, under 1 without them). Single per-opponent gains, such as beta 0.5 against frankfurt, are what 48 comparisons produce by chance; B8 tunes those parameters on more games.",
+  "date": "6 Dec",
   "variants": [
    {
     "label": "Full agent",
@@ -4236,14 +8477,1420 @@
     "timeScale": 3.4
    }
   ],
-  "rows": []
+  "rows": [
+   {
+    "variant": "Full agent",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 9,
+    "losses": 11,
+    "draws": 100,
+    "bothDead": 0,
+    "win": 0.075,
+    "loss": 0.09166666666666666,
+    "draw": 0.8333333333333334,
+    "winCi": [
+     0.039956662006448734,
+     0.13641056839109136
+    ],
+    "lossCi": [
+     0.0519566467894248,
+     0.15670990790625097
+    ],
+    "items": 8.275,
+    "opponentItems": 8.183,
+    "maxMoveMs": 75.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Full agent",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.0,
+    "opponentItems": 3.82,
+    "maxMoveMs": 74.31,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Full agent",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 20,
+    "losses": 5,
+    "draws": 25,
+    "bothDead": 5,
+    "win": 0.4,
+    "loss": 0.1,
+    "draw": 0.5,
+    "winCi": [
+     0.2760818978624575,
+     0.5381881089724063
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 9.02,
+    "opponentItems": 6.8,
+    "maxMoveMs": 74.54,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "One step only (no joint search)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 10,
+    "losses": 33,
+    "draws": 77,
+    "bothDead": 3,
+    "win": 0.08333333333333333,
+    "loss": 0.275,
+    "draw": 0.6416666666666667,
+    "winCi": [
+     0.045893154816730314,
+     0.14662373772987763
+    ],
+    "lossCi": [
+     0.2030277984147616,
+     0.3609313235604068
+    ],
+    "items": 8.325,
+    "opponentItems": 7.833,
+    "maxMoveMs": 11.53,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "One step only (no joint search)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 49,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 1,
+    "win": 0.98,
+    "loss": 0.0,
+    "draw": 0.02,
+    "winCi": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.68,
+    "opponentItems": 3.76,
+    "maxMoveMs": 6.79,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "One step only (no joint search)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 17,
+    "losses": 11,
+    "draws": 22,
+    "bothDead": 13,
+    "win": 0.34,
+    "loss": 0.22,
+    "draw": 0.44,
+    "winCi": [
+     0.2243676963506106,
+     0.47846431458517147
+    ],
+    "lossCi": [
+     0.12753786224302288,
+     0.35241815689459555
+    ],
+    "items": 8.82,
+    "opponentItems": 6.38,
+    "maxMoveMs": 8.14,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 2",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 8,
+    "losses": 19,
+    "draws": 93,
+    "bothDead": 0,
+    "win": 0.06666666666666667,
+    "loss": 0.15833333333333333,
+    "draw": 0.775,
+    "winCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "lossCi": [
+     0.10376896007675636,
+     0.2340948918114622
+    ],
+    "items": 8.258,
+    "opponentItems": 8.125,
+    "maxMoveMs": 36.26,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 2",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.76,
+    "opponentItems": 3.76,
+    "maxMoveMs": 24.55,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 2",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 30,
+    "losses": 2,
+    "draws": 18,
+    "bothDead": 7,
+    "win": 0.6,
+    "loss": 0.04,
+    "draw": 0.36,
+    "winCi": [
+     0.4618118910275937,
+     0.7239181021375425
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 9.06,
+    "opponentItems": 6.7,
+    "maxMoveMs": 40.16,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 3",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 7,
+    "losses": 11,
+    "draws": 102,
+    "bothDead": 4,
+    "win": 0.058333333333333334,
+    "loss": 0.09166666666666666,
+    "draw": 0.85,
+    "winCi": [
+     0.02854064663137293,
+     0.1155272594680315
+    ],
+    "lossCi": [
+     0.0519566467894248,
+     0.15670990790625097
+    ],
+    "items": 8.075,
+    "opponentItems": 8.083,
+    "maxMoveMs": 73.93,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 3",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.04,
+    "opponentItems": 3.82,
+    "maxMoveMs": 46.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Search depth 3",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 21,
+    "losses": 5,
+    "draws": 24,
+    "bothDead": 5,
+    "win": 0.42,
+    "loss": 0.1,
+    "draw": 0.48,
+    "winCi": [
+     0.2937479723456693,
+     0.5576680331222217
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 8.94,
+    "opponentItems": 6.8,
+    "maxMoveMs": 74.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No kill certificate",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 3,
+    "losses": 8,
+    "draws": 109,
+    "bothDead": 0,
+    "win": 0.025,
+    "loss": 0.06666666666666667,
+    "draw": 0.9083333333333333,
+    "winCi": [
+     0.00853802009878548,
+     0.07093123740434756
+    ],
+    "lossCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "items": 8.067,
+    "opponentItems": 8.392,
+    "maxMoveMs": 76.16,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No kill certificate",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.12,
+    "opponentItems": 3.84,
+    "maxMoveMs": 75.67,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No kill certificate",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 19,
+    "losses": 4,
+    "draws": 27,
+    "bothDead": 5,
+    "win": 0.38,
+    "loss": 0.08,
+    "draw": 0.54,
+    "winCi": [
+     0.2586259584257722,
+     0.5184980497760643
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 8.92,
+    "opponentItems": 6.72,
+    "maxMoveMs": 75.18,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No attack pressure",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 2,
+    "losses": 6,
+    "draws": 112,
+    "bothDead": 1,
+    "win": 0.016666666666666666,
+    "loss": 0.05,
+    "draw": 0.9333333333333333,
+    "winCi": [
+     0.004582468541151394,
+     0.058737126812913806
+    ],
+    "lossCi": [
+     0.023114049304474235,
+     0.10480419464586234
+    ],
+    "items": 9.142,
+    "opponentItems": 7.05,
+    "maxMoveMs": 75.38,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No attack pressure",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 47,
+    "losses": 0,
+    "draws": 3,
+    "bothDead": 0,
+    "win": 0.94,
+    "loss": 0.0,
+    "draw": 0.06,
+    "winCi": [
+     0.8378265662912299,
+     0.9793854036353695
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 11.46,
+    "opponentItems": 3.9,
+    "maxMoveMs": 74.13,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No attack pressure",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 6,
+    "losses": 3,
+    "draws": 41,
+    "bothDead": 1,
+    "win": 0.12,
+    "loss": 0.06,
+    "draw": 0.82,
+    "winCi": [
+     0.05617523710624646,
+     0.23805078886623582
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 9.18,
+    "opponentItems": 5.86,
+    "maxMoveMs": 73.99,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=0",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 5,
+    "losses": 16,
+    "draws": 99,
+    "bothDead": 0,
+    "win": 0.041666666666666664,
+    "loss": 0.13333333333333333,
+    "draw": 0.825,
+    "winCi": [
+     0.017926452505837805,
+     0.0938421292954309
+    ],
+    "lossCi": [
+     0.0837653717755315,
+     0.20564949366548352
+    ],
+    "items": 8.267,
+    "opponentItems": 7.958,
+    "maxMoveMs": 76.53,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=0",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.58,
+    "opponentItems": 3.86,
+    "maxMoveMs": 74.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=0",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 26,
+    "losses": 3,
+    "draws": 21,
+    "bothDead": 8,
+    "win": 0.52,
+    "loss": 0.06,
+    "draw": 0.42,
+    "winCi": [
+     0.3851151225880844,
+     0.6520308760449429
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 9.28,
+    "opponentItems": 6.42,
+    "maxMoveMs": 74.36,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=1",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 8,
+    "losses": 7,
+    "draws": 105,
+    "bothDead": 0,
+    "win": 0.06666666666666667,
+    "loss": 0.058333333333333334,
+    "draw": 0.875,
+    "winCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "lossCi": [
+     0.02854064663137293,
+     0.1155272594680315
+    ],
+    "items": 8.2,
+    "opponentItems": 8.125,
+    "maxMoveMs": 79.37,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=1",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.72,
+    "opponentItems": 3.82,
+    "maxMoveMs": 74.0,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=1",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 31,
+    "losses": 4,
+    "draws": 15,
+    "bothDead": 5,
+    "win": 0.62,
+    "loss": 0.08,
+    "draw": 0.3,
+    "winCi": [
+     0.4815019502239357,
+     0.7413740415742278
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 9.4,
+    "opponentItems": 6.76,
+    "maxMoveMs": 74.46,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=2",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 8,
+    "losses": 4,
+    "draws": 108,
+    "bothDead": 1,
+    "win": 0.06666666666666667,
+    "loss": 0.03333333333333333,
+    "draw": 0.9,
+    "winCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "lossCi": [
+     0.013037340166920576,
+     0.0825815794852803
+    ],
+    "items": 8.2,
+    "opponentItems": 8.442,
+    "maxMoveMs": 76.58,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=2",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.96,
+    "opponentItems": 3.88,
+    "maxMoveMs": 74.24,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=2",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 21,
+    "losses": 2,
+    "draws": 27,
+    "bothDead": 5,
+    "win": 0.42,
+    "loss": 0.04,
+    "draw": 0.54,
+    "winCi": [
+     0.2937479723456693,
+     0.5576680331222217
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 9.12,
+    "opponentItems": 6.7,
+    "maxMoveMs": 78.47,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=4",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 8,
+    "losses": 3,
+    "draws": 109,
+    "bothDead": 2,
+    "win": 0.06666666666666667,
+    "loss": 0.025,
+    "draw": 0.9083333333333333,
+    "winCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "lossCi": [
+     0.00853802009878548,
+     0.07093123740434756
+    ],
+    "items": 7.892,
+    "opponentItems": 8.675,
+    "maxMoveMs": 79.37,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=4",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 49,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 0,
+    "win": 0.98,
+    "loss": 0.0,
+    "draw": 0.02,
+    "winCi": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.46,
+    "opponentItems": 3.88,
+    "maxMoveMs": 73.95,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent reach k=4",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 22,
+    "losses": 2,
+    "draws": 26,
+    "bothDead": 2,
+    "win": 0.44,
+    "loss": 0.04,
+    "draw": 0.52,
+    "winCi": [
+     0.3116198721023534,
+     0.5769421319985648
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 9.26,
+    "opponentItems": 6.74,
+    "maxMoveMs": 80.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Worst case only (beta 0)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 10,
+    "losses": 10,
+    "draws": 100,
+    "bothDead": 0,
+    "win": 0.08333333333333333,
+    "loss": 0.08333333333333333,
+    "draw": 0.8333333333333334,
+    "winCi": [
+     0.045893154816730314,
+     0.14662373772987763
+    ],
+    "lossCi": [
+     0.045893154816730314,
+     0.14662373772987763
+    ],
+    "items": 8.45,
+    "opponentItems": 8.408,
+    "maxMoveMs": 78.87,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Worst case only (beta 0)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.56,
+    "opponentItems": 4.02,
+    "maxMoveMs": 74.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Worst case only (beta 0)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 25,
+    "losses": 3,
+    "draws": 22,
+    "bothDead": 5,
+    "win": 0.5,
+    "loss": 0.06,
+    "draw": 0.44,
+    "winCi": [
+     0.36644286412332855,
+     0.6335571358766714
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 8.72,
+    "opponentItems": 6.78,
+    "maxMoveMs": 76.39,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Half average (beta 0.5)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 12,
+    "losses": 14,
+    "draws": 94,
+    "bothDead": 3,
+    "win": 0.1,
+    "loss": 0.11666666666666667,
+    "draw": 0.7833333333333333,
+    "winCi": [
+     0.058133016993107606,
+     0.16668319985163604
+    ],
+    "lossCi": [
+     0.07078052921096241,
+     0.18633501193191693
+    ],
+    "items": 8.033,
+    "opponentItems": 8.117,
+    "maxMoveMs": 95.15,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Half average (beta 0.5)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.68,
+    "opponentItems": 3.74,
+    "maxMoveMs": 74.21,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Half average (beta 0.5)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 29,
+    "losses": 1,
+    "draws": 20,
+    "bothDead": 3,
+    "win": 0.58,
+    "loss": 0.02,
+    "draw": 0.4,
+    "winCi": [
+     0.4423319668777783,
+     0.7062520276543307
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.86,
+    "opponentItems": 6.64,
+    "maxMoveMs": 85.82,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No hunt schedule",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 8,
+    "losses": 15,
+    "draws": 97,
+    "bothDead": 0,
+    "win": 0.06666666666666667,
+    "loss": 0.125,
+    "draw": 0.8083333333333333,
+    "winCi": [
+     0.03416489747129058,
+     0.12605267077718166
+    ],
+    "lossCi": [
+     0.07723428880969682,
+     0.19603091448225032
+    ],
+    "items": 8.267,
+    "opponentItems": 8.342,
+    "maxMoveMs": 95.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No hunt schedule",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.86,
+    "opponentItems": 3.8,
+    "maxMoveMs": 73.73,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No hunt schedule",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 16,
+    "losses": 4,
+    "draws": 30,
+    "bothDead": 10,
+    "win": 0.32,
+    "loss": 0.08,
+    "draw": 0.6,
+    "winCi": [
+     0.20758044093999403,
+     0.45810557136276076
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 8.94,
+    "opponentItems": 6.38,
+    "maxMoveMs": 75.35,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats as observed",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 11,
+    "losses": 14,
+    "draws": 95,
+    "bothDead": 1,
+    "win": 0.09166666666666666,
+    "loss": 0.11666666666666667,
+    "draw": 0.7916666666666666,
+    "winCi": [
+     0.0519566467894248,
+     0.15670990790625097
+    ],
+    "lossCi": [
+     0.07078052921096241,
+     0.18633501193191693
+    ],
+    "items": 8.2,
+    "opponentItems": 8.383,
+    "maxMoveMs": 79.32,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats as observed",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.9,
+    "opponentItems": 3.82,
+    "maxMoveMs": 73.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats as observed",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 26,
+    "losses": 4,
+    "draws": 20,
+    "bothDead": 5,
+    "win": 0.52,
+    "loss": 0.08,
+    "draw": 0.4,
+    "winCi": [
+     0.3851151225880844,
+     0.6520308760449429
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 8.94,
+    "opponentItems": 6.72,
+    "maxMoveMs": 75.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats at worst",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 12,
+    "losses": 14,
+    "draws": 94,
+    "bothDead": 3,
+    "win": 0.1,
+    "loss": 0.11666666666666667,
+    "draw": 0.7833333333333333,
+    "winCi": [
+     0.058133016993107606,
+     0.16668319985163604
+    ],
+    "lossCi": [
+     0.07078052921096241,
+     0.18633501193191693
+    ],
+    "items": 8.4,
+    "opponentItems": 8.392,
+    "maxMoveMs": 83.16,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats at worst",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.0,
+    "opponentItems": 3.84,
+    "maxMoveMs": 77.49,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Opponent stats at worst",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 20,
+    "losses": 4,
+    "draws": 26,
+    "bothDead": 9,
+    "win": 0.4,
+    "loss": 0.08,
+    "draw": 0.52,
+    "winCi": [
+     0.2760818978624575,
+     0.5381881089724063
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 9.14,
+    "opponentItems": 6.58,
+    "maxMoveMs": 80.13,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Fixed item prior",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 10,
+    "losses": 14,
+    "draws": 96,
+    "bothDead": 1,
+    "win": 0.08333333333333333,
+    "loss": 0.11666666666666667,
+    "draw": 0.8,
+    "winCi": [
+     0.045893154816730314,
+     0.14662373772987763
+    ],
+    "lossCi": [
+     0.07078052921096241,
+     0.18633501193191693
+    ],
+    "items": 8.067,
+    "opponentItems": 8.383,
+    "maxMoveMs": 78.7,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Fixed item prior",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.8,
+    "opponentItems": 3.7,
+    "maxMoveMs": 77.42,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Fixed item prior",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 25,
+    "losses": 2,
+    "draws": 23,
+    "bothDead": 4,
+    "win": 0.5,
+    "loss": 0.04,
+    "draw": 0.46,
+    "winCi": [
+     0.36644286412332855,
+     0.6335571358766714
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 8.72,
+    "opponentItems": 6.6,
+    "maxMoveMs": 84.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No item goals",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 6,
+    "losses": 12,
+    "draws": 102,
+    "bothDead": 0,
+    "win": 0.05,
+    "loss": 0.1,
+    "draw": 0.85,
+    "winCi": [
+     0.023114049304474235,
+     0.10480419464586234
+    ],
+    "lossCi": [
+     0.058133016993107606,
+     0.16668319985163604
+    ],
+    "items": 0.925,
+    "opponentItems": 13.025,
+    "maxMoveMs": 92.03,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No item goals",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 45,
+    "losses": 0,
+    "draws": 5,
+    "bothDead": 0,
+    "win": 0.9,
+    "loss": 0.0,
+    "draw": 0.1,
+    "winCi": [
+     0.7863950966521162,
+     0.956524876008429
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 0.32,
+    "opponentItems": 7.86,
+    "maxMoveMs": 78.99,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No item goals",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 24,
+    "losses": 0,
+    "draws": 26,
+    "bothDead": 1,
+    "win": 0.48,
+    "loss": 0.0,
+    "draw": 0.52,
+    "winCi": [
+     0.3479691239550571,
+     0.6148848774119157
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 1.0,
+    "opponentItems": 9.8,
+    "maxMoveMs": 77.28,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No deadlock breaking",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 120,
+    "wins": 10,
+    "losses": 16,
+    "draws": 94,
+    "bothDead": 3,
+    "win": 0.08333333333333333,
+    "loss": 0.13333333333333333,
+    "draw": 0.7833333333333333,
+    "winCi": [
+     0.045893154816730314,
+     0.14662373772987763
+    ],
+    "lossCi": [
+     0.0837653717755315,
+     0.20564949366548352
+    ],
+    "items": 8.108,
+    "opponentItems": 8.225,
+    "maxMoveMs": 81.9,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No deadlock breaking",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.02,
+    "opponentItems": 3.82,
+    "maxMoveMs": 75.63,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "No deadlock breaking",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 25,
+    "losses": 1,
+    "draws": 24,
+    "bothDead": 4,
+    "win": 0.5,
+    "loss": 0.02,
+    "draw": 0.48,
+    "winCi": [
+     0.36644286412332855,
+     0.6335571358766714
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.48,
+    "opponentItems": 6.28,
+    "maxMoveMs": 75.02,
+    "overruns": 0,
+    "errors": 0
+   }
+  ]
  },
  {
   "id": "b4-far-farming",
   "title": "Greedier farming away from the opponent",
   "question": "Do stronger item weights, used only while the opponent is out of contact range, add items without costing safety?",
-  "decision": "running",
-  "finding": "",
+  "decision": "adopted",
+  "finding": "Every bomb-spot variant collects more items, and none changes the pooled net result. Bomb spots 0.8 adds about 0.9 items per game against S7 and 2 against SimpleAgent (10.8 per game), with one parameter. The variants seem to lose ground against frankfurt only because the shared baseline had a lucky run there (+0.60 net, +0.30 in B2); judged alone, they score as well as S7 does. It goes into the S8 candidate, whose gate rechecks frankfurt on fresh seeds. Gamma 0.9 lowers items.",
+  "date": "6 Dec",
   "variants": [
    {
     "label": "S7 weights",
@@ -4286,14 +9933,640 @@
     "timeScale": 3.4
    }
   ],
-  "rows": []
+  "rows": [
+   {
+    "variant": "S7 weights",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 6,
+    "losses": 13,
+    "draws": 131,
+    "bothDead": 2,
+    "win": 0.04,
+    "loss": 0.08666666666666667,
+    "draw": 0.8733333333333333,
+    "winCi": [
+     0.018458908886903574,
+     0.08451453912715763
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 7.84,
+    "opponentItems": 7.793,
+    "maxMoveMs": 76.6,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 weights",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.72,
+    "opponentItems": 3.54,
+    "maxMoveMs": 74.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 weights",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 31,
+    "losses": 1,
+    "draws": 18,
+    "bothDead": 1,
+    "win": 0.62,
+    "loss": 0.02,
+    "draw": 0.36,
+    "winCi": [
+     0.4815019502239357,
+     0.7413740415742278
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.86,
+    "opponentItems": 6.3,
+    "maxMoveMs": 74.89,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.03",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 9,
+    "losses": 13,
+    "draws": 128,
+    "bothDead": 1,
+    "win": 0.06,
+    "loss": 0.08666666666666667,
+    "draw": 0.8533333333333334,
+    "winCi": [
+     0.031883682005327776,
+     0.11009092044290468
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 7.867,
+    "opponentItems": 7.873,
+    "maxMoveMs": 81.55,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.03",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.2,
+    "opponentItems": 3.58,
+    "maxMoveMs": 76.75,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.03",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 26,
+    "losses": 2,
+    "draws": 22,
+    "bothDead": 4,
+    "win": 0.52,
+    "loss": 0.04,
+    "draw": 0.44,
+    "winCi": [
+     0.3851151225880844,
+     0.6520308760449429
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 8.78,
+    "opponentItems": 6.26,
+    "maxMoveMs": 74.8,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.045",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 15,
+    "losses": 12,
+    "draws": 123,
+    "bothDead": 1,
+    "win": 0.1,
+    "loss": 0.08,
+    "draw": 0.82,
+    "winCi": [
+     0.06154083683597323,
+     0.15843607448060176
+    ],
+    "lossCi": [
+     0.0463531819392169,
+     0.13462257494318683
+    ],
+    "items": 7.793,
+    "opponentItems": 7.587,
+    "maxMoveMs": 79.2,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.045",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.36,
+    "opponentItems": 3.5,
+    "maxMoveMs": 79.1,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Goal pull 0.045",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 29,
+    "losses": 1,
+    "draws": 20,
+    "bothDead": 4,
+    "win": 0.58,
+    "loss": 0.02,
+    "draw": 0.4,
+    "winCi": [
+     0.4423319668777783,
+     0.7062520276543307
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.96,
+    "opponentItems": 6.14,
+    "maxMoveMs": 75.29,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.5",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 11,
+    "losses": 11,
+    "draws": 128,
+    "bothDead": 0,
+    "win": 0.07333333333333333,
+    "loss": 0.07333333333333333,
+    "draw": 0.8533333333333334,
+    "winCi": [
+     0.04143838680502927,
+     0.12653698526598406
+    ],
+    "lossCi": [
+     0.04143838680502927,
+     0.12653698526598406
+    ],
+    "items": 8.393,
+    "opponentItems": 7.667,
+    "maxMoveMs": 80.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.5",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.48,
+    "opponentItems": 3.58,
+    "maxMoveMs": 74.6,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.5",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 23,
+    "losses": 3,
+    "draws": 24,
+    "bothDead": 5,
+    "win": 0.46,
+    "loss": 0.06,
+    "draw": 0.48,
+    "winCi": [
+     0.3296943460178263,
+     0.5960136567161192
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 9.12,
+    "opponentItems": 5.72,
+    "maxMoveMs": 81.34,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.8",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 10,
+    "losses": 13,
+    "draws": 127,
+    "bothDead": 0,
+    "win": 0.06666666666666667,
+    "loss": 0.08666666666666667,
+    "draw": 0.8466666666666667,
+    "winCi": [
+     0.03661146073480972,
+     0.11836352652481316
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 8.693,
+    "opponentItems": 8.027,
+    "maxMoveMs": 88.79,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.8",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.8,
+    "opponentItems": 3.98,
+    "maxMoveMs": 73.85,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Bomb spots 0.8",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 24,
+    "losses": 4,
+    "draws": 22,
+    "bothDead": 3,
+    "win": 0.48,
+    "loss": 0.08,
+    "draw": 0.44,
+    "winCi": [
+     0.3479691239550571,
+     0.6148848774119157
+    ],
+    "lossCi": [
+     0.031549003255790686,
+     0.18838502545063704
+    ],
+    "items": 9.54,
+    "opponentItems": 6.18,
+    "maxMoveMs": 77.26,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.03, spots 0.5",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 6,
+    "losses": 13,
+    "draws": 131,
+    "bothDead": 1,
+    "win": 0.04,
+    "loss": 0.08666666666666667,
+    "draw": 0.8733333333333333,
+    "winCi": [
+     0.018458908886903574,
+     0.08451453912715763
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 8.587,
+    "opponentItems": 7.747,
+    "maxMoveMs": 85.29,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.03, spots 0.5",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 49,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 0,
+    "win": 0.98,
+    "loss": 0.0,
+    "draw": 0.02,
+    "winCi": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.62,
+    "opponentItems": 3.54,
+    "maxMoveMs": 75.53,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.03, spots 0.5",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 21,
+    "losses": 3,
+    "draws": 26,
+    "bothDead": 3,
+    "win": 0.42,
+    "loss": 0.06,
+    "draw": 0.52,
+    "winCi": [
+     0.2937479723456693,
+     0.5576680331222217
+    ],
+    "lossCi": [
+     0.020614596364630478,
+     0.16217343370877002
+    ],
+    "items": 9.32,
+    "opponentItems": 5.84,
+    "maxMoveMs": 76.03,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.045, spots 0.8",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 7,
+    "losses": 10,
+    "draws": 133,
+    "bothDead": 0,
+    "win": 0.04666666666666667,
+    "loss": 0.06666666666666667,
+    "draw": 0.8866666666666667,
+    "winCi": [
+     0.02278625890187786,
+     0.09318757392357377
+    ],
+    "lossCi": [
+     0.03661146073480972,
+     0.11836352652481316
+    ],
+    "items": 8.653,
+    "opponentItems": 7.913,
+    "maxMoveMs": 81.71,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.045, spots 0.8",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.28,
+    "opponentItems": 3.88,
+    "maxMoveMs": 81.97,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Pull 0.045, spots 0.8",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 25,
+    "losses": 5,
+    "draws": 20,
+    "bothDead": 3,
+    "win": 0.5,
+    "loss": 0.1,
+    "draw": 0.4,
+    "winCi": [
+     0.36644286412332855,
+     0.6335571358766714
+    ],
+    "lossCi": [
+     0.04347512399157111,
+     0.2136049033478839
+    ],
+    "items": 9.64,
+    "opponentItems": 6.08,
+    "maxMoveMs": 78.45,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Slower discount (gamma 0.9)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 7,
+    "losses": 17,
+    "draws": 126,
+    "bothDead": 2,
+    "win": 0.04666666666666667,
+    "loss": 0.11333333333333333,
+    "draw": 0.84,
+    "winCi": [
+     0.02278625890187786,
+     0.09318757392357377
+    ],
+    "lossCi": [
+     0.07197363837164525,
+     0.17400404256771052
+    ],
+    "items": 7.64,
+    "opponentItems": 8.147,
+    "maxMoveMs": 76.72,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Slower discount (gamma 0.9)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.84,
+    "opponentItems": 3.66,
+    "maxMoveMs": 85.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Slower discount (gamma 0.9)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 24,
+    "losses": 2,
+    "draws": 24,
+    "bothDead": 5,
+    "win": 0.48,
+    "loss": 0.04,
+    "draw": 0.48,
+    "winCi": [
+     0.3479691239550571,
+     0.6148848774119157
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 8.16,
+    "opponentItems": 5.7,
+    "maxMoveMs": 75.03,
+    "overruns": 0,
+    "errors": 0
+   }
+  ]
  },
  {
   "id": "b3-cpu-speed",
   "title": "Robustness to the tournament CPU",
   "question": "The i5-6400 factor of 3.4 is an estimate. How do strength and move time change if the real machine is faster or slower?",
-  "decision": "running",
-  "finding": "",
+  "decision": "reference",
+  "finding": "S7 never ran over the limit, even on a machine 8x slower than the M4 (a 62 ms limit): its longest move always stayed near half the scaled limit. Strength barely moves either: SimpleAgent loses every game at every speed, and against S6 the changes stay within noise. The 3.4x estimate does not need to be exact.",
+  "date": "6 Dec",
   "variants": [
    {
     "label": "S7 at 2.0x slower than M4",
@@ -4316,6 +10589,993 @@
     "timeScale": 8.0
    }
   ],
-  "rows": []
+  "rows": [
+   {
+    "variant": "S7 at 2.0x slower than M4",
+    "opponent": "snap:s6",
+    "timeScale": 2.0,
+    "games": 150,
+    "wins": 13,
+    "losses": 4,
+    "draws": 133,
+    "bothDead": 0,
+    "win": 0.08666666666666667,
+    "loss": 0.02666666666666667,
+    "draw": 0.8866666666666667,
+    "winCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "lossCi": [
+     0.010417772291104764,
+     0.06655490610017561
+    ],
+    "items": 8.507,
+    "opponentItems": 8.18,
+    "maxMoveMs": 132.11,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 2.0x slower than M4",
+    "opponent": "simple",
+    "timeScale": 2.0,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.32,
+    "opponentItems": 4.32,
+    "maxMoveMs": 126.22,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 3.4x slower than M4",
+    "opponent": "snap:s6",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 9,
+    "losses": 13,
+    "draws": 128,
+    "bothDead": 0,
+    "win": 0.06,
+    "loss": 0.08666666666666667,
+    "draw": 0.8533333333333334,
+    "winCi": [
+     0.031883682005327776,
+     0.11009092044290468
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 8.56,
+    "opponentItems": 7.967,
+    "maxMoveMs": 76.57,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 3.4x slower than M4",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.32,
+    "opponentItems": 4.32,
+    "maxMoveMs": 73.75,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 5.0x slower than M4",
+    "opponent": "snap:s6",
+    "timeScale": 5.0,
+    "games": 150,
+    "wins": 14,
+    "losses": 16,
+    "draws": 120,
+    "bothDead": 2,
+    "win": 0.09333333333333334,
+    "loss": 0.10666666666666667,
+    "draw": 0.8,
+    "winCi": [
+     0.056411348659597745,
+     0.15056517784558682
+    ],
+    "lossCi": [
+     0.06672979536363804,
+     0.16624750076432737
+    ],
+    "items": 8.58,
+    "opponentItems": 7.96,
+    "maxMoveMs": 55.3,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 5.0x slower than M4",
+    "opponent": "simple",
+    "timeScale": 5.0,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.32,
+    "opponentItems": 4.32,
+    "maxMoveMs": 50.49,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 8.0x slower than M4",
+    "opponent": "snap:s6",
+    "timeScale": 8.0,
+    "games": 150,
+    "wins": 16,
+    "losses": 12,
+    "draws": 122,
+    "bothDead": 5,
+    "win": 0.10666666666666667,
+    "loss": 0.08,
+    "draw": 0.8133333333333334,
+    "winCi": [
+     0.06672979536363804,
+     0.16624750076432737
+    ],
+    "lossCi": [
+     0.0463531819392169,
+     0.13462257494318683
+    ],
+    "items": 8.607,
+    "opponentItems": 7.727,
+    "maxMoveMs": 35.54,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 at 8.0x slower than M4",
+    "opponent": "simple",
+    "timeScale": 8.0,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 9.34,
+    "opponentItems": 4.36,
+    "maxMoveMs": 31.75,
+    "overruns": 0,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "id": "b5-kill-depth",
+  "title": "Deeper forced-kill proof",
+  "question": "S7 proves a forced kill two joint moves ahead. Does proving it three or four moves ahead win more games within the time limit?",
+  "decision": "rejected",
+  "finding": "Deeper proofs fit the time limit (longest move 90 ms against 147 ms) but win nothing measurable: the pooled net result changes by +0.00 at depth 3 and +0.02 at depth 4, both well within noise. S7 keeps depth 2, the cheaper proof.",
+  "date": "6 Dec",
+  "variants": [
+   {
+    "label": "Proof depth 2 (S7)",
+    "spec": "snap:x7",
+    "timeScale": 3.4
+   },
+   {
+    "label": "Proof depth 3",
+    "spec": "snap:x7@{\"kill_depth\": 3}",
+    "timeScale": 3.4
+   },
+   {
+    "label": "Proof depth 4",
+    "spec": "snap:x7@{\"kill_depth\": 4}",
+    "timeScale": 3.4
+   }
+  ],
+  "rows": [
+   {
+    "variant": "Proof depth 2 (S7)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 8,
+    "losses": 9,
+    "draws": 133,
+    "bothDead": 1,
+    "win": 0.05333333333333334,
+    "loss": 0.06,
+    "draw": 0.8866666666666667,
+    "winCi": [
+     0.027269212890132462,
+     0.1017050047467096
+    ],
+    "lossCi": [
+     0.031883682005327776,
+     0.11009092044290468
+    ],
+    "items": 7.953,
+    "opponentItems": 7.96,
+    "maxMoveMs": 80.4,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 2 (S7)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 49,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 0,
+    "win": 0.98,
+    "loss": 0.0,
+    "draw": 0.02,
+    "winCi": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.14,
+    "opponentItems": 3.6,
+    "maxMoveMs": 73.89,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 2 (S7)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 22,
+    "losses": 1,
+    "draws": 27,
+    "bothDead": 2,
+    "win": 0.44,
+    "loss": 0.02,
+    "draw": 0.54,
+    "winCi": [
+     0.3116198721023534,
+     0.5769421319985648
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 7.58,
+    "opponentItems": 5.84,
+    "maxMoveMs": 75.08,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 3",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 11,
+    "losses": 7,
+    "draws": 132,
+    "bothDead": 2,
+    "win": 0.07333333333333333,
+    "loss": 0.04666666666666667,
+    "draw": 0.88,
+    "winCi": [
+     0.04143838680502927,
+     0.12653698526598406
+    ],
+    "lossCi": [
+     0.02278625890187786,
+     0.09318757392357377
+    ],
+    "items": 7.78,
+    "opponentItems": 7.88,
+    "maxMoveMs": 82.6,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 3",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.1,
+    "opponentItems": 3.5,
+    "maxMoveMs": 77.52,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 3",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 21,
+    "losses": 2,
+    "draws": 27,
+    "bothDead": 4,
+    "win": 0.42,
+    "loss": 0.04,
+    "draw": 0.54,
+    "winCi": [
+     0.2937479723456693,
+     0.5576680331222217
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 7.76,
+    "opponentItems": 5.76,
+    "maxMoveMs": 73.84,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 4",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 14,
+    "losses": 14,
+    "draws": 122,
+    "bothDead": 0,
+    "win": 0.09333333333333334,
+    "loss": 0.09333333333333334,
+    "draw": 0.8133333333333334,
+    "winCi": [
+     0.056411348659597745,
+     0.15056517784558682
+    ],
+    "lossCi": [
+     0.056411348659597745,
+     0.15056517784558682
+    ],
+    "items": 8.0,
+    "opponentItems": 7.733,
+    "maxMoveMs": 80.34,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 4",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.02,
+    "opponentItems": 3.52,
+    "maxMoveMs": 74.05,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Proof depth 4",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 25,
+    "losses": 0,
+    "draws": 25,
+    "bothDead": 3,
+    "win": 0.5,
+    "loss": 0.0,
+    "draw": 0.5,
+    "winCi": [
+     0.36644286412332855,
+     0.6335571358766714
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 7.78,
+    "opponentItems": 5.84,
+    "maxMoveMs": 89.78,
+    "overruns": 0,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "id": "b6-depth5",
+  "title": "Search depth 5",
+  "question": "The time guard already stops deepening when the next ply would not fit. Does allowing a fifth ply win more, and does it stay within the move limit?",
+  "decision": "rejected",
+  "finding": "A fifth ply fits the limit (longest move 82 ms against 147 ms) but wins nothing measurable: the pooled net result changes by +0.02, well within noise. It matches B2, where capping the search at depth 2 or 3 cost nothing either. S7 keeps depth 4.",
+  "date": "6 Dec",
+  "variants": [
+   {
+    "label": "Depth up to 4 (S7)",
+    "spec": "snap:x7",
+    "timeScale": 3.4
+   },
+   {
+    "label": "Depth up to 5",
+    "spec": "snap:x7@{\"max_depth\": 5}",
+    "timeScale": 3.4
+   }
+  ],
+  "rows": [
+   {
+    "variant": "Depth up to 4 (S7)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 9,
+    "losses": 13,
+    "draws": 128,
+    "bothDead": 0,
+    "win": 0.06,
+    "loss": 0.08666666666666667,
+    "draw": 0.8533333333333334,
+    "winCi": [
+     0.031883682005327776,
+     0.11009092044290468
+    ],
+    "lossCi": [
+     0.05134668856955886,
+     0.1426294531242353
+    ],
+    "items": 8.107,
+    "opponentItems": 8.187,
+    "maxMoveMs": 76.54,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Depth up to 4 (S7)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.7,
+    "opponentItems": 3.42,
+    "maxMoveMs": 73.78,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Depth up to 4 (S7)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 26,
+    "losses": 0,
+    "draws": 24,
+    "bothDead": 2,
+    "win": 0.52,
+    "loss": 0.0,
+    "draw": 0.48,
+    "winCi": [
+     0.3851151225880844,
+     0.6520308760449429
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.82,
+    "opponentItems": 6.5,
+    "maxMoveMs": 90.97,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Depth up to 5",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 150,
+    "wins": 10,
+    "losses": 5,
+    "draws": 135,
+    "bothDead": 0,
+    "win": 0.06666666666666667,
+    "loss": 0.03333333333333333,
+    "draw": 0.9,
+    "winCi": [
+     0.03661146073480972,
+     0.11836352652481316
+    ],
+    "lossCi": [
+     0.014320220695575196,
+     0.07565284250709559
+    ],
+    "items": 8.12,
+    "opponentItems": 8.3,
+    "maxMoveMs": 77.28,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Depth up to 5",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.7,
+    "opponentItems": 3.38,
+    "maxMoveMs": 75.7,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "Depth up to 5",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 22,
+    "losses": 1,
+    "draws": 27,
+    "bothDead": 2,
+    "win": 0.44,
+    "loss": 0.02,
+    "draw": 0.54,
+    "winCi": [
+     0.3116198721023534,
+     0.5769421319985648
+    ],
+    "lossCi": [
+     0.0035391680889764604,
+     0.10495686471836953
+    ],
+    "items": 8.88,
+    "opponentItems": 6.32,
+    "maxMoveMs": 81.96,
+    "overruns": 0,
+    "errors": 0
+   }
+  ]
+ },
+ {
+  "id": "b8-tuning",
+  "title": "Second CMA-ES run and the S8 gate",
+  "question": "Starting from S7 with the B4 farming change, do 8 more generations of CMA-ES find better weights, and does either candidate beat S7 on held-out seeds?",
+  "decision": "adopted",
+  "finding": "The tuner's fitness stayed flat over 8 generations while its mean drifted far from S7, so the drift is noise: on held-out seeds the CMA-ES mean collects fewer items than S7 and overran the move limit 3 times. S7 with bomb spots 0.8 plays as well as S7 against every opponent and collects 0.3 to 1.2 more items per game (10.1 against SimpleAgent), so it became S8. Its 11 own deaths in 100 games against frankfurt, against 8 for S7, are within noise.",
+  "date": "7 Dec",
+  "variants": [
+   {
+    "label": "S7 (control)",
+    "spec": "snap:x7",
+    "timeScale": 3.4
+   },
+   {
+    "label": "S7 + bomb spots 0.8",
+    "spec": "snap:x8",
+    "timeScale": 3.4
+   },
+   {
+    "label": "CMA-ES mean",
+    "spec": "snap:x8@{\"beta\": 0.698, \"theta\": 35, \"k_defend\": 2, \"trap_weight\": 0.086, \"kill_value\": 0.3903, \"forced_kill_value\": 0.1186, \"approach_value\": 0.2721, \"goal_scale\": 0.0149, \"hunt_start\": 230, \"hunt_trap_boost\": 3.9986, \"k_attack\": 1, \"bomb_spot_discount\": 0.2297, \"gamma\": 0.8449}",
+    "timeScale": 3.4
+   }
+  ],
+  "rows": [
+   {
+    "variant": "S7 (control)",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 11,
+    "losses": 13,
+    "draws": 176,
+    "bothDead": 1,
+    "win": 0.055,
+    "loss": 0.065,
+    "draw": 0.88,
+    "winCi": [
+     0.030985020801370097,
+     0.0957879244659355
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 8.145,
+    "opponentItems": 8.025,
+    "maxMoveMs": 76.88,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 (control)",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 46,
+    "losses": 4,
+    "draws": 50,
+    "bothDead": 4,
+    "win": 0.46,
+    "loss": 0.04,
+    "draw": 0.5,
+    "winCi": [
+     0.36560643853331865,
+     0.5573531460647615
+    ],
+    "lossCi": [
+     0.015663050551848016,
+     0.09837217232607373
+    ],
+    "items": 8.44,
+    "opponentItems": 5.37,
+    "maxMoveMs": 74.82,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 (control)",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 49,
+    "losses": 0,
+    "draws": 1,
+    "bothDead": 0,
+    "win": 0.98,
+    "loss": 0.0,
+    "draw": 0.02,
+    "winCi": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.82,
+    "opponentItems": 4.08,
+    "maxMoveMs": 76.44,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 (control)",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 23,
+    "losses": 2,
+    "draws": 25,
+    "bothDead": 1,
+    "win": 0.46,
+    "loss": 0.04,
+    "draw": 0.5,
+    "winCi": [
+     0.3296943460178263,
+     0.5960136567161192
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 8.52,
+    "opponentItems": 5.58,
+    "maxMoveMs": 74.48,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 + bomb spots 0.8",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 10,
+    "losses": 13,
+    "draws": 177,
+    "bothDead": 1,
+    "win": 0.05,
+    "loss": 0.065,
+    "draw": 0.885,
+    "winCi": [
+     0.027382349028644986,
+     0.08957905629784384
+    ],
+    "lossCi": [
+     0.03837598764975976,
+     0.10802003749917945
+    ],
+    "items": 8.67,
+    "opponentItems": 8.005,
+    "maxMoveMs": 75.7,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 + bomb spots 0.8",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 51,
+    "losses": 2,
+    "draws": 47,
+    "bothDead": 9,
+    "win": 0.51,
+    "loss": 0.02,
+    "draw": 0.47,
+    "winCi": [
+     0.4134784047743415,
+     0.6057816990761385
+    ],
+    "lossCi": [
+     0.005501852234968185,
+     0.07001316294199365
+    ],
+    "items": 9.26,
+    "opponentItems": 6.12,
+    "maxMoveMs": 76.35,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 + bomb spots 0.8",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 10.06,
+    "opponentItems": 4.04,
+    "maxMoveMs": 75.47,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "S7 + bomb spots 0.8",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 22,
+    "losses": 2,
+    "draws": 26,
+    "bothDead": 1,
+    "win": 0.44,
+    "loss": 0.04,
+    "draw": 0.52,
+    "winCi": [
+     0.3116198721023534,
+     0.5769421319985648
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 8.82,
+    "opponentItems": 5.88,
+    "maxMoveMs": 74.25,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "CMA-ES mean",
+    "opponent": "snap:s7",
+    "timeScale": 3.4,
+    "games": 200,
+    "wins": 12,
+    "losses": 9,
+    "draws": 179,
+    "bothDead": 0,
+    "win": 0.06,
+    "loss": 0.045,
+    "draw": 0.895,
+    "winCi": [
+     0.0346518499012715,
+     0.10193263530685089
+    ],
+    "lossCi": [
+     0.023852271724704166,
+     0.08329759366096785
+    ],
+    "items": 7.43,
+    "opponentItems": 8.405,
+    "maxMoveMs": 78.09,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "CMA-ES mean",
+    "opponent": "frankfurt",
+    "timeScale": 3.4,
+    "games": 100,
+    "wins": 51,
+    "losses": 5,
+    "draws": 44,
+    "bothDead": 6,
+    "win": 0.51,
+    "loss": 0.05,
+    "draw": 0.44,
+    "winCi": [
+     0.4134784047743415,
+     0.6057816990761385
+    ],
+    "lossCi": [
+     0.02154336145631356,
+     0.11175196527208817
+    ],
+    "items": 7.77,
+    "opponentItems": 6.28,
+    "maxMoveMs": 75.49,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "CMA-ES mean",
+    "opponent": "simple",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 50,
+    "losses": 0,
+    "draws": 0,
+    "bothDead": 0,
+    "win": 1.0,
+    "loss": 0.0,
+    "draw": 0.0,
+    "winCi": [
+     0.9286499658256813,
+     1.0
+    ],
+    "lossCi": [
+     0.0,
+     0.07135003417431873
+    ],
+    "items": 8.64,
+    "opponentItems": 4.04,
+    "maxMoveMs": 73.71,
+    "overruns": 0,
+    "errors": 0
+   },
+   {
+    "variant": "CMA-ES mean",
+    "opponent": "eisenach",
+    "timeScale": 3.4,
+    "games": 50,
+    "wins": 31,
+    "losses": 2,
+    "draws": 17,
+    "bothDead": 1,
+    "win": 0.62,
+    "loss": 0.04,
+    "draw": 0.34,
+    "winCi": [
+     0.4815019502239357,
+     0.7413740415742278
+    ],
+    "lossCi": [
+     0.011038652660826577,
+     0.13460337877954667
+    ],
+    "items": 7.98,
+    "opponentItems": 6.58,
+    "maxMoveMs": 178.96,
+    "overruns": 3,
+    "errors": 0
+   }
+  ]
  }
 ]

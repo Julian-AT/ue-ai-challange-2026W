@@ -33,6 +33,14 @@ loses \SnapSEightVsFrankfurtLoss{} of \SnapSEightVsFrankfurtGames{} games, again
 \SnapSEightVsEisenachWin{} and \SnapSEightVsEisenachLoss{}, against hakozaki
 \SnapSEightVsHakozakiWin{} and \SnapSEightVsHakozakiLoss{} of \SnapSEightVsHakozakiGames{}, and
 against jasek \SnapSEightVsJasekWin{} and \SnapSEightVsJasekLoss{} of \SnapSEightVsJasekGames{}.
+Hakozaki is careful: it loses \LossHakozaki{} of all its games,
+less often than frankfurt and eisenach, and wins \HakozakiVsSimpleWin{} against
+SimpleAgent, but against frankfurt it wins only \HakozakiVsFrankfurtWin{} and loses
+\HakozakiVsFrankfurtLoss{}. Jasek beats SimpleAgent as often (\JasekVsSimpleWin{}) yet loses
+\JasekVsFrankfurtLoss{} of its games to frankfurt and collects \ItemsJasek{} power-ups per game;
+its weights were trained for team games with a living teammate. Against eisenach S8 wins fewer
+games than S7 here (\SnapSSevenVsEisenachWin{}); on the 50 gate games of B8, on other seeds, the
+two were level.
 
 \paragraph{What each component buys (B2).} Table~\ref{tab:ablations} switches off one component at a
 time against S7 and two fixed opponents.
