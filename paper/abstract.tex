@@ -1,6 +1,6 @@
 We describe the agent of group 187 for the two-player free-for-all Pommerman challenge of the JKU
 AI course, and the arena in which we tested each design decision on recorded games. The agent
-uses no learning. It tracks the opponent's hidden ammunition, blast range and kick ability, runs
+contains no learned model; its parameters were tuned offline. It tracks the opponent's hidden ammunition, blast range and kick ability, runs
 an exact port of the game's forward model, and chooses moves by a joint search over both players'
 actions in which survival is a hard constraint and value only breaks ties. In a round robin of
 \MatrixGames{} games against the course agents, four agents from past NeurIPS competitions and its

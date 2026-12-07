@@ -19,9 +19,8 @@ and \citet{gorog2020frankfurt} mix the worst and the average outcome over the op
 Statistical forward planning, with Monte Carlo tree search and rolling horizon evolution, has been
 compared on the same game \citep{perezliebana2019sfp}, and the strongest learning agents filter
 or search their actions to avoid suicide \citep{kartal2019safer,gao2019skynet}. We reuse the
-survivability measure and the mix of worst and average case. What is ours is a fast implementation
-for the two-player game, a joint search that deepens only when the agents can interact, and the
-measurement.
+survivability measure and the mix of worst and average case, and add a fast simulator, a joint
+search that deepens only when the agents can interact, and paired evaluations on recorded games.
 
 The second part of the work is measurement. A safe agent wins most games against weak opponents,
 so small differences between versions vanish in noise unless the same seeds are played from both

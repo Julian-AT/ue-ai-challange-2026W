@@ -288,6 +288,17 @@ Next (no running jobs):
 - Ideas not tried: positional play that builds traps (the draw analysis
   says escapes rarely run out), opponent modelling per opponent.
 
+Done on 2026-12-07 late evening:
+- Submission zip now holds the agent, `description.txt` and `paper.pdf`
+  (`arena/package.py`); description has the benchmark site, the repo link
+  and the AI disclosure. Stress on the shipped code: max 73.7 ms, 0
+  overruns, 129 MB.
+- Paper in the NIPS 2017 layout with three TikZ/pgfplots figures, revised
+  after a review council (Codex gpt-6-luna, Opus, Sonnet; independent
+  reviews, anonymous cross-ranking, chairman synthesis, final Codex check).
+- Site deployed to Vercel at bench.julianschmidt.cv (prebuilt locally,
+  since the fonts and the Pyodide bundle are not in git).
+
 ### Reference recipes (scratchpad copies are volatile)
 
 Survivability (dypm style, 13x13 padded int bitboards, bit = r*13 + c with

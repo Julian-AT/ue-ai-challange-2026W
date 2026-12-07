@@ -58,7 +58,7 @@ time against S7 and two fixed opponents. The first row, S7 against itself, shows
 Only the joint search clearly pays: with one step only, the agent loses far more often to S7 and
 to frankfurt. Capping the search at two or three moves leaves the pooled net result within noise,
 and so does assuming the opponent's worst-case stats. Item goals are what collect the items. With
-16 variants against three opponents, isolated gains such as $\beta = 0.5$ against frankfurt are
+17 ablations against three opponents, isolated gains such as $\beta = 0.5$ against frankfurt are
 expected by chance.
 
 \begin{table}[t]
@@ -137,8 +137,8 @@ mean of the second CMA-ES run, each against S7 and three fixed opponents.}
 \label{tab:s8}
 \end{table}
 
-\paragraph{Breaking draws in close combat (B10).} Replaying the late positions of draws against
-frankfurt and eisenach during development, we found S8 close to its opponent most of the time but
+\paragraph{Breaking draws in close combat (B10).} An informal replay of late positions in draws
+against frankfurt and eisenach, whose scripts we did not keep, found S8 close to its opponent most of the time but
 rarely in a position with a move that presses it; the limit looked positional rather than
 tactical. Experiment B10 tries three ways to win more of these games:
 a term that rewards the share of the board S8 reaches before its opponent, bombing wood for items

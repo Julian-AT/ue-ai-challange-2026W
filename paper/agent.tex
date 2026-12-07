@@ -27,7 +27,7 @@ on integer bitboards, a few microseconds per call, and is checked against a brut
 the tests. Its minimum over the opponent's replies is the safety of an action.
 
 \paragraph{Decision.} Every turn the agent scores the $6 \times 6$ matrix of joint actions. Actions
-fall into three tiers: safe (survivability above a threshold, $\theta = 42$, against every reply), risky
+fall into three tiers: safe (survivability of at least a threshold, $\theta = 42$, against every reply), risky
 (some cell remains reachable) or fatal. When the agents are at most five steps apart, the agent
 deepens the joint search to two, three and four steps with a paranoid alpha-beta search, and
 compares tiers from the deepest completed level down. Among the actions of the best tier, it plays,
@@ -38,7 +38,7 @@ pressure on the opponent, which is a kill bonus if the opponent cannot outlive t
 board and otherwise grows as its room shrinks. A kill that the joint search proves against every
 reply is played at once.
 
-\paragraph{Breaking draws.} Two careful agents can avoid each other forever. From step 521, or as
+\paragraph{Breaking draws.} Two careful agents can avoid each other until the step limit. From step 521, or as
 soon as nothing is left to farm, the agent switches from collecting items to hunting: approach and trap pressure gain weight,
 and a move that has bounced back from the same cell twice is avoided.
 

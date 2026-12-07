@@ -16,7 +16,8 @@
   \draw[flow] (export.south) -- ++(0,-0.45) -| (site.north);
   \draw[flow] (site) -- node[flowlabel, right=2pt] {replays, live games} (browser);
 \end{tikzpicture}
-\caption{From games to numbers. Every number in this paper and on the website is computed by one
-exporter from the same recorded games; replays in the browser start from the recorded board.}
+\caption{From games to numbers. Every game result in this paper and on the website is computed by one
+exporter from the saved results; from the round robin on, they also hold every action, and replays
+in the browser start from the recorded board.}
 \label{fig:pipeline}
 \end{figure}
