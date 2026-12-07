@@ -42,3 +42,22 @@ def survivability(tl: Timeline, me: int, other: int, k: int) -> int:
         alive = layers[t] & (alive | nb(alive))
         total += alive.bit_count()
     return total
+
+
+def territory(free: int, me: int, other: int) -> tuple[int, int]:
+    """Cells each agent reaches strictly first, walking only on `free` cells.
+
+    Fronts grow one step at a time; a cell both reach on the same step
+    belongs to neither.
+    """
+    mine, theirs = me, other
+    seen = me | other
+    while True:
+        grow_me = nb(mine) & free & ~seen
+        grow_them = nb(theirs) & free & ~seen
+        if not grow_me and not grow_them:
+            return mine, theirs
+        both = grow_me & grow_them
+        mine |= grow_me & ~both
+        theirs |= grow_them & ~both
+        seen |= grow_me | grow_them

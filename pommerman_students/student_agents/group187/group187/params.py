@@ -45,6 +45,7 @@ class Params:
     hunt_trap_boost: float = 3.9972
     farm_floor: float = 0.05
     bounce_limit: int = 2
+    territory_weight: float = 0.0
 
     goal_scale_far: float = -1.0
     gamma_far: float = -1.0

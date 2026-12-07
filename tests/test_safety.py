@@ -8,7 +8,7 @@ from pommerman.forward_model import ForwardModel
 
 from group187 import bits, sim
 from group187.obs import parse
-from group187.safety import spread, survivability
+from group187.safety import spread, survivability, territory
 from group187.timeline import build_timeline
 from tests import engine
 from tests.corpus import play
@@ -133,3 +133,32 @@ def test_spread_blocks_and_more_pessimism_never_helps():
             layers = spread(tl, theirs, 3)
             for t in range(HORIZON):
                 assert layers[t] & ~layers[t + 1] & ~tl.lethal[t + 1] == 0
+
+
+def _row(free_cols: range, row: int = 0) -> int:
+    out = 0
+    for c in free_cols:
+        out |= bits.BIT[row][c]
+    return out
+
+
+def test_territory_splits_a_corridor_at_the_midpoint():
+    free = _row(range(11))
+    mine, theirs = territory(free, bits.BIT[0][0], bits.BIT[0][10])
+    assert sorted(bits.cells(mine)) == [(0, c) for c in range(5)]
+    assert sorted(bits.cells(theirs)) == [(0, c) for c in range(6, 11)]
+
+
+def test_territory_behind_a_wall_belongs_to_whoever_can_walk_there():
+    free = _row(range(4)) | _row(range(5, 11))
+    mine, theirs = territory(free, bits.BIT[0][0], bits.BIT[0][6])
+    assert mine.bit_count() == 4
+    assert theirs.bit_count() == 6
+
+
+def test_territory_on_an_open_board_covers_every_reachable_cell_once():
+    mine, theirs = territory(bits.INSIDE, bits.BIT[0][0], bits.BIT[10][10])
+    assert mine & theirs == 0
+    contested = bits.INSIDE & ~(mine | theirs)
+    assert mine.bit_count() == theirs.bit_count()
+    assert all(r + c == 10 for r, c in bits.cells(contested))

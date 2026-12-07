@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from . import bits, params, planner, sim
 from .obs import View
 from .params import Params
-from .safety import survivability
+from .safety import survivability, territory
 from .timeline import Timeline, TimelineCache
 from .tracker import Tracker
 
@@ -141,6 +141,7 @@ class Searcher:
         farming = max(self.targets.values(), default=0.0) >= p.farm_floor
         self.hunting = tracker.step >= p.hunt_start or not farming
         self.trap_weight = p.trap_weight * (p.hunt_trap_boost if self.hunting else 1.0)
+        self.territory_weight = p.territory_weight if self.in_contact() else 0.0
         self._approach = self._approach_targets(view.opp_pos) if self.hunting else {}
         _merge(self.targets, self._approach)
         self._after_bomb: dict[int, float] | None = None
@@ -212,7 +213,16 @@ class Searcher:
         q += p.room_weight * min(s_me, p.room_cap) / p.room_cap
         if opp_bit:
             q += self._pressure(tl, opp_bit, me_bit)
+            if self.territory_weight:
+                q += self.territory_weight * self._territory_share(tl, me_bit, opp_bit)
         return Cell(q, s_me, True)
+
+    def _territory_share(self, tl: Timeline, me_bit: int, opp_bit: int) -> float:
+        """Our share of the cells either agent reaches first; cutting the
+        opponent off from open space leaves it fewer escapes later."""
+        mine, theirs = territory(bits.INSIDE & ~tl.blocked[0], me_bit, opp_bit)
+        total = mine.bit_count() + theirs.bit_count()
+        return mine.bit_count() / total
 
     def _pressure(self, tl: Timeline, opp_bit: int, me_bit: int) -> float:
         """Kill if the opponent cannot outlive the known bombs even without
