@@ -13,6 +13,7 @@ import {
   YAxis,
 } from "recharts";
 import { ChartContainer } from "@/components/ui/chart";
+import { barPath } from "@/lib/bar-path";
 import { pct } from "@/lib/format";
 
 export interface NetDatum {
@@ -68,13 +69,9 @@ function NetBar({ bar, row, dim }: { bar: BarShapeProps; row: Row | undefined; d
   const high = row && scale ? scale(row.high) : undefined;
   return (
     <g opacity={dim ? 0.35 : 1} style={{ transition: "opacity 120ms" }}>
-      <rect
-        x={x}
-        y={bar.y}
-        width={Math.abs(bar.width)}
-        height={bar.height}
+      <path
+        d={barPath(x, bar.y, Math.abs(bar.width), bar.height, bar.width < 0 ? "left" : "right")}
         fill={row?.color}
-        rx={1}
       />
       {low !== undefined && high !== undefined ? (
         <g stroke="var(--foreground)" strokeOpacity={0.6} strokeWidth={1}>

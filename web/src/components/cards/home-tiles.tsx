@@ -20,8 +20,7 @@ function Terraces() {
           key={i}
           d={`M0 ${380 - i * 46} C 80 ${350 - i * 52}, 170 ${400 - i * 50}, 300 ${330 - i * 48} L300 380 L0 380 Z`}
           fill="var(--brand-mint)"
-          className="animate-terrace"
-          style={{ opacity: 0.07 + i * 0.03, animationDelay: `${i * 0.4}s` }}
+          opacity={0.07 + i * 0.03}
         />
       ))}
     </svg>

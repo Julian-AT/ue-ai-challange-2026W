@@ -5,8 +5,13 @@ import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import { HighlightCard } from "@/components/site/highlight-card";
 import { agents, rated } from "@/lib/data";
 import { num, pct } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Leaderboard · G187 Arena" };
+export const metadata: Metadata = pageMetadata(
+  "Leaderboard",
+  "Bradley-Terry ratings, win, loss and draw rates, power-ups, move times and memory of 17 Pommerman agents, from course baselines to NeurIPS winners.",
+  "/leaderboard",
+);
 
 export default function LeaderboardPage() {
   const field = rated();

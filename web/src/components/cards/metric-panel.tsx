@@ -40,11 +40,14 @@ export function MetricPanel({
   id,
   href,
   pool,
+  shown,
 }: {
   metric: MetricKey;
   id?: string;
   href?: string;
   pool?: string[];
+  /** Bars drawn at first; the picker adds the rest. All when unset. */
+  shown?: number;
 }) {
   const m = METRICS[metric];
   const rows = measured(metric, pool ? agents.filter((a) => pool.includes(a.spec)) : agents);
@@ -55,6 +58,7 @@ export function MetricPanel({
       href={href}
       subtitle={m.subtitle}
       agents={rows}
+      initial={shown ? rows.slice(0, shown).map((a) => a.spec) : undefined}
       table={(sel) => ({
         columns: ["Agent", m.metric, "Games"],
         rows: rows

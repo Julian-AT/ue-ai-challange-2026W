@@ -14,10 +14,11 @@ const GROUPS = [
   { id: "opponents", label: "Opponents" },
 ];
 
-const CARDS: { key: MetricKey; color: string; href: string }[] = [
-  { key: "rating", color: "var(--brand-purple)", href: "/leaderboard" },
-  { key: "loss", color: "var(--brand-yellow)", href: "/leaderboard#safety" },
-  { key: "p99", color: "var(--brand-orange)", href: "/leaderboard#speed" },
+// Ratings print four digits per bar, so that card shows fewer bars to keep the labels inside them.
+const CARDS: { key: MetricKey; color: string; href: string; shown: number }[] = [
+  { key: "rating", color: "var(--brand-purple)", href: "/leaderboard", shown: 8 },
+  { key: "loss", color: "var(--brand-yellow)", href: "/leaderboard#safety", shown: 12 },
+  { key: "p99", color: "var(--brand-orange)", href: "/leaderboard#speed", shown: 12 },
 ];
 
 export function HomeHighlights() {
@@ -33,9 +34,9 @@ export function HomeHighlights() {
         </div>
       </div>
       <div className="container mb-16 grid gap-4 lg:mb-24 lg:grid-cols-3">
-        {CARDS.map(({ key, color, href }) => {
+        {CARDS.map(({ key, color, href, shown }) => {
           const m = METRICS[key];
-          const rows = measured(key, pool).slice(0, 12);
+          const rows = measured(key, pool).slice(0, shown);
           return (
             <div key={key} className="relative rounded-lg border p-4">
               <div className="mb-3 flex items-baseline gap-2">

@@ -9,6 +9,7 @@ import { SectionHeader } from "@/components/site/section";
 import { agentColor } from "@/lib/colors";
 import { agentBySlug, agentName, agents, experiments, matrix, slug } from "@/lib/data";
 import { num, pct } from "@/lib/format";
+import { pageMetadata } from "@/lib/site";
 import { netInterval } from "@/lib/stats";
 
 export const dynamicParams = false;
@@ -23,7 +24,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug: value } = await params;
-  return { title: `${agentBySlug(value)?.name ?? "Agent"} · G187 Arena` };
+  const agent = agentBySlug(value);
+  const name = agent?.name ?? "Agent";
+  return pageMetadata(
+    name,
+    `${name} in the G187 Pommerman benchmark: rating, results against every opponent, move times and memory.${agent?.summary ? ` ${agent.summary}` : ""}`,
+    `/agents/${value}`,
+  );
 }
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {

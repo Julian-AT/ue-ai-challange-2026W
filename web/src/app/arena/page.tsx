@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ArenaClient } from "@/components/arena/arena-client";
 import { PageTitle } from "@/components/site/section";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Arena · G187 Arena" };
+export const metadata: Metadata = pageMetadata(
+  "Arena",
+  "Watch any two Pommerman agents play live in your browser, with the same Python code as the benchmark, or replay recorded games move by move.",
+  "/arena",
+);
 
 export default function ArenaPage() {
   return (
