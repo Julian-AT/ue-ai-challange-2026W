@@ -10,8 +10,6 @@ const DOT = {
   adopted: "var(--brand-green)",
   rejected: "var(--brand-orange)",
   reference: "var(--neutral-500)",
-  running: "var(--brand-yellow)",
-  planned: "var(--neutral-400)",
 };
 
 const PLAYABLE = new Set(agents.filter((a) => a.kind !== "external").map((a) => a.spec));

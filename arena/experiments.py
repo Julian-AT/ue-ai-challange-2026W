@@ -112,7 +112,7 @@ class Variant:
     time_scale: float | None = None
 
 
-DECISIONS = ("adopted", "rejected", "reference", "running", "planned")
+DECISIONS = ("adopted", "rejected", "reference")
 
 
 @dataclass(frozen=True)

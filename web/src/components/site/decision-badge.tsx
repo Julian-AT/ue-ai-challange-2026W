@@ -5,8 +5,6 @@ const STYLE: Record<Experiment["decision"], string> = {
   adopted: "bg-brand-mint text-brand-green-dark",
   rejected: "bg-[hsl(0_100%_95%)] text-[hsl(0_70%_38%)]",
   reference: "bg-neutral-100 text-neutral-700",
-  running: "bg-brand-peach text-neutral-700",
-  planned: "bg-neutral-100 text-neutral-500",
 };
 
 export function DecisionBadge({ decision }: { decision: Experiment["decision"] }) {

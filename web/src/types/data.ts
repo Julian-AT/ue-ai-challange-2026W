@@ -52,7 +52,7 @@ export interface Experiment {
   id: string;
   title: string;
   question: string;
-  decision: "adopted" | "rejected" | "reference" | "running" | "planned";
+  decision: "adopted" | "rejected" | "reference";
   finding: string;
   date?: string;
   variants: { label: string; spec: string; timeScale: number | null }[];
