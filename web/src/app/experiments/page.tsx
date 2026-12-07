@@ -3,8 +3,13 @@ import { ExperimentCard } from "@/components/experiments/experiment-card";
 import { PageTitle } from "@/components/site/section";
 import { SideNav } from "@/components/site/side-nav";
 import { agents, experiments } from "@/lib/data";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Experiments · G187 Arena" };
+export const metadata: Metadata = pageMetadata(
+  "Experiments",
+  "Every design decision behind the G187 Pommerman agent, adopted or rejected, with its question, its games and the result per opponent.",
+  "/experiments",
+);
 
 const DOT = {
   adopted: "var(--brand-green)",

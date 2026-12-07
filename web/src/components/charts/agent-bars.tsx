@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { AgentGlyph } from "@/components/site/agent-glyph";
 import { ChartContainer } from "@/components/ui/chart";
+import { barPath } from "@/lib/bar-path";
 import type { AgentKind } from "@/types/data";
 
 export interface BarDatum {
@@ -149,16 +150,10 @@ export function AgentBars({
             const dim = hover !== null && hover !== props.index;
             const text = row ? format(row.value) : "";
             const size = Math.min(11, (props.width + 2) / (text.length * 0.62));
+            const shape = barPath(props.x, props.y, props.width, props.height, "top");
             return (
               <g opacity={dim ? 0.35 : 1} style={{ transition: "opacity 120ms" }}>
-                <rect
-                  x={props.x}
-                  y={props.y}
-                  width={props.width}
-                  height={props.height}
-                  fill={row?.color}
-                  rx={1}
-                />
+                <path d={shape} fill={row?.color} />
                 {size >= 7 ? (
                   <text
                     x={props.x + props.width / 2}
@@ -170,15 +165,7 @@ export function AgentBars({
                     {text}
                   </text>
                 ) : null}
-                {row?.hatched ? (
-                  <rect
-                    x={props.x}
-                    y={props.y}
-                    width={props.width}
-                    height={props.height}
-                    fill="url(#checker)"
-                  />
-                ) : null}
+                {row?.hatched ? <path d={shape} fill="url(#checker)" /> : null}
               </g>
             );
           }}

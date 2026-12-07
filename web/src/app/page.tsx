@@ -86,7 +86,11 @@ export default function Home() {
             <div className="flex flex-col gap-8">
               <CardTabs
                 tabs={[
-                  { id: "rating", label: "Arena rating", content: <MetricPanel metric="rating" /> },
+                  {
+                    id: "rating",
+                    label: "Arena rating",
+                    content: <MetricPanel metric="rating" shown={10} />,
+                  },
                   { id: "win", label: "Win rate", content: <MetricPanel metric="win" /> },
                 ]}
               />

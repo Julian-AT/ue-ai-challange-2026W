@@ -10,7 +10,10 @@ export function SiteFooter() {
             see About
           </Link>
         </p>
-        <p>Design after artificialanalysis.ai; not affiliated.</p>
+        <p>
+          Student project, not an official JKU site. Design after artificialanalysis.ai; not
+          affiliated.
+        </p>
       </div>
     </footer>
   );

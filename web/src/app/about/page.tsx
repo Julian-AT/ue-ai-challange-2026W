@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { PageTitle, SectionHeader } from "@/components/site/section";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About · G187 Arena" };
+export const metadata: Metadata = pageMetadata(
+  "About",
+  "How the G187 Arena measures Pommerman agents: seat-swapped seeds, an emulated tournament CPU, Bradley-Terry ratings and the opponents we play.",
+  "/about",
+);
 
 const METHOD: [string, string][] = [
   [

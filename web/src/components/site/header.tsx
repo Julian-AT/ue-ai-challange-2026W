@@ -9,18 +9,22 @@ import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@/components/
 import { NAV } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
+// The JKU letter mark as a mask, so it takes the pill's text color.
+const JKU_MARK = {
+  maskImage: "url(/brand/jku-mark.png)",
+  maskSize: "contain",
+  maskRepeat: "no-repeat",
+  maskPosition: "center",
+} as const;
+
 function Logo() {
   return (
     <Link
       href="/"
+      aria-label="G187 Arena home, JKU AI Challenge"
       className="flex shrink-0 items-center gap-2 self-stretch rounded-full bg-black px-3 select-none dark:ring-1 dark:ring-white/15"
     >
-      <svg viewBox="0 0 16 16" className="size-4 text-white" aria-hidden>
-        <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" />
-        <circle cx="12" cy="4" r="3" fill="currentColor" />
-        <circle cx="4" cy="12" r="3" fill="currentColor" />
-        <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
-      </svg>
+      <span aria-hidden className="h-3.5 w-[2.75rem] bg-white" style={JKU_MARK} />
       <span className="hidden font-serif whitespace-nowrap text-white sm:block">G187 Arena</span>
     </Link>
   );
