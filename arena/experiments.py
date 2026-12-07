@@ -21,6 +21,12 @@ T2_G10 = (
     '"goal_scale": 0.0137, "hunt_start": 512, "hunt_trap_boost": 3.2747, "k_attack": 1, '
     '"bomb_spot_discount": 0.2071, "gamma": 0.8015}'
 )
+T3_MEAN = (
+    'snap:x8@{"beta": 0.698, "theta": 35, "k_defend": 2, "trap_weight": 0.086, '
+    '"kill_value": 0.3903, "forced_kill_value": 0.1186, "approach_value": 0.2721, '
+    '"goal_scale": 0.0149, "hunt_start": 230, "hunt_trap_boost": 3.9986, "k_attack": 1, '
+    '"bomb_spot_discount": 0.2297, "gamma": 0.8449}'
+)
 
 
 def _x7(**overrides: object) -> str:
@@ -101,7 +107,14 @@ AGENTS = (
     Agent("snap:s4", "G187 S4", "ours", "Adds the hunt schedule and deadlock breaking."),
     Agent("snap:s5", "G187 S5", "ours", "Exact lean simulator, paranoid search to depth 4."),
     Agent("snap:s6", "G187 S6", "ours", "Time guard for deeper iterations; tuned items weight."),
-    Agent("snap:s7", "G187 S7", "ours", "S6 with the CMA-ES weights. Round 1 submission."),
+    Agent("snap:s7", "G187 S7", "ours", "S6 with the CMA-ES weights."),
+    Agent(
+        "snap:s8",
+        "G187 S8",
+        "ours",
+        "S7 that bombs wood for items more eagerly while the opponent is far (B4, B8). "
+        "Round 1 submission.",
+    ),
 )
 
 
@@ -358,5 +371,27 @@ EXPERIMENTS = (
         "S7 keeps depth 4.",
         pairs=(("snap:s7", 75), ("simple", 25), ("frankfurt", 25)),
         seed_base=3_400_000,
+    ),
+    Experiment(
+        id="b8-tuning",
+        title="Second CMA-ES run and the S8 gate",
+        question="Starting from S7 with the B4 farming change, do 8 more generations of CMA-ES "
+        "find better weights, and does either candidate beat S7 on held-out seeds?",
+        variants=(
+            Variant("S7 (control)", "snap:x7"),
+            Variant("S7 + bomb spots 0.8", "snap:x8"),
+            Variant("CMA-ES mean", T3_MEAN),
+        ),
+        opponents=("snap:s7", "frankfurt", "simple", "eisenach"),
+        files=("confirm/t3_x7.jsonl", "confirm/t3_x8.jsonl", "confirm/t3_mean.jsonl"),
+        decision="adopted",
+        finding="The tuner's fitness stayed flat over 8 generations while its mean drifted far "
+        "from S7, so the drift is noise: on held-out seeds the CMA-ES mean collects fewer items "
+        "than S7 and overran the move limit 3 times. S7 with bomb spots 0.8 plays as well as S7 "
+        "against every opponent and collects 0.3 to 1.2 more items per game (10.1 against "
+        "SimpleAgent), so it became S8. Its 11 own deaths in 100 games against frankfurt, "
+        "against 8 for S7, are within noise.",
+        pairs=(("snap:s7", 100), ("frankfurt", 50), ("simple", 25), ("eisenach", 25)),
+        seed_base=3_500_000,
     ),
 )

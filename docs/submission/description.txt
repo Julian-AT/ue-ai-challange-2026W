@@ -45,10 +45,12 @@ numpy and the pommerman framework (which is only imported for BaseAgent).
      value made of goal pull (items, wood worth bombing, cells where an item
      may appear; discounted by arrival time on the bomb timeline), room to
      move, and pressure on the opponent (how much its survivability shrinks).
-   - Farming first; once nothing is left to farm or late in the game the
-     agent hunts: trap pressure goes up and cells near the opponent become
-     goals. Two agents bouncing into each other forever is detected and
-     broken.
+   - Farming first. While the opponent is out of sight or more than 5 steps
+     away, wood worth bombing counts at 0.8 of an item instead of 0.25, which
+     gives about one more power-up per game at no measured cost. Once nothing
+     is left to farm or late in the game the agent hunts: trap pressure goes
+     up and cells near the opponent become goals. Two agents bouncing into
+     each other forever is detected and broken.
 
 5. Time and memory
    - The search stops after 250 ms (half the 500 ms limit) and a deeper
@@ -61,8 +63,13 @@ numpy and the pommerman framework (which is only imported for BaseAgent).
      MCTS and very simple agents, and our own earlier versions; Wilson
      confidence intervals; CMA-ES for the weights (13 generations of 10
      candidates against a field of course agents and earlier versions).
+   - A second CMA-ES run (8 generations) found nothing better than the first;
+     its result collected fewer items and was rejected.
    - Results of the version submitted (i5 timing, seeds not used in tuning):
-     99.5% wins in 200 games against SimpleAgent, 100% in 100 games against
-     the very simple agent and 100% in 50 games against the course MCTS
-     agent, with no own deaths. Against the previous hand-tuned version:
-     78 wins to 43 losses in 900 games, the rest draws.
+     100% wins in 50 games against SimpleAgent with 10.1 power-ups per game;
+     51 wins and 2 losses in 100 games against frankfurt (our C++ build of
+     the NeurIPS 2019 winner); 22 wins and 2 losses in 50 games against
+     eisenach (2nd at NeurIPS 2018); against the previous version 10 wins to
+     13 losses in 200 games, the rest draws, i.e. equal within noise.
+     The previous version won 99.5% of 200 games against SimpleAgent and all
+     games against the very simple agent (100) and the course MCTS agent (50).
