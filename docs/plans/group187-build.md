@@ -298,6 +298,17 @@ Done on 2026-12-07 late evening:
   reviews, anonymous cross-ranking, chairman synthesis, final Codex check).
 - Site deployed to Vercel at bench.julianschmidt.cv (prebuilt locally,
   since the fonts and the Pyodide bundle are not in git).
+- Site polish (PR #4): top-rounded bars (4 px, artificialanalysis.ai
+  geometry, `web/src/lib/bar-path.ts`), static Arena tile, JKU mark in
+  header and icons, metadata in `web/src/lib/site.ts` (canonical, Open
+  Graph, theme color #8842fd, JSON-LD), sitemap, robots, manifest. The
+  Arena rating charts open with fewer bars (home card 8, panel 10).
+- Deploy: from `web/`, `vercel build --prod && vercel deploy --prebuilt
+  --prod` (project g187-arena; framework nextjs, Node 24.x). If `next
+  build` panics in Turbopack, move the stale `.next` cache aside.
+- `web/public/og.png` is a headless Chrome capture of the home hero
+  (header and news removed, 1440x756 at 2x, scaled to 1200x630). Recapture
+  it when the ratings change.
 
 ### Reference recipes (scratchpad copies are volatile)
 
