@@ -282,7 +282,9 @@ Done on 2026-12-07 evening (nothing running; all arena jobs finished):
 Next (no running jobs):
 - Round 2 / final (dates tba): `make stress`, `make submission`, upload.
   Change the agent only through a gate against S8 on held-out seeds.
-- Not run in this phase: `make test-slow`.
+- `make test-slow` 6 passed; `make web-bundle` rebuilt. About page lists all
+  four past competition agents and the S8 submission; B10 checked in the
+  browser.
 - Ideas not tried: positional play that builds traps (the draw analysis
   says escapes rarely run out), opponent modelling per opponent.
 
