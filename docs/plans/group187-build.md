@@ -248,6 +248,14 @@ in the heavy set (25 pairs, 50 among hakozaki, jasek, S7, S8). Both resume
 from `b1_matrix.jsonl`. Never run two arena jobs at once. `screen -X quit`
 does not stop `conda run` children: kill the process tree.
 
+Docker pass health (16:05): no overruns for our agents (S1 vs hakozaki,
+max 26 ms). Hakozaki's server sometimes answers HTTP 500 and then stays
+wedged: it plays Stop for the rest of the game (rows 10846, 13210, 13218),
+so those games are against a statue, not hakozaki. After the pass: move
+every game with a Docker-agent error to `b1_matrix_errors.jsonl`, rerun the
+round robin once to replay those seeds; seeds that fail again stay out and
+the paper's limitations give the count.
+
 Next:
 - 30 min into the Docker pass: hakozaki/jasek errors, `docker stats`
   memory, S7/S8 overruns in Docker games vs native games.
