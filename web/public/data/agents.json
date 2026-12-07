@@ -353,7 +353,7 @@
   "maxMoveMs": 80.62,
   "medianP99MoveMs": 57.59,
   "overruns": 0,
-  "peakRssMb": null,
-  "medianMoveMs": null
+  "peakRssMb": 128.6,
+  "medianMoveMs": 1.251
  }
 ]

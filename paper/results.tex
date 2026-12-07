@@ -39,8 +39,8 @@ SimpleAgent, but against frankfurt it wins only \HakozakiVsFrankfurtWin{} and lo
 \HakozakiVsFrankfurtLoss{}. Jasek beats SimpleAgent as often (\JasekVsSimpleWin{}) yet loses
 \JasekVsFrankfurtLoss{} of its games to frankfurt and collects \ItemsJasek{} power-ups per game;
 its weights were trained for team games with a living teammate. Against eisenach S8 wins fewer
-games than S7 here (\SnapSSevenVsEisenachWin{}); on the 50 gate games of B8, on other seeds, the
-two were level.
+games than S7 here (\SnapSSevenVsEisenachWin{}), but on other seeds it was level with S7 in the B8
+gate and netted 0.53 in 200 games of B10, so we read the gap as noise.
 
 \paragraph{What each component buys (B2).} Table~\ref{tab:ablations} switches off one component at a
 time against S7 and two fixed opponents.
@@ -112,4 +112,22 @@ as S7 within noise against every opponent and collects more items; it became S8,
 \caption{The S8 gate on unseen seeds (experiment B8): S7, S7 with the B4 farming weights and the
 mean of the second CMA-ES run, each against S7 and three fixed opponents.}
 \label{tab:s8}
+\end{table}
+
+\paragraph{Breaking draws in close combat (B10).} In the draws against careful opponents, S8 is
+within three cells of its opponent for most of the late game, and only about one position in
+twenty offers a move that presses it. Experiment B10 tries three ways to win more of these games:
+a term that rewards the share of the board S8 reaches before its opponent, bombing wood for items
+in contact as well, and starting the hunt later (Table~\ref{tab:closecombat}). No variant wins
+more against frankfurt or eisenach beyond noise; the territory term costs about two items per game
+and, at its higher weight, loses ground against eisenach. All were rejected, so the submitted
+version stays S8.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/exp-b10-close-combat.tex}
+\caption{Breaking draws in close combat (experiment B10): S8 and four variants against two past
+competition agents, S8 and SimpleAgent, on the same seeds.}
+\label{tab:closecombat}
 \end{table}
