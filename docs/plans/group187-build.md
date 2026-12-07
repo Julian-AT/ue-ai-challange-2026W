@@ -224,33 +224,37 @@ items, net unchanged; commit 5e6ef33), B3 CPU speed (reference: no overruns
 even 8x slower), round robin with frankfurt and eisenach (S7 52/4 and 58/0
 W/L), B5 kill depth (rejected), B9 resources, B6 depth 5 (rejected).
 
-Running, detached `screen` sessions outside the repo (scripts in
-`~/.local/share/g187/`, log `arena/results/queue.log`):
-- `g187b`: B8 tuning `t3` from `snap:x8` (S7 + bomb spots 0.8), 8
-  generations, field `simple=3,frankfurt=2,snap:s7=2,vsa=1`, popsize 10,
-  12 pairs per unit (1,920 games per generation). Checkpoints in
-  `arena/results/tune/t3/`; rerunning resumes.
-- `g187c`: waits for `g187b`, runs the S8 gate (`arena.suite`, seed base
-  3,500,000, held out from tuning: CMA-ES mean, x8 and x7 each against S7
-  100 pairs, frankfurt 50, simple 25, eisenach 25, into
-  `confirm/t3_{mean,x8,x7}.jsonl`), then resumes the Docker round robin
-  (hakozaki, jasek; 25 pairs, 50 among hakozaki, jasek and S7). It was
-  stopped at 249 of 1,600 games because hakozaki games ran at about 220
-  per hour and would have pushed S8 past the Round 1 deadline. It resumes
-  from `b1_matrix.jsonl`.
-Never run two of these at once (emulated time limit). `screen -X quit` on
-a session does not stop its `conda run` children: kill the process tree.
+Done on 2026-12-07:
+- `t3` finished (8 generations, fitness flat at 0.71 to 0.75 per generation).
+  The first gate run was SIGKILLed from outside at 10:27 (no jetsam entry; a
+  foreground smoke run worked), rerun 13:18 to 13:58.
+- S8 gate (seed base 3,500,000; x7 = S7 control on the same seeds):
+  x8 equal to S7 in net result against S7, frankfurt, simple and eisenach,
+  0.3 to 1.2 more items per game (10.1 vs simple). Own deaths vs frankfurt
+  11 vs 8 of 100 (both dead 9 vs 4), within noise; the user accepted that.
+  The t3 mean had fewer items and 3 overruns vs eisenach: rejected.
+- S8 = x8 adopted (`694c4f5`): snapshot `s8`, `b8-tuning` in the registry,
+  description updated. `make submission` + `check_submission` pass, stress
+  max 73.8 ms of 147 ms, 0 overruns, 135 MB. `dist/` holds S8; the S7
+  package is kept as `dist/group187-s7.zip` and `dist/description-s7.txt`.
+  Round 1 upload is the user's step.
+- `running`/`planned` removed from `DECISIONS` (`9b3208b`); paper macros
+  for S8 head to head (`500ca1d`).
+
+Running: `screen g187e` (`~/.local/share/g187/queue5.sh`, log
+`arena/results/queue.log`): native round robin with S8 at S7's counts
+(50 pairs, 100 among s1 to s8), then the Docker round robin resumed with S8
+in the heavy set (25 pairs, 50 among hakozaki, jasek, S7, S8). Both resume
+from `b1_matrix.jsonl`. Never run two arena jobs at once. `screen -X quit`
+does not stop `conda run` children: kill the process tree.
 
 Next:
-- After `t3`: candidate = CMA-ES mean of the last generation. Gate on
-  held-out seeds against S7, frankfurt and SimpleAgent with items tracked;
-  S8 only if net >= S7 and no loss of safety. Pass: snapshot S8, `make
-  submission`, `check_submission`, rebuild `dist/`, add S8 to the round
-  robin, B4 stays adopted. Fail: revert 5e6ef33, B4 becomes rejected.
-- Add a `b8-tuning` entry to the registry; then drop `running`/`planned`
-  from `DECISIONS` (and the web type) and add a test that none is left.
-- `make export`, `make web-bundle`, `make paper`; write the results
-  paragraphs and abstract in `paper/` from the final data.
+- 30 min into the Docker pass: hakozaki/jasek errors, `docker stats`
+  memory, S7/S8 overruns in Docker games vs native games.
+- After it ends: `make export`, `make web-bundle`, paper (abstract and
+  results name S8 as submitted; paragraphs for the past winners, B5, B6,
+  B8), `make paper`, `make check`, `make test-slow`, `bun run check`,
+  browser check of the arena.
 
 ### Reference recipes (scratchpad copies are volatile)
 
