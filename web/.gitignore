@@ -8,3 +8,5 @@ public/py/
 
 # AA-hosted copies of licensed fonts; replace with the purchased files
 src/fonts/*.woff2
+.vercel
+.env*.local
