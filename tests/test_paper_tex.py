@@ -10,6 +10,7 @@ def agent(spec, rating, games=10, ci=(None, None)):
         "games": games,
         "win": 0.5,
         "loss": 0.25,
+        "draw": 0.25,
         "items": 3.25,
         "medianP99MoveMs": 12.0,
         "maxMoveMs": 40.0,
@@ -42,6 +43,7 @@ def test_leaderboard_lists_rated_agents_by_rating():
     table = paper_tex.leaderboard(rows)
     assert table.index("Agent b") < table.index("Agent a")
     assert "Agent c" not in table and "Agent d" not in table
+    assert r"50.0\% & 25.0\% & 25.0\% & 3.2" in table
 
 
 def test_head_to_head_macros_for_our_agent():
@@ -49,6 +51,7 @@ def test_head_to_head_macros_for_our_agent():
     matrix = {"agents": ["snap:s7", "simple"], "cells": [[None, cell], [cell, None]]}
     tex = paper_tex.numbers([], matrix, 4)
     assert r"\newcommand{\SnapSSevenVsSimpleWin}{75.0\%}" in tex
+    assert r"\newcommand{\SnapSSevenVsSimpleDraw}{25.0\%}" in tex
     assert r"\SimpleVs" not in tex
 
 
@@ -82,3 +85,8 @@ def test_rating_plot_puts_the_best_on_top_and_splits_our_versions():
         r"\newcommand{\RatingPlotLabels}{{Agent simple},{Agent frankfurt},{Agent snap:s8}}" in tex
     )
     assert r"\newcommand{\RatingPlotCount}{3}" in tex
+
+
+def test_replayed_games_macro():
+    tex = paper_tex.numbers([], {"agents": [], "cells": []}, 10, replayed=3)
+    assert r"\newcommand{\MatrixReplayedGames}{3}" in tex

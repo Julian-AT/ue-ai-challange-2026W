@@ -41,8 +41,10 @@ def macro(name: str, value: str) -> str:
     return f"\\newcommand{{\\{name}}}{{{value}}}\n"
 
 
-def numbers(agents: list[dict[str, Any]], matrix: dict[str, Any], games: int) -> str:
-    out = [macro("MatrixGames", number(games))]
+def numbers(
+    agents: list[dict[str, Any]], matrix: dict[str, Any], games: int, replayed: int = 0
+) -> str:
+    out = [macro("MatrixGames", number(games)), macro("MatrixReplayedGames", number(replayed))]
     for a in agents:
         k = key(a["spec"])
         has = a["games"] > 0
@@ -68,6 +70,7 @@ def numbers(agents: list[dict[str, Any]], matrix: dict[str, Any], games: int) ->
             out += [
                 macro(f"{name}Win", pct(seen["win"] if seen else None)),
                 macro(f"{name}Loss", pct(seen["loss"] if seen else None)),
+                macro(f"{name}Draw", pct(1 - seen["win"] - seen["loss"] if seen else None)),
                 macro(f"{name}Games", number(seen["games"] if seen else None)),
             ]
     return "".join(out)
@@ -79,16 +82,16 @@ def leaderboard(agents: list[dict[str, Any]]) -> str:
         key=lambda a: -a["rating"],
     )
     lines = [
-        r"\begin{tabular}{lrrrrrr}",
+        r"\begin{tabular}{lrrrrrrr}",
         r"\toprule",
-        r"Agent & Rating & 95\% interval & Won & Lost & Items & p99 ms \\",
+        r"Agent & Rating & 95\% interval & Won & Lost & Drawn & Items & p99 ms \\",
         r"\midrule",
     ]
     for a in rows:
         low, high = a["ratingCi"]
         lines.append(
             f"{escape(a['name'])} & {number(a['rating'])} & {number(low)} to {number(high)} & "
-            f"{pct(a['win'])} & {pct(a['loss'])} & {number(a['items'], 1)} & "
+            f"{pct(a['win'])} & {pct(a['loss'])} & {pct(a['draw'])} & {number(a['items'], 1)} & "
             f"{number(a['medianP99MoveMs'], 1)} \\\\"
         )
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -142,9 +145,10 @@ def write_all(
     experiments: list[dict[str, Any]],
     games: int,
     out: Path = OUT,
+    replayed: int = 0,
 ) -> None:
     out.mkdir(parents=True, exist_ok=True)
-    (out / "numbers.tex").write_text(numbers(agents, matrix, games))
+    (out / "numbers.tex").write_text(numbers(agents, matrix, games, replayed))
     (out / "leaderboard.tex").write_text(leaderboard(agents))
     (out / "rating-plot.tex").write_text(rating_plot(agents))
     names = {a["spec"]: a["name"] for a in agents}

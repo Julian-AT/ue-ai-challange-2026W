@@ -23,6 +23,8 @@ from arena.stats import Summary, summarize, wilson
 ROOT = Path(__file__).resolve().parent.parent
 WEB_DATA = ROOT / "web" / "public" / "data"
 MATRIX_FILE = "b1_matrix.jsonl"
+# Games in which an external agent crashed; replayed on the same seed in MATRIX_FILE.
+MATRIX_ERRORS_FILE = "b1_matrix_errors.jsonl"
 RESOURCES_FILE = "b9_resources.jsonl"
 ANCHOR = "simple"
 
@@ -197,7 +199,9 @@ def main() -> None:
     write("agents.json", agents)
     write("matrix.json", cells)
     write("experiments.json", experiments)
-    paper_tex.write_all(agents, cells, experiments, len(matrix))
+    errors = RESULTS_DIR / MATRIX_ERRORS_FILE
+    replayed = len(errors.read_text().splitlines()) if errors.is_file() else 0
+    paper_tex.write_all(agents, cells, experiments, len(matrix), replayed=replayed)
     replays = replays_json(matrix)
     for key, games in replays.items():
         write(f"replays/{key}.json", games)
