@@ -50,3 +50,11 @@ def test_head_to_head_macros_for_our_agent():
     tex = paper_tex.numbers([], matrix, 4)
     assert r"\newcommand{\SnapSSevenVsSimpleWin}{75.0\%}" in tex
     assert r"\SimpleVs" not in tex
+
+
+def test_head_to_head_macros_for_the_submitted_s8():
+    cell = {"games": 2, "win": 0.5, "loss": 0.5}
+    matrix = {"agents": ["snap:s8", "snap:s7"], "cells": [[None, cell], [cell, None]]}
+    tex = paper_tex.numbers([], matrix, 2)
+    assert r"\newcommand{\SnapSEightVsSnapSSevenWin}{50.0\%}" in tex
+    assert r"\newcommand{\SnapSSevenVsSnapSEightLoss}{50.0\%}" in tex
