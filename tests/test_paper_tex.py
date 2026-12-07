@@ -58,3 +58,11 @@ def test_head_to_head_macros_for_the_submitted_s8():
     tex = paper_tex.numbers([], matrix, 2)
     assert r"\newcommand{\SnapSEightVsSnapSSevenWin}{50.0\%}" in tex
     assert r"\newcommand{\SnapSSevenVsSnapSEightLoss}{50.0\%}" in tex
+
+
+def test_head_to_head_macros_for_the_past_winners():
+    cell = {"games": 4, "win": 0.75, "loss": 0.0}
+    matrix = {"agents": ["hakozaki", "simple"], "cells": [[None, cell], [cell, None]]}
+    tex = paper_tex.numbers([], matrix, 4)
+    assert r"\newcommand{\HakozakiVsSimpleWin}{75.0\%}" in tex
+    assert "SimpleVsHakozaki" not in tex

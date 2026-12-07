@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "paper" / "generated"
 DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 MISSING = r"\NotAvailable{}"
+HEAD_TO_HEAD = ("snap:s7", "snap:s8", "hakozaki", "jasek")
 
 
 def key(text: str) -> str:
@@ -60,7 +61,7 @@ def numbers(agents: list[dict[str, Any]], matrix: dict[str, Any], games: int) ->
     for i, a in enumerate(specs):
         for j, b in enumerate(specs):
             cell = matrix["cells"][i][j]
-            if i == j or a not in ("snap:s7", "snap:s8"):
+            if i == j or a not in HEAD_TO_HEAD:
                 continue
             seen = cell if cell is not None and cell["games"] > 0 else None
             name = f"{key(a)}Vs{key(b)}"
