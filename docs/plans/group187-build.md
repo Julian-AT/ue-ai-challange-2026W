@@ -255,28 +255,36 @@ weight x our share of the cells each agent reaches first (`safety.territory`).
 No measurable move-time cost (max 73.7 ms either way; the guard caps it).
 Snapshot `x9` = package at `f0ab7b7`.
 
-Running (all in `arena/results/queue.log`):
-- `g187f` (`queue6b.sh`, since 17:23): round robin resumed with 6 workers
-  (was 4 in `g187e`, stopped at 17:20), 16 Docker error games moved to
-  `b1_matrix_errors.jsonl` and replayed, a second replay round, final
-  split, `make export`, then "queue6 done". Backup before replays:
-  `b1_matrix.before-replay.jsonl`.
-- `g187g` (`queue7.sh`): waits for "queue6 done", then the B10/B11/B12 gate
-  at seed base 3,600,000, each vs frankfurt 100, eisenach 100, S8 50,
-  simple 25 pairs, into `arena/results/b10/`: `snap:x9` (S8 control),
-  territory 0.15, territory 0.5, bomb spots 0.8 in contact (B11),
-  hunt_start 300 (B12).
-Never run two arena jobs at once. `screen -X quit` does not stop
-`conda run` children: kill the process tree.
+Done on 2026-12-07 evening (nothing running; all arena jobs finished):
+- Round robin final: 14,400 games, 0 error games. 28 hakozaki games failed
+  with HTTP 500 mid-game (then stood still); they were split into
+  `b1_matrix_errors.jsonl` and replayed on the same seeds (`queue6b.sh`).
+  S7 1,540, S8 1,531 (equal within CI), hakozaki 1,448, frankfurt 1,421,
+  eisenach 1,392, jasek 1,229. S8 vs frankfurt 44/4, eisenach 40/4,
+  hakozaki 14/2, jasek 82/0 (% won/lost of 100).
+- Paper macros now cover hakozaki and jasek head to head (`40ab68a`);
+  results and limitations updated (`52c4402`).
+- B10 gate (seed base 3,600,000, `arena/results/b10/`, paired against
+  `snap:x9` = S8 behaviour): territory 0.15 and 0.5, bomb spots 0.8 in
+  contact, hunt_start 300. None beats the control against frankfurt or
+  eisenach; territory costs about 2 items per game and at 0.5 nets -0.105
+  vs eisenach (paired 95% interval -0.20 to -0.01). All rejected as one
+  experiment `b10-close-combat` (`d91f470`); paper paragraph and table
+  (`0833a55`). The territory switch stays in the code at 0.
+  The control netted +0.53 vs eisenach on these seeds, so the round robin's
+  S7/S8 gap vs eisenach (58% vs 40% won) is read as noise.
+- S8 added to B9 resources (p50 1.3 ms, p99 52 ms, max 75 ms, 129 MB).
+- Checks: `make check` 124 passed, `bun run check` (21 tests, build) passed,
+  `make paper` builds with no n/a. Browser: leaderboard shows 17 agents
+  and S8's resources; B10 is in the served experiments data.
+- Submission unchanged: `dist/` = S8. Round 1 upload is the user's step.
 
-Next:
-- Gate verdict: net vs frankfurt and eisenach above the control, items not
-  lower, zero overruns. A winner becomes S9 (Params default, snapshot,
-  `make submission`, stress, `dist/` for Round 2 after the user agrees).
-  Register b10/b11/b12 with their verdicts. If two pass, try the combination.
-- Paper and web: final export, hakozaki/jasek sentences, dropped-game count
-  in limitations, `make paper`, `make check`, `make test-slow`,
-  `bun run check`, browser check of the leaderboard, commit the data.
+Next (no running jobs):
+- Round 2 / final (dates tba): `make stress`, `make submission`, upload.
+  Change the agent only through a gate against S8 on held-out seeds.
+- Not run in this phase: `make test-slow`.
+- Ideas not tried: positional play that builds traps (the draw analysis
+  says escapes rarely run out), opponent modelling per opponent.
 
 ### Reference recipes (scratchpad copies are volatile)
 
