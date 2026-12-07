@@ -241,28 +241,42 @@ Done on 2026-12-07:
 - `running`/`planned` removed from `DECISIONS` (`9b3208b`); paper macros
   for S8 head to head (`500ca1d`).
 
-Running: `screen g187e` (`~/.local/share/g187/queue5.sh`, log
-`arena/results/queue.log`): native round robin with S8 at S7's counts
-(50 pairs, 100 among s1 to s8), then the Docker round robin resumed with S8
-in the heavy set (25 pairs, 50 among hakozaki, jasek, S7, S8). Both resume
-from `b1_matrix.jsonl`. Never run two arena jobs at once. `screen -X quit`
-does not stop `conda run` children: kill the process tree.
+Draw analysis (2026-12-07 17:00, scripts in the session scratchpad, not
+kept): in S8's draws against frankfurt and eisenach it is within 3 cells for
+81 to 89% of steps after 400, bombs more than the opponent and ends with
+better stats. Replaying 12,030 late positions of 30 draws (99.9% of moves
+reproduced): only 5.6% offer a pressure move (half or more of the
+opponent's replies lose); S8 takes it in 89% of them. Beta/k_defend could
+change at most about 11% of those, which is why t3 and B2 found nothing.
+The limit is positional: S8 rarely builds positions where escapes run out.
 
-Docker pass health (16:05): no overruns for our agents (S1 vs hakozaki,
-max 26 ms). Hakozaki's server sometimes answers HTTP 500 and then stays
-wedged: it plays Stop for the rest of the game (rows 10846, 13210, 13218),
-so those games are against a statue, not hakozaki. After the pass: move
-every game with a Docker-agent error to `b1_matrix_errors.jsonl`, rerun the
-round robin once to replay those seeds; seeds that fail again stay out and
-the paper's limitations give the count.
+New switch `territory_weight` (`f0ab7b7`, default 0 = S8): in contact, add
+weight x our share of the cells each agent reaches first (`safety.territory`).
+No measurable move-time cost (max 73.7 ms either way; the guard caps it).
+Snapshot `x9` = package at `f0ab7b7`.
+
+Running (all in `arena/results/queue.log`):
+- `g187f` (`queue6b.sh`, since 17:23): round robin resumed with 6 workers
+  (was 4 in `g187e`, stopped at 17:20), 16 Docker error games moved to
+  `b1_matrix_errors.jsonl` and replayed, a second replay round, final
+  split, `make export`, then "queue6 done". Backup before replays:
+  `b1_matrix.before-replay.jsonl`.
+- `g187g` (`queue7.sh`): waits for "queue6 done", then the B10/B11/B12 gate
+  at seed base 3,600,000, each vs frankfurt 100, eisenach 100, S8 50,
+  simple 25 pairs, into `arena/results/b10/`: `snap:x9` (S8 control),
+  territory 0.15, territory 0.5, bomb spots 0.8 in contact (B11),
+  hunt_start 300 (B12).
+Never run two arena jobs at once. `screen -X quit` does not stop
+`conda run` children: kill the process tree.
 
 Next:
-- 30 min into the Docker pass: hakozaki/jasek errors, `docker stats`
-  memory, S7/S8 overruns in Docker games vs native games.
-- After it ends: `make export`, `make web-bundle`, paper (abstract and
-  results name S8 as submitted; paragraphs for the past winners, B5, B6,
-  B8), `make paper`, `make check`, `make test-slow`, `bun run check`,
-  browser check of the arena.
+- Gate verdict: net vs frankfurt and eisenach above the control, items not
+  lower, zero overruns. A winner becomes S9 (Params default, snapshot,
+  `make submission`, stress, `dist/` for Round 2 after the user agrees).
+  Register b10/b11/b12 with their verdicts. If two pass, try the combination.
+- Paper and web: final export, hakozaki/jasek sentences, dropped-game count
+  in limitations, `make paper`, `make check`, `make test-slow`,
+  `bun run check`, browser check of the leaderboard, commit the data.
 
 ### Reference recipes (scratchpad copies are volatile)
 
