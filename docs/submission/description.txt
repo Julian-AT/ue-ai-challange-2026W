@@ -1,5 +1,12 @@
 Group 187 - Pommerman agent
 
+========================================================================
+  FULL BENCHMARK, LIVE ARENA AND COMPARISONS:  https://bench.julianschmidt.cv
+  Almost 40,000 recorded games (39,594), open to everyone: leaderboard,
+  head-to-head matrix, every experiment with its games, replays, and a
+  live arena that runs the agents in your browser.
+========================================================================
+
 Approach: deterministic search, no learning, no external packages beyond
 numpy and the pommerman framework (which is only imported for BaseAgent).
 
@@ -73,3 +80,34 @@ numpy and the pommerman framework (which is only imported for BaseAgent).
      13 losses in 200 games, the rest draws, i.e. equal within noise.
      The previous version won 99.5% of 200 games against SimpleAgent and all
      games against the very simple agent (100) and the course MCTS agent (50).
+
+7. What is in the zip
+   - group187/setup.py and the package group187/group187: the agent.
+   - group187/description.txt: this file.
+   - group187/paper.pdf: a short paper with the design, every experiment
+     (adopted and rejected) and a round robin of 14,400 games against the
+     course agents and four NeurIPS Pommerman entries.
+   - The package also holds a territory term from a later experiment (B10).
+     It was rejected and is switched off (weight 0), so the agent plays
+     exactly as the version measured above.
+   - Everything else (the arena, the experiments with their recorded games,
+     the paper sources and a web arena that replays the games and runs the
+     agents in the browser) is in the repository:
+     https://github.com/Julian-AT/ue-ai-challange-2026W
+
+8. How this was made
+   This project was built mostly by AI. The agent, the arena, the
+   experiments, the web arena and the paper were written by AI models:
+   Mythos 5.2 did the planning, and Opus 5.5 and GPT 6.2 Astra and Sol wrote
+   and reviewed the code and ran the experiments. We set the goals, chose
+   between the options the models proposed, and approved the plans and the
+   results before anything was kept. Every number in this file and in the
+   paper comes from recorded games, not from estimates. We are responsible
+   for what we submit.
+
+========================================================================
+  FULL BENCHMARK, LIVE ARENA AND COMPARISONS:  https://bench.julianschmidt.cv
+  Almost 40,000 recorded games (39,594), open to everyone: leaderboard,
+  head-to-head matrix, every experiment with its games, replays, and a
+  live arena that runs the agents in your browser.
+========================================================================
