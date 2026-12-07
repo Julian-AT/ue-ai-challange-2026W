@@ -41,8 +41,6 @@ import { agentColor } from "@/lib/colors";
 import { agentName, agents } from "@/lib/data";
 
 const LIVE_AGENTS = agents.filter((a) => a.kind !== "external").map((a) => a.spec);
-// The S7 snapshot predates move notes; the current package plays identically at default weights.
-const LIVE_SPEC: Record<string, string> = { "snap:s7": "group187" };
 const BUDGETS = [
   { label: "Tournament CPU", timeScale: 3.4, hint: "Time budgets / 3.4, as in all arena games" },
   { label: "Full 500 ms", timeScale: 1, hint: "The real limit on your machine; slower" },
@@ -99,7 +97,7 @@ export function ArenaClient() {
   const worker = useArenaWorker();
   const [mode, setMode] = useState<Mode>(params.get("pair") ? "recorded" : "live");
   const [specs, setSpecs] = useState<[string, string]>([
-    LIVE_AGENTS.includes(params.get("a") ?? "") ? (params.get("a") as string) : "snap:s7",
+    LIVE_AGENTS.includes(params.get("a") ?? "") ? (params.get("a") as string) : "snap:s8",
     "simple",
   ]);
   const [seed, setSeed] = useState(1);
@@ -122,7 +120,7 @@ export function ArenaClient() {
         const wanted = params.get("pair");
         const ours =
           entries.find((e) => e.key === wanted) ??
-          entries.find((e) => e.agents.includes("snap:s7") && e.agents.includes("simple")) ??
+          entries.find((e) => e.agents.includes("snap:s8") && e.agents.includes("simple")) ??
           entries[0];
         if (ours) setPairing(ours.key);
       })
@@ -146,8 +144,7 @@ export function ArenaClient() {
     dispatch({ type: "reset" });
     setShown(specs);
     try {
-      const run = specs.map((s) => LIVE_SPEC[s] ?? s) as [string, string];
-      const first = await worker.newGame(run, seed, budget);
+      const first = await worker.newGame(specs, seed, budget);
       if (id !== live.current.game) return;
       dispatch({ type: "append", frame: first.frame, notes: first.notes, ms: first.ms });
       dispatch({ type: "play" });

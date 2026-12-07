@@ -29,7 +29,7 @@ function Terraces() {
 }
 
 export function HomeTiles() {
-  const ours = agents.find((a) => a.spec === "snap:s7");
+  const ours = agents.find((a) => a.spec === "snap:s8");
   const log = experiments
     .filter((e) => e.decision !== "reference")
     .slice()
@@ -38,11 +38,11 @@ export function HomeTiles() {
     <div className="container mb-16 grid grid-cols-12 gap-x-7 gap-y-2 lg:mb-24 lg:gap-y-4">
       <div className="col-span-12 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-4 xl:col-span-8 xl:h-96">
         <Link
-          href="/agents/snap-s7"
+          href="/agents/snap-s8"
           className="group relative flex flex-col items-start justify-center gap-6 rounded-xl bg-neutral-900 px-5 py-8 text-white ring-1 ring-white/10 ring-inset md:col-span-2 lg:col-span-1 lg:px-7 lg:py-10 dark:bg-[hsl(0_0%_12%)]"
         >
           <ArrowUpRight className={CORNER} />
-          <p className={TITLE}>G187 S7</p>
+          <p className={TITLE}>G187 S8</p>
           <div className="flex flex-col gap-3 font-mono text-sm">
             <p className="text-neutral-400">
               # <span className="text-brand-yellow">ROUND 1:</span> safe joint search

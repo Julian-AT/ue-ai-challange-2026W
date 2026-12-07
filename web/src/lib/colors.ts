@@ -1,5 +1,6 @@
 const PALETTE: Record<string, string> = {
-  "snap:s7": "hsl(262.46 97.91% 62.55%)",
+  "snap:s8": "hsl(262.46 97.91% 62.55%)",
+  "snap:s7": "hsl(262 70% 76%)",
   "snap:s6": "hsl(309.33 63.38% 27.84%)",
   "snap:s5": "hsl(261.54 98.2% 54.9%)",
   "snap:s4": "hsl(222 89% 55%)",
