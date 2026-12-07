@@ -394,4 +394,33 @@ EXPERIMENTS = (
         pairs=(("snap:s7", 100), ("frankfurt", 50), ("simple", 25), ("eisenach", 25)),
         seed_base=3_500_000,
     ),
+    Experiment(
+        id="b10-close-combat",
+        title="Breaking draws in close combat",
+        question="Most games against careful opponents are draws. Does pressing for territory, "
+        "bombing wood for items in contact as well, or hunting later win more of them than S8?",
+        variants=(
+            Variant("S8 (control)", "snap:x9"),
+            Variant("Territory 0.15", 'snap:x9@{"territory_weight": 0.15}'),
+            Variant("Territory 0.5", 'snap:x9@{"territory_weight": 0.5}'),
+            Variant("Bomb spots 0.8 in contact", 'snap:x9@{"bomb_spot_discount": 0.8}'),
+            Variant("Hunt from step 300", 'snap:x9@{"hunt_start": 300}'),
+        ),
+        opponents=("frankfurt", "eisenach", "snap:s8", "simple"),
+        files=(
+            "b10/snap_x9.jsonl",
+            "b10/snap_x9___territory_weight___0.15_.jsonl",
+            "b10/snap_x9___territory_weight___0.5_.jsonl",
+            "b10/snap_x9___bomb_spot_discount___0.8_.jsonl",
+            "b10/snap_x9___hunt_start___300_.jsonl",
+        ),
+        decision="rejected",
+        finding="On the same seeds as the control, no variant wins more against frankfurt or "
+        "eisenach beyond noise. Territory pressure costs about 2 items per game, and at 0.5 it "
+        "nets 0.105 less against eisenach (paired 95% interval -0.20 to -0.01). Bombing for "
+        "items in contact and hunting later change nothing measurable. The territory term stays "
+        "in the code, switched off.",
+        pairs=(("frankfurt", 100), ("eisenach", 100), ("snap:s8", 50), ("simple", 25)),
+        seed_base=3_600_000,
+    ),
 )
