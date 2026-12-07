@@ -20,7 +20,11 @@ const METHOD: [string, string][] = [
   ["Intervals", "Wilson for win and loss rates, normal approximation for wins minus losses."],
   [
     "Adoption",
-    "A new version replaced the old one only if it beat it on seeds the tuner never saw and lost nothing against the course agents.",
+    "A new version replaced the old one only if, on seeds the tuner never saw, it played at least as well as the old one against every opponent and lost nothing against the course agents.",
+  ],
+  [
+    "Submission",
+    "G187 S8: S7 with greedier item farming while the opponent is far, which plays as well as S7 and collects more power-ups. Everything tested after it (B10) was rejected.",
   ],
   [
     "Replays",
@@ -34,8 +38,24 @@ const OPPONENTS: [string, string][] = [
     "SimpleAgent, a very simple rule agent, a Monte Carlo tree search agent and a small DQN.",
   ],
   [
+    "Past competitions",
+    "Four NeurIPS Pommerman entries. All of them only know team games, so they play our 1v1 as a team game with both teammates dead.",
+  ],
+  [
     "frankfurt",
-    "Görög's winner of the NeurIPS 2019 competition, built from its MIT-licensed C++ source. Team-only, so it plays our 1v1 as a team game with both teammates dead; single-threaded.",
+    "Görög's winner of the NeurIPS 2019 competition, built from its MIT-licensed C++ source; single-threaded.",
+  ],
+  [
+    "eisenach",
+    "Görög's second place of the NeurIPS 2018 team competition, built from its C++ source.",
+  ],
+  [
+    "hakozaki",
+    "IBM's winner of the NeurIPS 2018 team competition, run from a re-upload of its 2018 image under x86 emulation. Its search takes about 180 ms per move there, so it plays without the move limit.",
+  ],
+  [
+    "jasek",
+    "Second in the NeurIPS 2019 team radio competition: reinforcement learning, run from its author's weights under x86 emulation.",
   ],
 ];
 

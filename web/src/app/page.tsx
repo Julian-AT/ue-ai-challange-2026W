@@ -153,7 +153,7 @@ export default function Home() {
               id="decisions"
               title="Decisions"
               link={{ href: "/experiments", label: "All experiments" }}
-              description="Every change was kept only if it won on unseen seeds"
+              description="Every change was tested on unseen seeds before it was kept"
             />
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {experiments.map((e) => (
