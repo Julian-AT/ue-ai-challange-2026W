@@ -66,3 +66,19 @@ def test_head_to_head_macros_for_the_past_winners():
     tex = paper_tex.numbers([], matrix, 4)
     assert r"\newcommand{\HakozakiVsSimpleWin}{75.0\%}" in tex
     assert "SimpleVsHakozaki" not in tex
+
+
+def test_rating_plot_puts_the_best_on_top_and_splits_our_versions():
+    rows = [
+        agent("simple", 1000.0, ci=(1000.0, 1000.0)),
+        agent("snap:s8", 1531.0, ci=(1510.0, 1561.0)),
+        agent("frankfurt", 1421.0, ci=(1396.0, 1449.0)),
+        agent("idle", None),
+    ]
+    tex = paper_tex.rating_plot(rows)
+    assert r"\newcommand{\RatingPlotOurs}{(1531,3) += (30,0) -= (21,0)}" in tex
+    assert "(1421,2) += (28,0) -= (25,0)" in tex and "(1000,1)" in tex
+    assert (
+        r"\newcommand{\RatingPlotLabels}{{Agent simple},{Agent frankfurt},{Agent snap:s8}}" in tex
+    )
+    assert r"\newcommand{\RatingPlotCount}{3}" in tex

@@ -1,7 +1,7 @@
 \section{Results}
 \label{sec:results}
 
-\paragraph{Round robin.} Table~\ref{tab:leaderboard} ranks all agents by their rating in a round robin
+\paragraph{Round robin.} Table~\ref{tab:leaderboard} and Figure~\ref{fig:ratings} rank all agents by their rating in a round robin
 of \MatrixGames{} games: every pairing of course agents, past competition agents and our
 versions. Two of our search agents play 200 games, hakozaki and jasek, which run under x86
 emulation, play 50 (100 among themselves, S7 and S8), and every other pairing plays 100. The
@@ -9,6 +9,8 @@ submitted version S8 wins \WinSnapSEight{} of its games and loses \LossSnapSEigh
 SimpleAgent it wins \SnapSEightVsSimpleWin{} of \SnapSEightVsSimpleGames{} games. Against S7, its
 predecessor, it wins \SnapSEightVsSnapSSevenWin{} and loses \SnapSEightVsSnapSSevenLoss{} of
 \SnapSEightVsSnapSSevenGames{} games; the rest are draws.
+
+\input{figures/rating-plot}
 
 \begin{table}[t]
 \centering

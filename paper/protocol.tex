@@ -13,7 +13,7 @@ counts as half a win for each side, each pairing adds one virtual draw as a prio
 strengths are shown on an Elo scale with SimpleAgent fixed at 1000. Rating intervals come from 200
 bootstrap resamples of the games within each pairing.
 
-A new version replaced the previous one only if it beat it head to head on seeds that were not used
-during development and lost no games against the course agents that the previous version won. All
+A new version replaced the previous one only if, on seeds that were not used during development, it played
+at least as well head to head and lost no games against the course agents that the previous version won. All
 experiments, with their question, variants, seeds and decision, are kept in one registry
 (\texttt{arena/experiments.py}), from which the website and this paper are generated.

@@ -1,0 +1,28 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\linewidth, height=8.2cm,
+  xlabel={Rating (Elo scale, SimpleAgent $= 1000$)},
+  ytick={1,...,\RatingPlotCount}, yticklabels/.expanded={\RatingPlotLabels},
+  ymin=0.4, ymax=\RatingPlotCount+0.6, xmin=250, xmax=1650,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  axis lines=left, tick align=outside, xmajorgrids, grid style={line width=0.2pt, draw=black!12},
+  legend style={font=\footnotesize, draw=none, fill=none, at={(0.03,0.97)}, anchor=north west},
+  legend cell align=left,
+]
+  \draw[dashed, line width=0.4pt, black!45] (axis cs:1000,0.4) -- (axis cs:1000,\RatingPlotCount+0.6);
+  \addplot+[only marks, mark=*, mark size=1.8pt, color=okblue,
+    error bars/.cd, x dir=both, x explicit, error mark options={rotate=90, mark size=1.6pt}]
+    coordinates {\RatingPlotOurs};
+  \addlegendentry{Our versions S1 to S8}
+  \addplot+[only marks, mark=square*, mark size=1.6pt, color=okorange,
+    error bars/.cd, x dir=both, x explicit, error mark options={rotate=90, mark size=1.6pt}]
+    coordinates {\RatingPlotOthers};
+  \addlegendentry{Course and past competition agents}
+\end{axis}
+\end{tikzpicture}
+\caption{Ratings from the round robin of \MatrixGames{} games with their 95\% bootstrap intervals.
+Our search versions from S3 on rate above every other agent; S7 and S8 cannot be told apart.}
+\label{fig:ratings}
+\end{figure}

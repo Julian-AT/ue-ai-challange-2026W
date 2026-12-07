@@ -95,6 +95,28 @@ def leaderboard(agents: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def rating_plot(agents: list[dict[str, Any]]) -> str:
+    """Plot coordinates for the rating figure: rating with its 95% interval as
+    asymmetric error bars, best agent on top, our versions as a separate series."""
+    rows = sorted(
+        (a for a in agents if a["rating"] is not None and a["games"] > 0),
+        key=lambda a: a["rating"],
+    )
+    ours, others = [], []
+    for y, a in enumerate(rows, start=1):
+        low, high = a["ratingCi"]
+        rating = a["rating"]
+        point = f"({rating:.0f},{y}) += ({high - rating:.0f},0) -= ({rating - low:.0f},0)"
+        (ours if a["spec"].startswith("snap:") else others).append(point)
+    labels = ",".join("{" + escape(a["name"]) + "}" for a in rows)
+    return (
+        f"\\newcommand{{\\RatingPlotOurs}}{{{' '.join(ours)}}}\n"
+        f"\\newcommand{{\\RatingPlotOthers}}{{{' '.join(others)}}}\n"
+        f"\\newcommand{{\\RatingPlotLabels}}{{{labels}}}\n"
+        f"\\newcommand{{\\RatingPlotCount}}{{{len(rows)}}}\n"
+    )
+
+
 def experiment_table(e: dict[str, Any], names: dict[str, str]) -> str:
     lines = [
         r"\begin{tabular}{llrrrr}",
@@ -124,6 +146,7 @@ def write_all(
     out.mkdir(parents=True, exist_ok=True)
     (out / "numbers.tex").write_text(numbers(agents, matrix, games))
     (out / "leaderboard.tex").write_text(leaderboard(agents))
+    (out / "rating-plot.tex").write_text(rating_plot(agents))
     names = {a["spec"]: a["name"] for a in agents}
     for e in experiments:
         (out / f"exp-{e['id']}.tex").write_text(experiment_table(e, names))

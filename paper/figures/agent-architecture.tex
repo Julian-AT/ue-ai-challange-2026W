@@ -1,0 +1,43 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.32cm]
+  \node[inlayer] (obs) {Observation: board, bombs, own stats};
+  \node[norm, above=of obs] (track) {Tracker: opponent ammo, blast, kick;\\bomb owners; item belief};
+
+  \node[conv, above=0.75cm of track] (fm) {Exact forward model, joint step};
+  \node[norm, above=of fm] (timeline) {Bomb timeline, 12 steps};
+  \node[conv, above=of timeline] (surv) {Survivability on bitboards};
+  \node[dense, above=of surv] (tiers) {Tiers: safe, risky, fatal};
+  \node[dense, above=of tiers] (ab) {Paranoid alpha-beta over the\\$6 \times 6$ joint actions};
+  \begin{scope}[on background layer]
+    \node[repframe, fit=(fm)(ab), inner xsep=0.3cm, inner ysep=0.25cm] (frame) {};
+  \end{scope}
+  \node[note, anchor=east] at ([xshift=-0.15cm]frame.west) {depth\\$d = 1 \ldots 4$};
+
+  \node[embbox, above=0.75cm of ab] (value) {Value among the best tier:\\$(1-\beta)\min_b Q + \beta\,\mathrm{mean}_b Q$};
+  \node[inlayer, above=of value] (move) {Move};
+
+  \node[lossbox, layer=3.1cm, right=0.8cm of tiers] (kill) {Forced-kill proof,\\2 joint moves};
+  \node[lossbox, layer=3.1cm, right=0.8cm of value] (goals) {Goals: items, wood,\\opponent when hunting};
+  \node[note, left=0.9cm of timeline, text width=2.4cm] (guard) {Time guard: a deeper level starts only if 6 times the last one fits; soft deadline 250\,ms};
+
+  \draw[arr] (obs) -- (track);
+  \draw[arr] (track) -- (fm);
+  \draw[arr] (fm) -- (timeline);
+  \draw[arr] (timeline) -- (surv);
+  \draw[arr] (surv) -- (tiers);
+  \draw[arr] (tiers) -- (ab);
+  \draw[arr] (ab) -- (value);
+  \draw[arr] (value) -- (move);
+  \draw[arr] (tiers.east) -- (kill.west);
+  \draw[arr] (kill.east) -- ++(0.3,0) |- (move.east);
+  \draw[arr] (goals.west) -- (value.east);
+  \draw[arr, dashed] (guard.east) -- (frame.west |- guard.east);
+\end{tikzpicture}
+\caption{One move of the agent. The tracker fills in what the observation hides. Inside the grey
+block, which is repeated for depths one to four while the agents are close, the exact forward
+model, the bomb timeline and the survivability count sort every joint action into a tier, and a
+paranoid alpha-beta search compares tiers from the deepest completed level down. Value only breaks
+ties within the best tier. A kill proved against every reply is played at once.}
+\label{fig:agent}
+\end{figure}

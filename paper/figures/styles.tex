@@ -1,0 +1,54 @@
+% Shared TikZ and pgfplots styles, after the reference project's figures/styles.tex. Input once
+% from the main.tex preamble. Flat pastel fills with thin dark outlines after Figure 1 of
+% Vaswani et al. (2017); plots use the colour-blind-safe Okabe-Ito hues.
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,calc,arrows.meta,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{lineDark}{HTML}{2B2B2B}
+\definecolor{tfOrange}{HTML}{FBDDB4}
+\definecolor{tfYellow}{HTML}{F4F1BC}
+\definecolor{tfBlue}{HTML}{CBE5F3}
+\definecolor{tfPink}{HTML}{F6D3D7}
+\definecolor{tfGreen}{HTML}{D4EACB}
+\definecolor{tfLilac}{HTML}{DEDAF0}
+\definecolor{tfFrame}{HTML}{EEEEEE}
+\definecolor{fillPython}{HTML}{DCEBFA}
+\definecolor{fillBundle}{HTML}{F4D77A}
+\definecolor{fillHosting}{HTML}{CDE8C6}
+\definecolor{fillBrowser}{HTML}{F2C3C3}
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{okvermilion}{HTML}{D55E00}
+
+\tikzset{
+  layer/.style = {
+    draw=lineDark, line width=0.45pt, rounded corners=3pt, font=\fontsize{8}{9.6}\selectfont,
+    align=center, text=black, inner xsep=2pt, inner ysep=1.5pt,
+    minimum height=0.55cm, text width=#1
+  },
+  layer/.default = 4.8cm,
+  conv/.style = {layer=#1, fill=tfOrange}, conv/.default = 4.8cm,
+  norm/.style = {layer=#1, fill=tfYellow}, norm/.default = 4.8cm,
+  dense/.style = {layer=#1, fill=tfBlue}, dense/.default = 4.8cm,
+  inlayer/.style = {layer=#1, fill=tfPink}, inlayer/.default = 4.8cm,
+  lossbox/.style = {layer=#1, fill=tfGreen}, lossbox/.default = 4.8cm,
+  embbox/.style = {layer=#1, fill=tfLilac}, embbox/.default = 4.8cm,
+  repframe/.style = {draw=lineDark, line width=0.45pt, fill=tfFrame, rounded corners=8pt},
+  arr/.style = {-{Stealth[length=3.4pt,width=2.8pt]}, line width=0.5pt, draw=lineDark},
+  note/.style = {font=\fontsize{7}{8.4}\selectfont, align=left, text=black, inner sep=1pt},
+  box/.style = {
+    draw=lineDark, line width=0.5pt, rounded corners=1.5pt,
+    font=\footnotesize, align=center, text=black,
+    inner sep=3.5pt, minimum height=0.9cm, text width=#1
+  },
+  box/.default = 4.4cm,
+  python/.style  = {box=#1, fill=fillPython},  python/.default = 4.4cm,
+  bundle/.style  = {box=#1, fill=fillBundle},  bundle/.default = 4.4cm,
+  hosting/.style = {box=#1, fill=fillHosting}, hosting/.default = 4.4cm,
+  browser/.style = {box=#1, fill=fillBrowser}, browser/.default = 4.4cm,
+  group/.style = {draw=lineDark, line width=0.4pt, rounded corners=2pt, inner sep=5pt},
+  flow/.style = {-{Stealth[length=5pt,width=4pt]}, line width=0.6pt, draw=lineDark},
+  flowlabel/.style = {font=\footnotesize, fill=white, inner sep=1.5pt, align=center}
+}
