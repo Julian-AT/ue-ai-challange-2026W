@@ -3,12 +3,15 @@
 
 \input{figures/arena-pipeline}
 
-All results are published in a static website whose layout follows the benchmark site
+All results are published in a static website,
+\url{https://bench.julianschmidt.cv}, with its source at
+\url{https://github.com/Julian-AT/ue-ai-challange-2026W}. Its layout follows the benchmark site
 artificialanalysis.ai: a leaderboard, a head-to-head matrix, one page per agent and one card per
 experiment with its question, its result per opponent with intervals and its decision. The data
 comes from the same exporter as this paper (Figure~\ref{fig:pipeline}).
 
-The arena page plays any two agents against each other in the browser. Our agent is a search
+The arena page plays any two of our versions and the course agents against each other in the
+browser; the past competition agents appear only in recorded games. Our agent is a search
 without weights, so there is no network to export; instead the browser runs the same Python code
 as the arena with Pyodide \citep{pyodide}, in a web worker, at a speed the viewer chooses. The
 course's DQN agent is the only network; it runs as a NumPy forward pass whose outputs match the

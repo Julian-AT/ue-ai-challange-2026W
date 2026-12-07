@@ -7,9 +7,12 @@ behave differently from the course agents we measured against. Frankfurt plays o
 competition setting: in a two-player game with dead teammates, on one thread, with its own
 internal clock instead of our emulated one, so its results are a reference, not a measurement of
 the 2019 winner. The same holds for eisenach, hakozaki and jasek; hakozaki in addition plays
-without the move limit, and both it and jasek run under x86 emulation in containers. In 28
-games the hakozaki container failed mid-game and then stood still; we discarded those games and
+without the move limit, and both it and jasek run under x86 emulation in containers. In
+\MatrixReplayedGames{} games the hakozaki container failed mid-game and then stood still; we discarded those games and
 replayed their seeds. Most
 remaining games against careful opponents are draws, and the hunting schedule that reduces them
-was tuned on our own versions. Finally, the tuning fitness was noisy;
+was tuned on our own versions. Ratings depend on the field: seven of the 17 agents are our own versions, which mostly draw
+against each other, so the order among S3 to S8 is not resolved, and the rating bootstrap
+resamples single games rather than the seat-swapped pairs the protocol plays. Finally, the tuning
+fitness was noisy;
 the adopted weights are a confirmed improvement, not an optimum.

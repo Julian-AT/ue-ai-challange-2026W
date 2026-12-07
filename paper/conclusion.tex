@@ -1,7 +1,9 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-A search agent that treats survival as a hard constraint wins almost every game against the course
-agents, at a fraction of the time limit, without learning. Further gains came from deeper search
-only where the agents interact, and from tuned weights, each kept only after it won on unseen
-seeds. The arena and its website make each of these decisions traceable to the games behind it.
+A search agent that treats survival as a hard constraint loses no game to the course agents, at a
+fraction of the time limit and without learning. In our ablations, the joint search over both
+players' moves is the only component with a clear effect; deeper search, deeper kill proofs, a
+second tuning run and three ways of pressing for a win in close combat brought nothing
+measurable. What remains are draws, against careful opponents in most games and against agents
+that never attack in some. The arena and its website make each of these decisions traceable to the games behind it.

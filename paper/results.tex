@@ -3,12 +3,17 @@
 
 \paragraph{Round robin.} Table~\ref{tab:leaderboard} and Figure~\ref{fig:ratings} rank all agents by their rating in a round robin
 of \MatrixGames{} games: every pairing of course agents, past competition agents and our
-versions. Two of our search agents play 200 games, hakozaki and jasek, which run under x86
-emulation, play 50 (100 among themselves, S7 and S8), and every other pairing plays 100. The
+versions. Pairings of two of our versions play \SnapSEightVsSnapSSevenGames{} games.
+Pairings with hakozaki or jasek, which run under x86 emulation and are slow to play, play
+\HakozakiVsSimpleGames{}, except \HakozakiVsJasekGames{} between the two of them and against S7 and S8;
+all other pairings play \SnapSEightVsSimpleGames{}. The
 submitted version S8 wins \WinSnapSEight{} of its games and loses \LossSnapSEight{}. Against
 SimpleAgent it wins \SnapSEightVsSimpleWin{} of \SnapSEightVsSimpleGames{} games. Against S7, its
 predecessor, it wins \SnapSEightVsSnapSSevenWin{} and loses \SnapSEightVsSnapSSevenLoss{} of
-\SnapSEightVsSnapSSevenGames{} games; the rest are draws.
+\SnapSEightVsSnapSSevenGames{} games; the rest are draws. S8 loses no game to a course agent, but it
+does not always beat agents that never attack: against the agent that never moves it wins
+\SnapSEightVsStatueWin{} and against the course DQN \SnapSEightVsDqnWin{}, and the remaining games
+are draws. We have not analysed why.
 
 \input{figures/rating-plot}
 
@@ -18,34 +23,43 @@ predecessor, it wins \SnapSEightVsSnapSSevenWin{} and loses \SnapSEightVsSnapSSe
 \input{generated/leaderboard.tex}
 \caption{Round-robin ratings on an Elo scale (SimpleAgent = 1000), share of games won and lost,
 power-ups collected per game, and the median over games of the 99th percentile move time in
-milliseconds on the development machine at the emulated limit of 147\,ms.}
+milliseconds on the development machine at the emulated limit of 147\,ms. Hakozaki plays without
+the limit.}
 \label{tab:leaderboard}
 \end{table}
 
 \paragraph{Past competition agents.} The course agents lose many games to their own bombs. To see
 how the agent fares against careful opponents we added four agents from the NeurIPS Pommerman
-competitions. Frankfurt, with which \citet{gorog2020frankfurt} won the 2019 team competition, and
+competitions. Frankfurt, with which \citet{gorog2020frankfurt} won the 2019 team radio competition, and
 eisenach, Görög's second place of 2018, are built from their C++ source. Hakozaki, the 2018 winner by
-\citet{osogami2019pessimistic}, runs from its 2018 image; its search does a fixed amount of work
-that takes about 180\,ms per move under emulation, so it plays without the move limit. Jasek, second
+\citet{osogami2019pessimistic}, runs from a 2019 re-upload of its 2018 image; its search does a fixed amount
+of work per move that exceeds the emulated limit under x86 emulation (\MoveMsHakozaki{}\,ms at the
+99th percentile), so it plays without the limit. Jasek, second
 in the 2019 team radio competition, is a reinforcement learning agent run from its author's
 weights \citep{jasek2019pommerman}. All four support only team games, so they play ours as a team
 game in which both teammates are dead. Against frankfurt S8 wins \SnapSEightVsFrankfurtWin{} and
 loses \SnapSEightVsFrankfurtLoss{} of \SnapSEightVsFrankfurtGames{} games, against eisenach
 \SnapSEightVsEisenachWin{} and \SnapSEightVsEisenachLoss{}, against hakozaki
 \SnapSEightVsHakozakiWin{} and \SnapSEightVsHakozakiLoss{} of \SnapSEightVsHakozakiGames{}, and
-against jasek \SnapSEightVsJasekWin{} and \SnapSEightVsJasekLoss{} of \SnapSEightVsJasekGames{}.
+against jasek \SnapSEightVsJasekWin{} and \SnapSEightVsJasekLoss{} of \SnapSEightVsJasekGames{}. Most
+of the remaining games are draws: \SnapSEightVsFrankfurtDraw{} against frankfurt,
+\SnapSEightVsEisenachDraw{} against eisenach and \SnapSEightVsHakozakiDraw{} against hakozaki.
 Hakozaki is careful: it loses \LossHakozaki{} of all its games,
 less often than frankfurt and eisenach, and wins \HakozakiVsSimpleWin{} against
 SimpleAgent, but against frankfurt it wins only \HakozakiVsFrankfurtWin{} and loses
 \HakozakiVsFrankfurtLoss{}. Jasek beats SimpleAgent as often (\JasekVsSimpleWin{}) yet loses
 \JasekVsFrankfurtLoss{} of its games to frankfurt and collects \ItemsJasek{} power-ups per game;
-its weights were trained for team games with a living teammate. Against eisenach S8 wins fewer
-games than S7 here (\SnapSSevenVsEisenachWin{}), but on other seeds it was level with S7 in the B8
-gate and netted 0.53 in 200 games of B10, so we read the gap as noise.
+its weights were trained for team games with a living teammate. Against eisenach S8 wins
+\SnapSEightVsEisenachWin{} here and S7 \SnapSSevenVsEisenachWin{}. The gap does not recur on fresh seeds
+(Tables~\ref{tab:s8} and~\ref{tab:closecombat}), so we read it as noise.
 
 \paragraph{What each component buys (B2).} Table~\ref{tab:ablations} switches off one component at a
-time against S7 and two fixed opponents.
+time against S7 and two fixed opponents. The first row, S7 against itself, shows the noise floor.
+Only the joint search clearly pays: with one step only, the agent loses far more often to S7 and
+to frankfurt. Capping the search at two or three moves leaves the pooled net result within noise,
+and so does assuming the opponent's worst-case stats. Item goals are what collect the items. With
+16 variants against three opponents, isolated gains such as $\beta = 0.5$ against frankfurt are
+expected by chance.
 
 \begin{table}[t]
 \centering
@@ -58,7 +72,9 @@ time against S7 and two fixed opponents.
 \paragraph{Items without risk (B4).} The tiebreak counts power-ups, and an earlier tuning candidate
 that collected far more of them lost head to head (Appendix~\ref{app:development}). Experiment B4
 gives the agent separate, greedier weights only while the opponent is out of reach
-(Table~\ref{tab:far}).
+(Table~\ref{tab:far}). Every bomb-spot variant collects more items without changing the pooled net
+result. All variants seem to trail the control against frankfurt, but the control had an unusually
+good run there, so the S8 gate (B8) rechecked frankfurt on fresh seeds.
 
 \begin{table}[t]
 \centering
@@ -69,7 +85,9 @@ gives the agent separate, greedier weights only while the opponent is out of rea
 \end{table}
 
 \paragraph{The tournament CPU (B3).} Table~\ref{tab:cpu} plays S7 with the time limit and budgets
-scaled for machines 2 to 8 times slower than the development machine.
+scaled for machines 2 to 8 times slower than the development machine. S7 never exceeds the scaled
+limit, even eight times slower, and against SimpleAgent and S6 its results stay within noise, so
+the factor of 3.4 need not be exact.
 
 \begin{table}[t]
 \centering
@@ -83,7 +101,9 @@ scaled for machines 2 to 8 times slower than the development machine.
 most four moves deep when the agents are close. Proving kills three or four moves ahead
 (Table~\ref{tab:killdepth}) and allowing a fifth ply (Table~\ref{tab:depth5}) both fit the time
 limit but win nothing measurable, in line with B2, where capping the search at two or three moves
-cost nothing either. Both were rejected.
+left the pooled result within noise. Both were rejected. Depth four itself came in S5 together
+with the faster simulator and removed most losses to delayed traps
+(Appendix~\ref{app:development}); the two changes are confounded.
 
 \begin{table}[t]
 \centering
@@ -104,8 +124,9 @@ cost nothing either. Both were rejected.
 \paragraph{A second tuning run and S8 (B8).} Starting from S7 with the B4 farming weights, CMA-ES
 ran 8 more generations of 10 candidates. Its fitness did not rise, while its mean moved far from
 S7. On seeds the tuner never saw (Table~\ref{tab:s8}), that mean collected fewer items than S7 and
-ran over the move limit three times, so it was rejected. S7 with only the B4 weights plays as well
-as S7 within noise against every opponent and collects more items; it became S8, the submitted version.
+overran the move limit, so it was rejected. S7 with only the B4 weights plays as well
+as S7 within noise against every opponent and collects more items. It is not stronger than S7: we adopted it for the power-up tiebreak at equal
+strength, and it became S8, the submitted version.
 
 \begin{table}[t]
 \centering
@@ -116,12 +137,14 @@ mean of the second CMA-ES run, each against S7 and three fixed opponents.}
 \label{tab:s8}
 \end{table}
 
-\paragraph{Breaking draws in close combat (B10).} In the draws against careful opponents, S8 is
-within three cells of its opponent for most of the late game, and only about one position in
-twenty offers a move that presses it. Experiment B10 tries three ways to win more of these games:
+\paragraph{Breaking draws in close combat (B10).} Replaying the late positions of draws against
+frankfurt and eisenach during development, we found S8 close to its opponent most of the time but
+rarely in a position with a move that presses it; the limit looked positional rather than
+tactical. Experiment B10 tries three ways to win more of these games:
 a term that rewards the share of the board S8 reaches before its opponent, bombing wood for items
-in contact as well, and starting the hunt later (Table~\ref{tab:closecombat}). No variant wins
-more against frankfurt or eisenach beyond noise; the territory term costs about two items per game
+in contact as well, and starting the hunt at step 300 instead of 521
+(Table~\ref{tab:closecombat}). No variant wins
+more against frankfurt or eisenach beyond noise; the territory term collects fewer items
 and, at its higher weight, loses ground against eisenach. All were rejected, so the submitted
 version stays S8.
 
