@@ -1,0 +1,23 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[python=4.6cm] (agents) at (-3,0) {Agents: our versions, course agents,\\NeurIPS entries in Docker};
+  \node[python=4.6cm] (arena) at (3,0) {Arena: seat-swapped seeds,\\147\,ms limit emulated};
+  \node[group, fit=(agents)(arena), label={[font=\footnotesize,anchor=south west]north west:Python, development machine}] {};
+  \node[bundle=6.2cm] (games) at (0,-2.0) {Recorded games: start board and one action\\per step and player (JSONL)};
+  \node[bundle=6.2cm] (export) at (0,-3.6) {\texttt{arena/export.py}: ratings, tables, macros};
+  \node[hosting=4.6cm] (paper) at (-3,-5.4) {This paper:\\\texttt{paper/generated}};
+  \node[hosting=4.6cm] (site) at (3,-5.4) {Static site:\\\texttt{web/public/data}};
+  \node[browser=4.6cm] (browser) at (3,-7.3) {Browser: Pyodide worker runs\\the same Python agents};
+  \draw[flow] (agents) -- (arena);
+  \draw[flow] (arena.south) -- ++(0,-0.55) -| ([xshift=1.5cm]games.north);
+  \draw[flow] (games) -- (export);
+  \draw[flow] (export.south) -- ++(0,-0.45) -| (paper.north);
+  \draw[flow] (export.south) -- ++(0,-0.45) -| (site.north);
+  \draw[flow] (site) -- node[flowlabel, right=2pt] {replays, live games} (browser);
+\end{tikzpicture}
+\caption{From games to numbers. Every game result in this paper and on the website is computed by one
+exporter from the saved results; from the round robin on, they also hold every action, and replays
+in the browser start from the recorded board.}
+\label{fig:pipeline}
+\end{figure}

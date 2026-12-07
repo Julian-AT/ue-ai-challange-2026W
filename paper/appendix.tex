@@ -1,0 +1,54 @@
+\section{Development experiments}
+\label{app:development}
+
+Each table lists one experiment of the registry: our version (or a course agent) against each
+opponent at the emulated time limit. Won and lost are shares of the games.
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s0-baselines.tex}
+\caption{The course agents against an agent that never moves (S0).}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s1-farmer.tex}
+\caption{S1: safety tiers only, no attack.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s3-layer-b.tex}
+\caption{S3: the joint depth-2 search and the kill certificate.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s4-anti-draw.tex}
+\caption{S4: hunting schedule and deadlock breaking.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s5-depth4.tex}
+\caption{S5: the exact lean simulator and search to depth 4.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-s6-guard.tex}
+\caption{S6: the time guard for deeper levels.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/exp-t2-tuning.tex}
+\caption{Confirmation of the tuned weights on unseen seeds (S7).}
+\end{table}

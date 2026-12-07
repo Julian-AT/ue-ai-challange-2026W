@@ -1,0 +1,53 @@
+\section{The agent}
+\label{sec:agent}
+
+\input{figures/agent-architecture}
+
+Figure~\ref{fig:agent} shows how the agent chooses one move.
+
+\paragraph{Tracking.} The observation hides the opponent's ammunition, blast range and kick ability.
+The agent infers them from the board: a power-up cell the opponent now stands on was picked up, a
+bomb's blast range is visible once it is placed, a bomb that moved was kicked, and the number of the
+opponent's bombs on the board at once bounds its ammunition from below. Unobserved pickups enter
+the simulation with their expected value. With the upper bound instead, the agent was too timid
+to approach in development games; in the later ablation (B2) the difference is within noise. Hidden power-ups are a belief: the agent never reads
+the environment's item table.
+
+\paragraph{Simulation.} The search runs on a lean, exact port of the game's forward model. It
+reproduces kicks, rolling bombs, chain explosions and collisions, and agrees with the original
+on more than $10^5$ fuzzed transitions with no mismatch, at about a quarter of the cost per step. It is exact for the state it is given; the
+opponent's hidden stats and the hidden power-ups come from the tracker.
+Speed matters because the number of joint actions grows as $36^d$ with depth $d$.
+
+\paragraph{Survivability.} We measure safety as \citet{osogami2019pessimistic} do, by the cells
+an agent can still reach alive. For a position, the agent builds the timeline of every cell that will be
+on fire in the next twelve steps and counts the cells it can still reach alive at each step, while
+the opponent's body spreads over the board and blocks cells for the first $k = 3$ steps. The count runs
+on integer bitboards, a few microseconds per call, and is checked against a brute-force search in
+the tests. Its minimum over the opponent's replies is the safety of an action.
+
+\paragraph{Decision.} Every turn the agent scores the $6 \times 6$ matrix of joint actions. Actions
+fall into three tiers: safe (survivability of at least a threshold, $\theta = 42$, against every reply), risky
+(some cell remains reachable) or fatal. When the agents are at most five steps apart, the agent
+deepens the joint search to two, three and four steps with a paranoid alpha-beta search, and
+compares tiers from the deepest completed level down. Among the actions of the best tier, it plays,
+after \citet{gorog2020frankfurt}, the one with the highest value $(1 - \beta) \min_b Q(a, b) + \beta \operatorname{mean}_b Q(a, b)$.
+The value $Q$ of a joint action adds three terms: progress towards the planner's current goal (a
+power-up, wood worth blasting or, when hunting, the opponent), the agent's own room to move, and
+pressure on the opponent, which is a kill bonus if the opponent cannot outlive the bombs on the
+board and otherwise grows as its room shrinks. A kill that the joint search proves against every
+reply is played at once.
+
+\paragraph{Breaking draws.} Two careful agents can avoid each other until the step limit. From step 521, or as
+soon as nothing is left to farm, the agent switches from collecting items to hunting: approach and trap pressure gain weight,
+and a move that has bounced back from the same cell twice is avoided.
+
+\paragraph{Time control.} The search stops at a soft deadline and keeps the last completed level. A
+deeper level only starts if six times the time of the previous level still fits, so that no move
+comes close to the limit when the machine is loaded.
+
+\paragraph{Tuning.} CMA-ES \citep{hansen2016cma} tuned 13 parameters (weights,
+thresholds and the hunt start) over 13 generations of 10 candidates, with seat-swapped games against a field of earlier versions
+and course agents as fitness. The fitness was noisy, so we adopted the mean of the final search
+distribution rather than the best single candidate, after confirming it on seeds the tuner had not
+seen (Appendix~\ref{app:development}).

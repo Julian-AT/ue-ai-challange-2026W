@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.claude/settings.local.json
+public/py/
+
+# AA-hosted copies of licensed fonts; replace with the purchased files
+src/fonts/*.woff2

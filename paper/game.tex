@@ -1,0 +1,15 @@
+\section{The game and its constraints}
+\label{sec:game}
+
+The board has $11 \times 11$ cells with 36 rigid walls, 36 wooden walls and 20 power-ups hidden
+under the wood. The two agents start in opposite corners and see the whole board, but not the
+opponent's number of bombs, blast range or kick ability. A bomb explodes nine steps after it is
+placed, and its flames reach along rows and columns up to the blast range, set off other bombs in
+the way, destroy the first wooden wall they hit and kill any agent they touch. An agent that walks
+into a bomb while able to kick sends it rolling. A game ends when at most one agent is alive or
+after 800 steps; a game without a survivor, or with two, is a draw.
+
+The tournament gives each move 500\,ms on an Intel i5-6400 and replaces a late move with Stop.
+Our agent is pure Python without threads or a GPU. Our development machine is an Apple M4 Pro,
+on which we emulate the tournament machine by dividing all time limits and search budgets by a
+factor of 3.4. This factor is an estimate, not a measurement, and experiment B3 (Section~\ref{sec:results}) tests how much the agent depends on it.

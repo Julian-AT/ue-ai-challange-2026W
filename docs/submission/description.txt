@@ -1,0 +1,113 @@
+Group 187 - Pommerman agent
+
+========================================================================
+  FULL BENCHMARK, LIVE ARENA AND COMPARISONS:  https://bench.julianschmidt.cv
+  Almost 40,000 recorded games (39,594), open to everyone: leaderboard,
+  head-to-head matrix, every experiment with its games, replays, and a
+  live arena that runs the agents in your browser.
+========================================================================
+
+Approach: deterministic search, no learning, no external packages beyond
+numpy and the pommerman framework (which is only imported for BaseAgent).
+
+1. State tracking (tracker.py, obs.py)
+   - Own stats come from the observation. The opponent's ammo, blast range
+     and kick are hidden, so they are inferred from board changes: items it
+     walks onto, the strength of bombs that appear under it, bombs it
+     pushes, and how many of its bombs are alive at once. Items it may have
+     picked up unseen (wood burning next to it) raise an expected value and
+     an upper bound.
+   - Bomb owners are followed from step to step, including moving bombs.
+   - Hidden items: about 20 of the 36 wood cells hold one. The tracker keeps
+     the probability that a remaining wood cell holds an item.
+
+2. Exact simulator (fastsim.py, sim.py)
+   - A port of the framework's ForwardModel.step on plain Python objects,
+     about 4x faster than the original. It reproduces the engine exactly,
+     including the order-dependent collision, bounce and kick rules; a test
+     compares both on more than 100,000 random transitions.
+
+3. Bomb timeline and survivability (timeline.py, safety.py, bits.py)
+   - From any state we step the simulator with both agents removed for 12
+     steps. That gives, per future step, which cells are on fire, blocked or
+     wood, including chain explosions and rolling bombs.
+   - Survivability: a breadth-first search over (cell, time) on 13x13
+     bitboards, waiting allowed, where the opponent's body may block cells it
+     can reach within 3 steps. Cells from which no path survives the horizon
+     are pruned; the remaining (cell, time) count is the score. 0 means we
+     cannot escape.
+
+4. Decision (search.py)
+   - Every step: all our actions against all opponent actions (up to 6x6
+     joint moves), each simulated exactly and scored.
+   - Safety first: actions are grouped into tiers by their worst case over
+     the opponent's replies (no escape / some room / plenty of room).
+   - When the opponent is within 5 cells, a paranoid joint search looks 2, 3
+     and 4 moves deep (alpha-beta with values capped at "plenty of room"),
+     iterative deepening under the time limit. Deeper results are compared
+     first, so traps that close several moves later are avoided, and if
+     every move loses, the one that loses latest is chosen. The depth-2
+     search also proves forced kills.
+   - Within the safest tier: (1 - beta) * worst case + beta * average of a
+     value made of goal pull (items, wood worth bombing, cells where an item
+     may appear; discounted by arrival time on the bomb timeline), room to
+     move, and pressure on the opponent (how much its survivability shrinks).
+   - Farming first. While the opponent is out of sight or more than 5 steps
+     away, wood worth bombing counts at 0.8 of an item instead of 0.25, which
+     gives about one more power-up per game at no measured cost. Once nothing
+     is left to farm or late in the game the agent hunts: trap pressure goes
+     up and cells near the opponent become goals. Two agents bouncing into
+     each other forever is detected and broken.
+
+5. Time and memory
+   - The search stops after 250 ms (half the 500 ms limit) and a deeper
+     iteration only starts if the previous one suggests it fits. Measured
+     with the i5-6400 emulated at 3.4x slower than the development machine:
+     no move over the limit in local stress tests, about 135 MB memory.
+
+6. How it was built and tuned
+   - Local arena: seeded, seat-swapped games against SimpleAgent, the course
+     MCTS and very simple agents, and our own earlier versions; Wilson
+     confidence intervals; CMA-ES for the weights (13 generations of 10
+     candidates against a field of course agents and earlier versions).
+   - A second CMA-ES run (8 generations) found nothing better than the first;
+     its result collected fewer items and was rejected.
+   - Results of the version submitted (i5 timing, seeds not used in tuning):
+     100% wins in 50 games against SimpleAgent with 10.1 power-ups per game;
+     51 wins and 2 losses in 100 games against frankfurt (our C++ build of
+     the NeurIPS 2019 winner); 22 wins and 2 losses in 50 games against
+     eisenach (2nd at NeurIPS 2018); against the previous version 10 wins to
+     13 losses in 200 games, the rest draws, i.e. equal within noise.
+     The previous version won 99.5% of 200 games against SimpleAgent and all
+     games against the very simple agent (100) and the course MCTS agent (50).
+
+7. What is in the zip
+   - group187/setup.py and the package group187/group187: the agent.
+   - group187/description.txt: this file.
+   - group187/paper.pdf: a short paper with the design, every experiment
+     (adopted and rejected) and a round robin of 14,400 games against the
+     course agents and four NeurIPS Pommerman entries.
+   - The package also holds a territory term from a later experiment (B10).
+     It was rejected and is switched off (weight 0), so the agent plays
+     exactly as the version measured above.
+   - Everything else (the arena, the experiments with their recorded games,
+     the paper sources and a web arena that replays the games and runs the
+     agents in the browser) is in the repository:
+     https://github.com/Julian-AT/ue-ai-challange-2026W
+
+8. How this was made
+   This project was built mostly by AI. The agent, the arena, the
+   experiments, the web arena and the paper were written by AI models:
+   Mythos 5.2 did the planning, and Opus 5.5 and GPT 6.2 Astra and Sol wrote
+   and reviewed the code and ran the experiments. We set the goals, chose
+   between the options the models proposed, and approved the plans and the
+   results before anything was kept. Every number in this file and in the
+   paper comes from recorded games, not from estimates. We are responsible
+   for what we submit.
+
+========================================================================
+  FULL BENCHMARK, LIVE ARENA AND COMPARISONS:  https://bench.julianschmidt.cv
+  Almost 40,000 recorded games (39,594), open to everyone: leaderboard,
+  head-to-head matrix, every experiment with its games, replays, and a
+  live arena that runs the agents in your browser.
+========================================================================

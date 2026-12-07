@@ -1,0 +1,359 @@
+[
+ {
+  "spec": "statue",
+  "name": "Statue",
+  "kind": "baseline",
+  "summary": "Never moves. Wins only when the opponent kills itself.",
+  "rating": 1048.1677603134635,
+  "ratingCi": [
+   1021.0829541218251,
+   1078.6211628371368
+  ],
+  "games": 1500,
+  "win": 0.148,
+  "loss": 0.604,
+  "draw": 0.248,
+  "items": 0.0,
+  "maxMoveMs": 1.11,
+  "medianP99MoveMs": 0.01,
+  "overruns": 0,
+  "peakRssMb": 123.6,
+  "medianMoveMs": 0.0
+ },
+ {
+  "spec": "random",
+  "name": "Random",
+  "kind": "baseline",
+  "summary": "Uniformly random actions.",
+  "rating": 322.8552643051705,
+  "ratingCi": [
+   272.840210221163,
+   377.60035467999
+  ],
+  "games": 1500,
+  "win": 0.002,
+  "loss": 0.9973333333333333,
+  "draw": 0.0006666666666666666,
+  "items": 0.05,
+  "maxMoveMs": 1.33,
+  "medianP99MoveMs": 0.03,
+  "overruns": 0,
+  "peakRssMb": 121.2,
+  "medianMoveMs": 0.002
+ },
+ {
+  "spec": "vsa",
+  "name": "Very simple agent",
+  "kind": "course",
+  "summary": "Course example: a few hand-written rules around bombs and items.",
+  "rating": 908.8708132895871,
+  "ratingCi": [
+   877.1299909939343,
+   944.8867534269731
+  ],
+  "games": 1500,
+  "win": 0.16666666666666666,
+  "loss": 0.8153333333333334,
+  "draw": 0.018,
+  "items": 5.056666666666667,
+  "maxMoveMs": 23.17,
+  "medianP99MoveMs": 1.16,
+  "overruns": 0,
+  "peakRssMb": 123.8,
+  "medianMoveMs": 0.172
+ },
+ {
+  "spec": "simple",
+  "name": "SimpleAgent",
+  "kind": "course",
+  "summary": "The framework's rule agent: Dijkstra to items and enemies, bomb-danger avoidance.",
+  "rating": 1000.0,
+  "ratingCi": [
+   1000.0,
+   1000.0
+  ],
+  "games": 1500,
+  "win": 0.208,
+  "loss": 0.736,
+  "draw": 0.056,
+  "items": 4.58,
+  "maxMoveMs": 22.69,
+  "medianP99MoveMs": 1.89,
+  "overruns": 0,
+  "peakRssMb": 122.0,
+  "medianMoveMs": 0.579
+ },
+ {
+  "spec": "mcts",
+  "name": "Course MCTS",
+  "kind": "course",
+  "summary": "Course heuristic agent: Monte Carlo tree search on the framework's forward model, with the move budget scaled to the tournament CPU.",
+  "rating": 1039.5025807988625,
+  "ratingCi": [
+   1015.1247889746376,
+   1068.4119258001679
+  ],
+  "games": 1500,
+  "win": 0.22933333333333333,
+  "loss": 0.6986666666666667,
+  "draw": 0.072,
+  "items": 3.449333333333333,
+  "maxMoveMs": 221.22,
+  "medianP99MoveMs": 145.69,
+  "overruns": 7168,
+  "peakRssMb": 132.7,
+  "medianMoveMs": 133.905
+ },
+ {
+  "spec": "dqn",
+  "name": "Course DQN",
+  "kind": "course",
+  "summary": "Course learning agent: a small convolutional Q-network. The shipped weights barely move, so most of its games end in draws.",
+  "rating": 1053.317489664619,
+  "ratingCi": [
+   1028.3910742218368,
+   1084.1948557791068
+  ],
+  "games": 1500,
+  "win": 0.15133333333333332,
+  "loss": 0.5993333333333334,
+  "draw": 0.24933333333333332,
+  "items": 0.0026666666666666666,
+  "maxMoveMs": 34.65,
+  "medianP99MoveMs": 0.54,
+  "overruns": 0,
+  "peakRssMb": 277.8,
+  "medianMoveMs": 0.091
+ },
+ {
+  "spec": "frankfurt",
+  "name": "Frankfurt (G\u00f6r\u00f6g)",
+  "kind": "external",
+  "summary": "Winner of the NeurIPS 2019 Pommerman competition (C++, depth-limited joint search). Runs single-threaded here and is adapted from team play, so it is weaker than in the competition.",
+  "rating": 1420.8174864736234,
+  "ratingCi": [
+   1395.9819072821383,
+   1449.2002420185195
+  ],
+  "games": 1500,
+  "win": 0.43666666666666665,
+  "loss": 0.19,
+  "draw": 0.37333333333333335,
+  "items": 6.0553333333333335,
+  "maxMoveMs": 145.15,
+  "medianP99MoveMs": 39.09,
+  "overruns": 0,
+  "peakRssMb": 123.5,
+  "medianMoveMs": 1.039
+ },
+ {
+  "spec": "eisenach",
+  "name": "Eisenach (G\u00f6r\u00f6g)",
+  "kind": "external",
+  "summary": "Second at the NeurIPS 2018 Pommerman team competition (C++, tree search to about depth 2, 100 ms clock). Built from the source of its 2018 image; adapted from team play.",
+  "rating": 1391.6835653237495,
+  "ratingCi": [
+   1370.3808887619514,
+   1417.6752743918569
+  ],
+  "games": 1500,
+  "win": 0.4166666666666667,
+  "loss": 0.232,
+  "draw": 0.35133333333333333,
+  "items": 6.125333333333334,
+  "maxMoveMs": 100.09,
+  "medianP99MoveMs": 41.13,
+  "overruns": 0,
+  "peakRssMb": 123.6,
+  "medianMoveMs": 1.189
+ },
+ {
+  "spec": "hakozaki",
+  "name": "Hakozaki (IBM)",
+  "kind": "external",
+  "summary": "Winner of the NeurIPS 2018 Pommerman team competition (Java, tree search with pessimistic scenarios). Runs the 2018 image under x86 emulation, so it plays without the move limit; adapted from team play.",
+  "rating": 1447.5105371432342,
+  "ratingCi": [
+   1425.0056065230926,
+   1477.569313443967
+  ],
+  "games": 950,
+  "win": 0.3273684210526316,
+  "loss": 0.06736842105263158,
+  "draw": 0.6052631578947368,
+  "items": 7.109473684210526,
+  "maxMoveMs": 1802.32,
+  "medianP99MoveMs": 156.25,
+  "overruns": 22323,
+  "peakRssMb": null,
+  "medianMoveMs": null
+ },
+ {
+  "spec": "jasek",
+  "name": "Jasek",
+  "kind": "external",
+  "summary": "Second at the NeurIPS 2019 Pommerman team radio competition (IMPALA reinforcement learning with population-based training). Runs the author's weights under x86 emulation, well within the move limit; adapted from team play.",
+  "rating": 1229.0057527992642,
+  "ratingCi": [
+   1203.5902206423195,
+   1256.202723387696
+  ],
+  "games": 950,
+  "win": 0.18526315789473685,
+  "loss": 0.4189473684210526,
+  "draw": 0.3957894736842105,
+  "items": 1.0557894736842106,
+  "maxMoveMs": 327.34,
+  "medianP99MoveMs": 6.77,
+  "overruns": 13,
+  "peakRssMb": null,
+  "medianMoveMs": null
+ },
+ {
+  "spec": "snap:s1",
+  "name": "G187 S1",
+  "kind": "ours",
+  "summary": "Safe item farmer: survivability tiers, no attack.",
+  "rating": 1438.561038901123,
+  "ratingCi": [
+   1419.1372632387893,
+   1464.570351698606
+  ],
+  "games": 2100,
+  "win": 0.24904761904761905,
+  "loss": 0.11285714285714285,
+  "draw": 0.638095238095238,
+  "items": 9.232857142857142,
+  "maxMoveMs": 31.72,
+  "medianP99MoveMs": 5.98,
+  "overruns": 0,
+  "peakRssMb": 126.4,
+  "medianMoveMs": 1.534
+ },
+ {
+  "spec": "snap:s3",
+  "name": "G187 S3",
+  "kind": "ours",
+  "summary": "Adds the joint 6x6 matrix and the depth-2 search.",
+  "rating": 1495.9043763205245,
+  "ratingCi": [
+   1474.6624557365726,
+   1523.988168601668
+  ],
+  "games": 2100,
+  "win": 0.31952380952380954,
+  "loss": 0.043333333333333335,
+  "draw": 0.6371428571428571,
+  "items": 8.734761904761905,
+  "maxMoveMs": 74.58,
+  "medianP99MoveMs": 29.05,
+  "overruns": 0,
+  "peakRssMb": 126.1,
+  "medianMoveMs": 2.33
+ },
+ {
+  "spec": "snap:s4",
+  "name": "G187 S4",
+  "kind": "ours",
+  "summary": "Adds the hunt schedule and deadlock breaking.",
+  "rating": 1508.468233674339,
+  "ratingCi": [
+   1485.610493369017,
+   1533.1454056235846
+  ],
+  "games": 2100,
+  "win": 0.38333333333333336,
+  "loss": 0.07666666666666666,
+  "draw": 0.54,
+  "items": 7.45,
+  "maxMoveMs": 75.7,
+  "medianP99MoveMs": 31.51,
+  "overruns": 0,
+  "peakRssMb": 126.5,
+  "medianMoveMs": 1.963
+ },
+ {
+  "spec": "snap:s5",
+  "name": "G187 S5",
+  "kind": "ours",
+  "summary": "Exact lean simulator, paranoid search to depth 4.",
+  "rating": 1525.2931246396388,
+  "ratingCi": [
+   1503.5595665526257,
+   1548.6825703204283
+  ],
+  "games": 2100,
+  "win": 0.38857142857142857,
+  "loss": 0.041428571428571426,
+  "draw": 0.57,
+  "items": 7.458095238095238,
+  "maxMoveMs": 126.3,
+  "medianP99MoveMs": 73.99,
+  "overruns": 0,
+  "peakRssMb": 129.6,
+  "medianMoveMs": 1.118
+ },
+ {
+  "spec": "snap:s6",
+  "name": "G187 S6",
+  "kind": "ours",
+  "summary": "Time guard for deeper iterations; tuned items weight.",
+  "rating": 1529.4811562735556,
+  "ratingCi": [
+   1507.7716427883545,
+   1556.051227267433
+  ],
+  "games": 2100,
+  "win": 0.39666666666666667,
+  "loss": 0.039523809523809524,
+  "draw": 0.5638095238095238,
+  "items": 7.507142857142857,
+  "maxMoveMs": 90.35,
+  "medianP99MoveMs": 56.18,
+  "overruns": 0,
+  "peakRssMb": 128.6,
+  "medianMoveMs": 1.112
+ },
+ {
+  "spec": "snap:s7",
+  "name": "G187 S7",
+  "kind": "ours",
+  "summary": "S6 with the CMA-ES weights.",
+  "rating": 1539.9779668384817,
+  "ratingCi": [
+   1518.0190051012034,
+   1566.1913120470495
+  ],
+  "games": 2200,
+  "win": 0.4122727272727273,
+  "loss": 0.025454545454545455,
+  "draw": 0.5622727272727273,
+  "items": 8.033636363636363,
+  "maxMoveMs": 102.43,
+  "medianP99MoveMs": 57.14,
+  "overruns": 0,
+  "peakRssMb": 128.6,
+  "medianMoveMs": 1.106
+ },
+ {
+  "spec": "snap:s8",
+  "name": "G187 S8",
+  "kind": "ours",
+  "summary": "S7 that bombs wood for items more eagerly while the opponent is far (B4, B8). Round 1 submission.",
+  "rating": 1531.300339283015,
+  "ratingCi": [
+   1510.1173374511088,
+   1561.1027134585875
+  ],
+  "games": 2200,
+  "win": 0.39545454545454545,
+  "loss": 0.02909090909090909,
+  "draw": 0.5754545454545454,
+  "items": 8.658181818181818,
+  "maxMoveMs": 80.62,
+  "medianP99MoveMs": 57.59,
+  "overruns": 0,
+  "peakRssMb": 128.6,
+  "medianMoveMs": 1.251
+ }
+]

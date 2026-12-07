@@ -1,0 +1,12 @@
+We describe the agent of group 187 for the two-player free-for-all Pommerman challenge of the JKU
+AI course, and the arena in which we tested each design decision on recorded games. The agent
+contains no learned model; its parameters were tuned offline. It tracks the opponent's hidden ammunition, blast range and kick ability, runs
+an exact port of the game's forward model, and chooses moves by a joint search over both players'
+actions in which survival is a hard constraint and value only breaks ties. In a round robin of
+\MatrixGames{} games against the course agents, four agents from past NeurIPS competitions and its
+own earlier versions, the submitted version reaches a rating of \RatingSnapSEight{} on an Elo scale
+on which SimpleAgent is fixed at 1000, and loses \LossSnapSEight{} of its games. It is as strong as
+its predecessor within noise and collects more power-ups, which break ties in the course
+tournament. Its weakness is the opposite of the course agents': against careful opponents most games end in a
+draw. Every experiment, adopted or rejected, is published in a web arena that replays
+the recorded games and runs our agent and the course agents live in the browser.

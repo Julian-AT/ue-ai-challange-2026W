@@ -1,57 +1,87 @@
+import gc
+import time
+from dataclasses import replace
+
 from pommerman import agents
+
+from .obs import own_obs, parse
+from .params import Params
+from .search import DOWN, LEFT, RIGHT, STOP, UP, Deadline, Searcher, choose, explain
+from .tracker import Tracker
 
 
 class Group187Agent(agents.BaseAgent):
-    """
-    This is the class of your agent. During the tournament an object of this class
-    will be created for every game your agents plays.
-    If you exceed 500 MB of main memory used, your agent will crash.
+    """Search agent: exact one-step joint simulation, survivability safety
+    tiers, goal-directed item farming. A fresh object is created per game.
 
-    Args:
-        ignore the arguments passed to the constructor
-        in the constructor you can do initialisation that must be done before a game starts
+    `time_scale` shrinks time budgets to emulate a slower CPU in testing;
+    `params` overrides tunables. The tournament uses the defaults.
     """
-    def __init__(self, *args, **kwargs):
-        super(Group187Agent, self).__init__(*args, **kwargs)
+
+    def __init__(self, *args, time_scale: float = 1.0, params: Params | None = None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.params = replace(params or Params(), time_scale=time_scale)
+        self.tracker = Tracker()
+        self._last_action = STOP
+        self._last_pos: tuple[int, int] | None = None
+        self._bounces = 0
+        self.note: dict | None = None
 
     def act(self, obs, action_space):
-        """
-        Every time your agent is required to send a move, this method will be called.
-        You have 0.5 seconds to return a move, otherwise no move will be played.
+        start = time.perf_counter()
+        gc_was_enabled = gc.isenabled()
+        gc.disable()
+        try:
+            return int(self._act(obs, start))
+        except Exception:
+            if self.params.strict:
+                raise
+            return STOP
+        finally:
+            if gc_was_enabled:
+                gc.enable()
 
-        Parameters
-        ----------
-        obs: dict
-            keys:
-                'alive': {list:2}, board ids of agents alive
-                'board': {ndarray: (11, 11)}, board representation
-                'bomb_blast_strength': {ndarray: (11, 11)}, describes range of bombs
-                'bomb_life': {ndarray: (11, 11)}, shows ticks until bomb explodes
-                'bomb_moving_direction': {ndarray: (11, 11)}, describes moving direction if bomb has been kicked
-                'flame_life': {ndarray: (11, 11)}, ticks until flame disappears
-                'game_type': {int}, irrelevant for you, we only play FFA version
-                'game_env': {str}, irrelevant for you, we only use v0 env
-                'position': {tuple: 2}, position of the agent (row, col)
-                'blast_strength': {int}, range of own bombs         --|
-                'can_kick': {bool}, ability to kick bombs             | -> can be improved by collecting items
-                'ammo': {int}, amount of bombs that can be placed   --|
-                'teammate': {Item}, irrelevant for you
-                'enemies': {list:3}, possible ids of enemies, you only have one enemy in a game!
-                'step_count': {int}, if 800 steps were played then game ends in a draw (no points)
+    def _act(self, obs, start: float) -> int:
+        view = parse(own_obs(obs, self.agent_id), self.agent_id)
+        self.tracker.update(view)
+        self._count_bounce(view.pos)
+        searcher = Searcher(view, self.tracker, self.params, Deadline(start, self.params))
+        m = searcher.matrix()
+        deep = None
+        deeper: list[dict[int, int]] = []
+        if searcher.in_contact():
+            viable = searcher.viable(m)
+            deep = searcher.deepen(m, viable)
+            depth = 3
+            last = time.perf_counter() - start
+            while deep is not None and depth <= self.params.max_depth:
+                if last * self.params.depth_growth > searcher.deadline.remaining():
+                    break
+                began = time.perf_counter()
+                values = searcher.deepen_to(m, viable, depth)
+                if values is None:
+                    break
+                deeper.append(values)
+                last = time.perf_counter() - began
+                depth += 1
+        avoid = self._last_action if self._bounces >= self.params.bounce_limit else None
+        action = choose(m, self.params, searcher, deep, avoid, deeper)
+        self._last_action, self._last_pos = action, view.pos
+        if self.params.notes:
+            self.note = {
+                "action": action,
+                "depth": 2 + len(deeper) if deep is not None else 1,
+                "contact": deep is not None,
+                "hunting": searcher.hunting,
+                "ms": round((time.perf_counter() - start) * 1000, 2),
+                **explain(m, self.params, deep, deeper),
+            }
+        return action
 
-        action_space: spaces.Discrete(6)
-            action_space.sample() returns a random move (int)
-            6 possible actions in pommerman (integers 0-5)
-
-        Returns
-        -------
-        action: int
-            Stop (0): This action is a pass.
-            Up (1): Move up on the board.
-            Down (2): Move down on the board.
-            Left (3): Move left on the board.
-            Right (4): Move right on the board.
-            Bomb (5): Lay a bomb.
-        """
-
-        return int(action_space.sample())
+    def _count_bounce(self, pos: tuple[int, int]) -> None:
+        """Two deterministic agents can contest the same cell forever."""
+        moved = self._last_action in (UP, DOWN, LEFT, RIGHT)
+        if moved and pos == self._last_pos:
+            self._bounces += 1
+        else:
+            self._bounces = 0
